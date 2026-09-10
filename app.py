@@ -2,6 +2,7 @@ from datetime import date
 
 import streamlit as st
 
+from pit_haf.data.point_in_time import daily_bar_snapshot, decision_at_next_day
 from pit_haf.data.vnstock_provider import MarketDataError, VietnamMarketDataProvider
 from pit_haf.evaluation.buy_and_hold import compare_buy_and_hold
 
@@ -18,7 +19,7 @@ def load_market_data(symbol: str, start: str, end: str):
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M2.1: dữ liệu Vnstock/KBS → Buy & Hold → so sánh VNINDEX")
+st.caption("Mốc M2.2: dữ liệu Vnstock/KBS → Point-in-Time Guard → Buy & Hold → VNINDEX")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
@@ -56,7 +57,14 @@ start, end = start_date.isoformat(), end_date.isoformat()
 try:
     with st.spinner(f"Đang tải {ticker} và VNINDEX từ Vnstock/KBS..."):
         prices, benchmark = load_market_data(ticker, start, end)
-        comparison = compare_buy_and_hold(prices, benchmark, float(initial_cash))
+        decision_at = decision_at_next_day(end_date)
+        stock_snapshot = daily_bar_snapshot(prices, decision_at)
+        benchmark_snapshot = daily_bar_snapshot(benchmark, decision_at)
+        comparison = compare_buy_and_hold(
+            stock_snapshot.data,
+            benchmark_snapshot.data,
+            float(initial_cash),
+        )
 except (MarketDataError, ValueError) as exc:
     st.error(f"Không thể chạy phép so sánh: {exc}")
     st.stop()
@@ -66,7 +74,7 @@ metric1.metric("Mã", ticker)
 metric2.metric("Số phiên chung", comparison.sessions)
 metric3.metric("Buy & Hold", f"{comparison.stock_return:+.2%}")
 metric4.metric("VNINDEX", f"{comparison.benchmark_return:+.2%}")
-metric5.metric("Alpha", f"{comparison.alpha:+.2%}")
+metric5.metric("Excess Return", f"{comparison.alpha:+.2%}")
 
 st.subheader("Hiệu suất chuẩn hóa")
 st.caption("Cả hai đường bắt đầu tại 100 và chỉ dùng các phiên có ở cả hai chuỗi.")
@@ -88,17 +96,23 @@ with data_tab:
     st.dataframe(benchmark.tail(30), width="stretch")
 
 with audit_tab:
-    st.warning(
-        "Mức kiểm soát hiện tại: chỉ giới hạn theo session_date. "
-        "Đây chưa phải Point-in-Time Guard hoàn chỉnh."
+    st.success(
+        "PiT audit: PASS cho dữ liệu giá ngày. "
+        "Mọi nến được giữ lại đều có available_at ≤ decision_at."
     )
-    st.write(f"Khoảng yêu cầu: `{start}` → `{end}`")
+    audit_col1, audit_col2, audit_col3 = st.columns(3)
+    audit_col1.metric("Dòng đầu vào", stock_snapshot.input_rows)
+    audit_col2.metric("Dòng hợp lệ", stock_snapshot.eligible_rows)
+    audit_col3.metric("Dòng tương lai bị loại", stock_snapshot.excluded_future_rows)
+    st.write(f"Decision time: `{stock_snapshot.decision_at.isoformat()}`")
+    st.write(f"Available time mới nhất: `{stock_snapshot.latest_available_at.isoformat()}`")
+    st.write(f"Chính sách: `{stock_snapshot.policy}`")
     st.write(f"Nguồn: `{prices.attrs['provider']}/{prices.attrs['source']}`")
     st.write(f"Đơn vị cổ phiếu: `{prices.attrs['price_unit']}`")
     st.write(f"Trạng thái điều chỉnh giá: `{prices.attrs['adjustment_status']}`")
-    st.write(
-        "`session_date` là nhãn phiên giao dịch; chưa mô tả thời điểm dữ liệu thực sự "
-        "có thể được sử dụng (`available_at`)."
+    st.warning(
+        "Phạm vi PASS hiện chỉ bao phủ nến giá ngày. Tài liệu, tri thức LLM, "
+        "memory và giao tiếp agent chưa được kiểm soát ở mốc này."
     )
 
 st.success("Đã hoàn thành baseline Buy & Hold cho cổ phiếu Việt Nam và VNINDEX.")
