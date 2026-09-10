@@ -2,11 +2,20 @@ from datetime import date
 
 import streamlit as st
 
+from pit_haf.backtest.ma_crossover import MovingAverageConfig, run_ma_crossover
 from pit_haf.data.point_in_time import daily_bar_snapshot, decision_at_next_day
 from pit_haf.data.vnstock_provider import MarketDataError, VietnamMarketDataProvider
 from pit_haf.evaluation.buy_and_hold import compare_buy_and_hold
 
 st.set_page_config(page_title="PiT-HAF Việt Nam", page_icon="📈", layout="wide")
+
+MA_CONFIG = MovingAverageConfig(
+    fast_window=50,
+    slow_window=100,
+    trading_fee_rate=0.0015,
+    sell_tax_rate=0.001,
+    lot_size=100,
+)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -19,7 +28,7 @@ def load_market_data(symbol: str, start: str, end: str):
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M2.2: dữ liệu Vnstock/KBS → Point-in-Time Guard → Buy & Hold → VNINDEX")
+st.caption("Mốc M2.3: Point-in-Time Guard → Buy & Hold → MA Crossover → VNINDEX")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
@@ -35,17 +44,21 @@ with st.sidebar:
         value=100_000_000,
         step=10_000_000,
     )
+    st.caption(
+        "B1 khóa trước: MA 50/100 · phí giả định 0,15%/lệnh · "
+        "chi phí bán bổ sung 0,10% · lô 100 cổ phiếu."
+    )
     run_button = st.button(
-        "Tải dữ liệu và chạy Buy & Hold",
+        "Chạy baseline B0 và B1",
         type="primary",
         width="stretch",
     )
 
 if not run_button:
-    st.info("Chọn cấu hình rồi nhấn **Tải dữ liệu và chạy Buy & Hold**.")
+    st.info("Chọn cấu hình rồi nhấn **Chạy baseline B0 và B1**.")
     st.markdown(
-        "Dữ liệu giá đã được nối với thị trường Việt Nam. "
-        "Mốc này chưa có Technical Agent, RAG hoặc giao dịch thật."
+        "B0 là Buy & Hold. B1 là MA Crossover với tín hiệu ngày `t` "
+        "chỉ được thực hiện ở phiên kế tiếp."
     )
     st.stop()
 
@@ -55,7 +68,7 @@ if start_date >= end_date:
 
 start, end = start_date.isoformat(), end_date.isoformat()
 try:
-    with st.spinner(f"Đang tải {ticker} và VNINDEX từ Vnstock/KBS..."):
+    with st.spinner(f"Đang tải {ticker}, VNINDEX và chạy backtest..."):
         prices, benchmark = load_market_data(ticker, start, end)
         decision_at = decision_at_next_day(end_date)
         stock_snapshot = daily_bar_snapshot(prices, decision_at)
@@ -65,29 +78,49 @@ try:
             benchmark_snapshot.data,
             float(initial_cash),
         )
-except (MarketDataError, ValueError) as exc:
-    st.error(f"Không thể chạy phép so sánh: {exc}")
+        ma_result = run_ma_crossover(stock_snapshot.data, float(initial_cash), MA_CONFIG)
+except (MarketDataError, ValueError, RuntimeError) as exc:
+    st.error(f"Không thể chạy baseline: {exc}")
     st.stop()
 
-metric1, metric2, metric3, metric4, metric5 = st.columns(5)
+metric1, metric2, metric3, metric4, metric5, metric6 = st.columns(6)
 metric1.metric("Mã", ticker)
-metric2.metric("Số phiên chung", comparison.sessions)
-metric3.metric("Buy & Hold", f"{comparison.stock_return:+.2%}")
+metric2.metric("Buy & Hold", f"{comparison.stock_return:+.2%}")
+metric3.metric("MA 50/100", f"{ma_result.total_return:+.2%}")
 metric4.metric("VNINDEX", f"{comparison.benchmark_return:+.2%}")
-metric5.metric("Excess Return", f"{comparison.alpha:+.2%}")
+metric5.metric("MA − Buy & Hold", f"{ma_result.total_return - comparison.stock_return:+.2%}")
+metric6.metric("Max Drawdown MA", f"{ma_result.max_drawdown:.2%}")
+
+performance = comparison.performance.rename(columns={"Cổ phiếu": f"Buy & Hold {ticker}"})
+ma_curve = ma_result.equity_curve.set_index("session_date")["portfolio_value"]
+performance[f"MA {MA_CONFIG.fast_window}/{MA_CONFIG.slow_window}"] = (
+    ma_curve / float(initial_cash) * 100
+)
 
 st.subheader("Hiệu suất chuẩn hóa")
-st.caption("Cả hai đường bắt đầu tại 100 và chỉ dùng các phiên có ở cả hai chuỗi.")
-st.line_chart(comparison.performance, x_label="Phiên", y_label="Giá trị chuẩn hóa")
+st.caption("Các đường bắt đầu tại 100; MA được tính theo NAV sau chi phí giả định.")
+st.line_chart(performance, x_label="Phiên", y_label="Giá trị chuẩn hóa")
 
-summary, data_tab, audit_tab = st.tabs(["Kết quả", "Dữ liệu", "Kiểm soát thời gian"])
+summary, trades_tab, data_tab, audit_tab = st.tabs(
+    ["Kết quả", "Giao dịch MA", "Dữ liệu", "Kiểm soát thời gian"]
+)
 with summary:
-    st.metric("Giá trị danh mục cuối kỳ", f"{comparison.final_value:,.0f} VND")
+    summary1, summary2, summary3, summary4 = st.columns(4)
+    summary1.metric("NAV Buy & Hold", f"{comparison.final_value:,.0f} VND")
+    summary2.metric("NAV MA", f"{ma_result.final_value:,.0f} VND")
+    summary3.metric("Sharpe MA", f"{ma_result.sharpe:.2f}")
+    summary4.metric("Số lệnh MA", ma_result.trade_count)
     st.write(
-        f"Nếu mua **{ticker}** tại giá đóng cửa của phiên chung đầu tiên và giữ "
-        f"đến phiên chung cuối, {initial_cash:,.0f} VND trở thành "
-        f"{comparison.final_value:,.0f} VND."
+        "Buy & Hold là phép so sánh giá lý tưởng. MA dùng tiền mặt/cổ phiếu, "
+        "lô 100 và các giả định chi phí đã ghi ở thanh bên."
     )
+
+with trades_tab:
+    if ma_result.trades.empty:
+        st.info("MA không phát sinh giao dịch trong khoảng được chọn.")
+    else:
+        st.dataframe(ma_result.trades, width="stretch")
+    st.caption("signal_session là ngày tạo tín hiệu; execution_session phải là phiên sau đó.")
 
 with data_tab:
     st.write(f"**{ticker} — giá cổ phiếu (VND)**")
@@ -96,23 +129,20 @@ with data_tab:
     st.dataframe(benchmark.tail(30), width="stretch")
 
 with audit_tab:
-    st.success(
-        "PiT audit: PASS cho dữ liệu giá ngày. "
-        "Mọi nến được giữ lại đều có available_at ≤ decision_at."
-    )
-    audit_col1, audit_col2, audit_col3 = st.columns(3)
-    audit_col1.metric("Dòng đầu vào", stock_snapshot.input_rows)
-    audit_col2.metric("Dòng hợp lệ", stock_snapshot.eligible_rows)
-    audit_col3.metric("Dòng tương lai bị loại", stock_snapshot.excluded_future_rows)
+    st.success("PiT audit: PASS cho dữ liệu giá ngày và thời điểm thực hiện lệnh MA.")
+    audit1, audit2, audit3, audit4 = st.columns(4)
+    audit1.metric("Dòng đầu vào", stock_snapshot.input_rows)
+    audit2.metric("Dòng hợp lệ", stock_snapshot.eligible_rows)
+    audit3.metric("Dòng tương lai bị loại", stock_snapshot.excluded_future_rows)
+    audit4.metric("Vi phạm khi khớp lệnh", ma_result.pit_violations)
     st.write(f"Decision time: `{stock_snapshot.decision_at.isoformat()}`")
     st.write(f"Available time mới nhất: `{stock_snapshot.latest_available_at.isoformat()}`")
     st.write(f"Chính sách: `{stock_snapshot.policy}`")
     st.write(f"Nguồn: `{prices.attrs['provider']}/{prices.attrs['source']}`")
-    st.write(f"Đơn vị cổ phiếu: `{prices.attrs['price_unit']}`")
     st.write(f"Trạng thái điều chỉnh giá: `{prices.attrs['adjustment_status']}`")
     st.warning(
-        "Phạm vi PASS hiện chỉ bao phủ nến giá ngày. Tài liệu, tri thức LLM, "
-        "memory và giao tiếp agent chưa được kiểm soát ở mốc này."
+        "Phạm vi PASS hiện bao phủ nến ngày và execution B1. Tài liệu, tri thức "
+        "LLM, memory và giao tiếp agent chưa được kiểm soát ở mốc này."
     )
 
-st.success("Đã hoàn thành baseline Buy & Hold cho cổ phiếu Việt Nam và VNINDEX.")
+st.success("Đã chạy B0 Buy & Hold và B1 MA Crossover theo nguyên tắc t+1.")
