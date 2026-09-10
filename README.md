@@ -46,8 +46,13 @@ giao dịch là một khía cạnh đánh giá, không phải cam kết sinh l�
 Đã có tầng tải/chuẩn hóa dữ liệu. `session_date` chưa phải `available_at`;
 lọc ngày chưa bảo đảm Point-in-Time và không loại bỏ kiến thức tương lai của LLM.
 
-Thứ tự tiếp tục: hiểu provider → Point-in-Time Guard → Buy & Hold/VNINDEX/MA
-→ frontend Việt Nam → single LLM/Ollama → Naive RAG → Agentic-RAG/verifier
+Hiện đã có provider, Point-in-Time Guard cho giá ngày, B0 Buy & Hold/VNINDEX,
+B1 MA Crossover và Temporal Document Store với Time-gated Retrieval. Chế độ
+PiT-RAG trong dashboard đang dùng tài liệu giả lập có gắn nhãn để minh họa và
+kiểm thử việc loại thông tin tương lai; chưa phải kết quả phân tích doanh nghiệp.
+
+Thứ tự tiếp tục: nạp tài liệu Việt Nam thật và chốt `available_at` theo nguồn
+→ single LLM/Ollama → Naive RAG → Agentic-RAG/verifier → prediction ledger
 → ablation và thí nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,

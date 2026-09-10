@@ -1,11 +1,16 @@
-from datetime import date
+from datetime import date, datetime, time
 
 import streamlit as st
 
 from pit_haf.backtest.ma_crossover import MovingAverageConfig, run_ma_crossover
-from pit_haf.data.point_in_time import daily_bar_snapshot, decision_at_next_day
+from pit_haf.data.point_in_time import (
+    VIETNAM_ZONE,
+    daily_bar_snapshot,
+    decision_at_next_day,
+)
 from pit_haf.data.vnstock_provider import MarketDataError, VietnamMarketDataProvider
 from pit_haf.evaluation.buy_and_hold import compare_buy_and_hold
+from pit_haf.retrieval.temporal_store import TemporalDocument, TemporalDocumentStore
 
 st.set_page_config(page_title="PiT-HAF Việt Nam", page_icon="📈", layout="wide")
 
@@ -27,32 +32,162 @@ def load_market_data(symbol: str, start: str, end: str):
     return stock, benchmark
 
 
+def demo_documents(ticker: str) -> list[TemporalDocument]:
+    """Build an explicitly synthetic corpus that makes the PiT gate visible."""
+    values = [
+        (
+            f"{ticker}-demo-q1",
+            "Báo cáo kết quả quý I — giả lập",
+            "Doanh thu và lợi nhuận tăng trưởng nhờ hoạt động kinh doanh cốt lõi.",
+            datetime(2024, 3, 31, 23, 59, tzinfo=VIETNAM_ZONE),
+            datetime(2024, 4, 20, 8, 0, tzinfo=VIETNAM_ZONE),
+        ),
+        (
+            f"{ticker}-demo-plan",
+            "Cập nhật kế hoạch kinh doanh — giả lập",
+            "Doanh nghiệp duy trì kế hoạch tăng trưởng và kiểm soát chi phí.",
+            datetime(2024, 5, 15, 9, 0, tzinfo=VIETNAM_ZONE),
+            datetime(2024, 5, 15, 10, 0, tzinfo=VIETNAM_ZONE),
+        ),
+        (
+            f"{ticker}-demo-q2",
+            "AI data center và lợi nhuận quý II — giả lập",
+            "Lợi nhuận tăng trưởng mạnh; mảng AI data center đóng góp tích cực.",
+            datetime(2024, 6, 30, 23, 59, tzinfo=VIETNAM_ZONE),
+            datetime(2024, 7, 20, 8, 0, tzinfo=VIETNAM_ZONE),
+        ),
+    ]
+    return [
+        TemporalDocument(
+            document_id=document_id,
+            version=1,
+            ticker=ticker,
+            title=title,
+            text=text,
+            source="SYNTHETIC_DEMO",
+            event_time=event_time,
+            available_at=available_at,
+            retrieved_at=available_at,
+            is_synthetic=True,
+        )
+        for document_id, title, text, event_time, available_at in values
+    ]
+
+
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M2.3: Point-in-Time Guard → Buy & Hold → MA Crossover → VNINDEX")
+st.caption("Mốc M3.1: Baseline giá → Temporal Store → Time-gated Retrieval")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
+    module = st.radio(
+        "Mô-đun",
+        ["Baseline giá B0/B1", "PiT-RAG: truy xuất tài liệu"],
+    )
     ticker = st.selectbox(
         "Mã cổ phiếu",
         ["FPT", "VNM", "HPG", "VCB", "TCB", "SSI", "VIC", "MWG"],
     )
-    start_date = st.date_input("Ngày bắt đầu", value=date(2024, 1, 1))
-    end_date = st.date_input("Ngày kết thúc", value=date(2024, 6, 30))
-    initial_cash = st.number_input(
-        "Vốn ban đầu (VND)",
-        min_value=1_000_000,
-        value=100_000_000,
-        step=10_000_000,
+    if module == "PiT-RAG: truy xuất tài liệu":
+        retrieval_query = st.text_input(
+            "Câu truy vấn",
+            value="lợi nhuận tăng trưởng AI data center",
+        )
+        retrieval_date = st.date_input(
+            "Ngày ra quyết định",
+            value=date(2024, 6, 30),
+        )
+        run_retrieval = st.button(
+            "Chạy time-gated retrieval",
+            type="primary",
+            width="stretch",
+        )
+    else:
+        start_date = st.date_input("Ngày bắt đầu", value=date(2024, 1, 1))
+        end_date = st.date_input("Ngày kết thúc", value=date(2024, 6, 30))
+        initial_cash = st.number_input(
+            "Vốn ban đầu (VND)",
+            min_value=1_000_000,
+            value=100_000_000,
+            step=10_000_000,
+        )
+        st.caption(
+            "B1 khóa trước: MA 50/100 · phí giả định 0,15%/lệnh · "
+            "chi phí bán bổ sung 0,10% · lô 100 cổ phiếu."
+        )
+        run_button = st.button(
+            "Chạy baseline B0 và B1",
+            type="primary",
+            width="stretch",
+        )
+
+if module == "PiT-RAG: truy xuất tài liệu":
+    st.subheader("Time-gated Retrieval")
+    st.warning(
+        "Ba tài liệu dưới đây là dữ liệu giả lập để kiểm thử cơ chế thời gian, "
+        "không phải thông tin thật về doanh nghiệp."
     )
-    st.caption(
-        "B1 khóa trước: MA 50/100 · phí giả định 0,15%/lệnh · "
-        "chi phí bán bổ sung 0,10% · lô 100 cổ phiếu."
+    if not run_retrieval:
+        st.info("Nhấn **Chạy time-gated retrieval** để xem tài liệu tương lai bị loại.")
+        st.stop()
+
+    decision_at = datetime.combine(retrieval_date, time(16, 0), tzinfo=VIETNAM_ZONE)
+    documents = demo_documents(ticker)
+    with TemporalDocumentStore() as store:
+        for document in documents:
+            store.add(document)
+        retrieval = store.retrieve(retrieval_query, ticker, decision_at)
+
+    audit1, audit2, audit3, audit4 = st.columns(4)
+    audit1.metric("Tổng ứng viên", retrieval.total_candidates)
+    audit2.metric("Đủ điều kiện", retrieval.eligible_candidates)
+    audit3.metric("Tương lai bị loại", retrieval.excluded_future_candidates)
+    audit4.metric("PiT audit", "PASS" if retrieval.passed else "FAIL")
+    st.code(
+        f"{retrieval.temporal_filter}\n"
+        f"decision_at = {decision_at.isoformat()}",
+        language="sql",
     )
-    run_button = st.button(
-        "Chạy baseline B0 và B1",
-        type="primary",
-        width="stretch",
+
+    if retrieval.results:
+        st.write("**Bằng chứng đủ điều kiện sau khi xếp hạng BM25**")
+        st.dataframe(
+            [
+                {
+                    "điểm": round(result.score, 4),
+                    "tiêu đề": result.document.title,
+                    "available_at": result.document.available_at.astimezone(
+                        VIETNAM_ZONE
+                    ).isoformat(),
+                    "từ khớp": ", ".join(result.matched_terms),
+                    "trích đoạn": result.snippet,
+                    "nguồn": result.document.source,
+                }
+                for result in retrieval.results
+            ],
+            width="stretch",
+        )
+    else:
+        st.info("Không có tài liệu đủ điều kiện khớp câu truy vấn tại thời điểm này.")
+
+    with st.expander("Xem toàn bộ kho giả lập, gồm tài liệu bị loại"):
+        st.dataframe(
+            [
+                {
+                    "tiêu đề": document.title,
+                    "event_time": document.event_time.astimezone(VIETNAM_ZONE).isoformat(),
+                    "available_at": document.available_at.astimezone(VIETNAM_ZONE).isoformat(),
+                    "được phép dùng": document.available_at <= retrieval.decision_at,
+                    "hash": document.content_hash[:12],
+                }
+                for document in documents
+            ],
+            width="stretch",
+        )
+    st.success(
+        "Retriever đã loại tài liệu chưa công khai trước khi xếp hạng. "
+        "Mốc này chưa gọi LLM và chưa có nhiều agent."
     )
+    st.stop()
 
 if not run_button:
     st.info("Chọn cấu hình rồi nhấn **Chạy baseline B0 và B1**.")
