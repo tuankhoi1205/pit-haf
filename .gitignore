@@ -1,5 +1,6 @@
 .venv/
 .venv-broken-*/
+.python/
 __pycache__/
 *.pyc
 .env

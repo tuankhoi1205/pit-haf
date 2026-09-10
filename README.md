@@ -16,6 +16,10 @@ Mở thư mục chứa README này trong VS Code. Trong PowerShell tại thư m�
 Frontend: http://localhost:8501. Chạy kiểm tra nguồn FPT bằng `.\run.ps1 data`.
 Không cần kích hoạt môi trường bằng Activate.ps1; script gọi Python trong `.venv`.
 
+Trên máy hiện tại, Python nền 3.11 được đặt trong `.python/` và `.venv` trỏ
+vào bản này, nên lệnh chạy không phụ thuộc Python Windows Store trong AppData.
+Cả hai thư mục môi trường đều được Git bỏ qua.
+
 Môi trường mới được dựng bằng uv, Python 3.11, với các phiên bản đã xác nhận
 trong lịch sử: NumPy 2.2.6, Pandas 2.3.3, Vnstock 4.0.7. `uv.lock` ghi các
 dependency của lần phục hồi này, không phải lockfile của máy cũ.
