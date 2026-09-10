@@ -12,6 +12,12 @@ from pit_haf.data.point_in_time import (
 from pit_haf.data.vnstock_provider import MarketDataError, VietnamMarketDataProvider
 from pit_haf.evaluation.buy_and_hold import compare_buy_and_hold
 from pit_haf.ingestion.document_manifest import DocumentManifestError, load_document_manifest
+from pit_haf.llm.single_agent import (
+    DEFAULT_OLLAMA_MODEL,
+    LLMServiceError,
+    SingleAgentConfig,
+    run_single_agent,
+)
 from pit_haf.retrieval.temporal_store import TemporalDocument, TemporalDocumentStore
 
 st.set_page_config(page_title="PiT-HAF Việt Nam", page_icon="📈", layout="wide")
@@ -26,6 +32,9 @@ MA_CONFIG = MovingAverageConfig(
 FPT_DOCUMENT_MANIFEST = (
     Path(__file__).resolve().parent / "data" / "documents" / "fpt_official_2024.jsonl"
 )
+RETRIEVAL_MODULE = "PiT-RAG: truy xuất tài liệu"
+SINGLE_LLM_MODULE = "Single LLM + PiT-RAG"
+DOCUMENT_MODULES = {RETRIEVAL_MODULE, SINGLE_LLM_MODULE}
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -50,24 +59,24 @@ def load_official_documents(ticker: str) -> list[TemporalDocument]:
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M3.1: Baseline giá → Temporal Store → Time-gated Retrieval")
+st.caption("Mốc M3.3: Baseline giá → Time-gated Retrieval → Single LLM có citation")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
     module = st.radio(
         "Mô-đun",
-        ["Baseline giá B0/B1", "PiT-RAG: truy xuất tài liệu"],
+        ["Baseline giá B0/B1", RETRIEVAL_MODULE, SINGLE_LLM_MODULE],
     )
     ticker_options = (
         ["FPT"]
-        if module == "PiT-RAG: truy xuất tài liệu"
+        if module in DOCUMENT_MODULES
         else ["FPT", "VNM", "HPG", "VCB", "TCB", "SSI", "VIC", "MWG"]
     )
     ticker = st.selectbox(
         "Mã cổ phiếu",
         ticker_options,
     )
-    if module == "PiT-RAG: truy xuất tài liệu":
+    if module in DOCUMENT_MODULES:
         retrieval_query = st.text_input(
             "Câu truy vấn",
             value="lợi nhuận tăng trưởng AI data center",
@@ -76,8 +85,14 @@ with st.sidebar:
             "Ngày ra quyết định",
             value=date(2024, 4, 15),
         )
+        if module == SINGLE_LLM_MODULE:
+            llm_model = st.text_input("Ollama model", value=DEFAULT_OLLAMA_MODEL)
         run_retrieval = st.button(
-            "Chạy time-gated retrieval",
+            (
+                "Truy xuất và phân tích bằng LLM"
+                if module == SINGLE_LLM_MODULE
+                else "Chạy time-gated retrieval"
+            ),
             type="primary",
             width="stretch",
         )
@@ -100,14 +115,23 @@ with st.sidebar:
             width="stretch",
         )
 
-if module == "PiT-RAG: truy xuất tài liệu":
-    st.subheader("Time-gated Retrieval")
+if module in DOCUMENT_MODULES:
+    st.subheader(
+        "Single LLM trên bằng chứng Point-in-Time"
+        if module == SINGLE_LLM_MODULE
+        else "Time-gated Retrieval"
+    )
     st.info(
         "Corpus hiện gồm ba tài liệu FPT năm 2024 từ website chính thức. "
         "Nội dung lưu trong manifest là bản tóm tắt có kiểm chứng và không phải dữ liệu giả lập."
     )
     if not run_retrieval:
-        st.info("Nhấn **Chạy time-gated retrieval** để xem tài liệu tương lai bị loại.")
+        action = (
+            "Truy xuất và phân tích bằng LLM"
+            if module == SINGLE_LLM_MODULE
+            else "Chạy time-gated retrieval"
+        )
+        st.info(f"Nhấn **{action}** để xem kết quả.")
         st.stop()
 
     decision_at = datetime.combine(retrieval_date, time(16, 0), tzinfo=VIETNAM_ZONE)
@@ -172,10 +196,74 @@ if module == "PiT-RAG: truy xuất tài liệu":
             ],
             width="stretch",
         )
-    st.success(
-        "Retriever đã loại tài liệu chưa công khai trước khi xếp hạng. "
-        "Mốc này dùng dữ liệu nguồn FPT thật; chưa gọi LLM và chưa có nhiều agent."
-    )
+    st.success("Retriever đã loại tài liệu chưa công khai trước khi xếp hạng.")
+
+    if module == SINGLE_LLM_MODULE:
+        if not retrieval.results:
+            st.error("Không có bằng chứng phù hợp để gửi vào LLM.")
+            st.stop()
+        try:
+            with st.spinner(f"Đang phân tích bằng {llm_model}..."):
+                llm_run = run_single_agent(
+                    retrieval,
+                    SingleAgentConfig(model=llm_model),
+                )
+        except LLMServiceError as exc:
+            st.error(f"Không thể chạy Single LLM: {exc}")
+            st.info(
+                "Ollama phải được cài, server phải chạy tại `127.0.0.1:11434` "
+                f"và máy phải có model `{llm_model}`."
+            )
+            st.stop()
+
+        stance_labels = {
+            "positive": "Tích cực",
+            "neutral": "Trung lập",
+            "negative": "Tiêu cực",
+            "insufficient_evidence": "Chưa đủ bằng chứng",
+        }
+        llm1, llm2, llm3, llm4 = st.columns(4)
+        llm1.metric("Nhận định", stance_labels[llm_run.analysis.stance])
+        llm2.metric("Độ tin cậy", f"{llm_run.analysis.confidence:.0%}")
+        llm3.metric("Số bằng chứng", len(llm_run.evidence_ids))
+        llm4.metric("Thời gian LLM", f"{llm_run.latency_seconds:.2f}s")
+        st.write("**Tóm tắt**")
+        st.write(llm_run.analysis.summary)
+
+        drivers_column, risks_column = st.columns(2)
+        with drivers_column:
+            st.write("**Động lực được mô hình nhận diện**")
+            for driver in llm_run.analysis.key_drivers:
+                st.write(f"- {driver}")
+        with risks_column:
+            st.write("**Rủi ro và giới hạn**")
+            for risk in llm_run.analysis.risks:
+                st.write(f"- {risk}")
+
+        evidence_by_id = {
+            result.document.document_id: result.document for result in retrieval.results
+        }
+        st.write("**Citation đã kiểm tra**")
+        for citation in llm_run.analysis.citations:
+            cited_document = evidence_by_id[citation.document_id]
+            st.markdown(
+                f"- `{citation.document_id}` — {citation.claim} "
+                f"([nguồn chính thức]({cited_document.source_url}))"
+            )
+        with st.expander("Thông tin tái lập LLM"):
+            st.code(
+                f"model={llm_run.model}\n"
+                f"decision_at={llm_run.decision_at}\n"
+                f"prompt_hash={llm_run.prompt_hash}\n"
+                f"pit_passed={llm_run.pit_passed}",
+                language="text",
+            )
+            st.json(llm_run.raw_response)
+        st.warning(
+            "PiT gate bảo vệ phần bằng chứng được đưa vào prompt. Kiến thức tương lai "
+            "có thể đã nằm trong trọng số của model; đây là giới hạn cần đo trong thí nghiệm."
+        )
+
     st.warning(
         "Giờ công bố lịch sử không có trên trang, nên hệ thống dùng chính sách bảo thủ: "
         "tài liệu có ngày công bố D chỉ khả dụng từ 00:00 ngày D+1. Snapshot nội dung "

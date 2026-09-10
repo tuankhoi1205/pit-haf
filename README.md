@@ -16,6 +16,27 @@ Mở thư mục chứa README này trong VS Code. Trong PowerShell tại thư m�
 Frontend: http://localhost:8501. Chạy kiểm tra nguồn FPT bằng `.\run.ps1 data`.
 Không cần kích hoạt môi trường bằng Activate.ps1; script gọi Python trong `.venv`.
 
+Nếu PowerShell chặn `run.ps1`, chạy Streamlit trực tiếp:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+### Chạy Single LLM trên máy hiện tại
+
+Ollama 0.34.0 được cài tại `D:\code\KLTN\Ollama`; model
+`qwen3:4b-instruct-2507-q4_K_M` nằm trong `D:\code\KLTN\ollama-models`.
+Sau khi khởi động lại Windows, mở terminal thứ nhất và giữ nó chạy:
+
+```powershell
+$env:OLLAMA_MODELS = 'D:\code\KLTN\ollama-models'
+& 'D:\code\KLTN\Ollama\ollama.exe' serve
+```
+
+Mở terminal thứ hai, chạy Streamlit như trên rồi chọn mô-đun
+`Single LLM + PiT-RAG`. Cấu hình mặc định dùng 4.096 token để phù hợp VRAM
+4 GB của RTX 3050 trên máy này.
+
 Trên máy hiện tại, Python nền 3.11 được đặt trong `.python/` và `.venv` trỏ
 vào bản này, nên lệnh chạy không phụ thuộc Python Windows Store trong AppData.
 Cả hai thư mục môi trường đều được Git bỏ qua.
@@ -29,7 +50,7 @@ Khi chuyển máy, cài uv rồi chạy `uv sync --python 3.11` tại thư mục
 
 - `src/pit_haf/data/vnstock_provider.py`: trích từ bản diff gốc và áp dụng bản sửa ISO8601 cuối.
 - `tests/test_vnstock_provider.py`: lấy bộ kiểm thử gốc và bản sửa cuối; có thể khác định dạng sau Ruff.
-- `app.py`: lấy khối mã frontend cuối được chia sẻ và áp dụng bản sửa import. Vẫn là prototype AAPL/Yahoo/USD.
+- `app.py`: dashboard cổ phiếu Việt Nam gồm B0/B1, PiT-RAG và Single LLM có citation.
 - `docs/01-market-data.md`: bài hướng dẫn gốc về provider.
 - `docs/de-cuong-nghien-cuu-pit-haf.md` và báo cáo đọc paper: tài liệu lịch sử, chưa cập nhật theo hướng Việt Nam cuối cùng.
 - `docs/translations/`: khôi phục nội dung Markdown bản dịch; chưa có lại DOCX và các hình gốc.
@@ -38,8 +59,8 @@ Khi chuyển máy, cài uv rồi chạy `uv sync --python 3.11` tại thư mục
 
 Không tìm thấy thư mục cũ `D:\CODE\KLTN\KhoaLuan\pit-haf` trên máy này.
 Đây là khôi phục từ nội dung chia sẻ, không phải bản sao ổ đĩa hay lịch sử Git.
-Không có lại API key, model Ollama, cache giá, môi trường Poetry và repository
-thực nghiệm AI Hedge Fund riêng trên máy cũ.
+Không có lại API key, cache giá, môi trường Poetry và repository thực nghiệm
+AI Hedge Fund riêng trên máy cũ. Model Ollama hiện được cài cục bộ ngoài Git.
 
 ## Mốc nghiên cứu cần tiếp tục
 
@@ -53,10 +74,12 @@ lọc ngày chưa bảo đảm Point-in-Time và không loại bỏ kiến thứ
 Hiện đã có provider, Point-in-Time Guard cho giá ngày, B0 Buy & Hold/VNINDEX,
 B1 MA Crossover và Temporal Document Store với Time-gated Retrieval. Chế độ
 PiT-RAG trong dashboard dùng manifest gồm ba bản tóm tắt đã đối chiếu với nguồn
-FPT chính thức năm 2024, kèm URL, bằng chứng ngày công bố và content hash.
+FPT chính thức năm 2024, kèm URL, bằng chứng ngày công bố và content hash. Chế
+độ Single LLM dùng Ollama, ép JSON Schema và chỉ chấp nhận citation thuộc tập
+bằng chứng đã vượt qua PiT gate.
 
 Thứ tự tiếp tục: tự động tải và lưu raw snapshot từ nguồn chính thức
-→ single LLM/Ollama → Naive RAG → Agentic-RAG/verifier → prediction ledger
+→ Naive RAG đối chứng → Agentic-RAG/verifier → prediction ledger
 → ablation và thí nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,
