@@ -47,8 +47,8 @@ lai không đi vào tập ứng viên của bộ xếp hạng.
 ## Schema tối thiểu
 
 Mỗi phiên bản tài liệu có `document_id`, `version`, `ticker`, `title`, `text`,
-`source`, `source_url`, `event_time`, `available_at`, `retrieved_at` và
-`content_hash`. Khóa `(document_id, version)` là bất biến: có thể thêm phiên
+`source`, `source_url`, `event_time`, `available_at`, `retrieved_at`,
+`availability_evidence` và `content_hash`. Khóa `(document_id, version)` là bất biến: có thể thêm phiên
 bản đính chính mới, nhưng không được ghi đè lịch sử cũ. Retriever chỉ xếp hạng
 phiên bản mới nhất đã đủ điều kiện tại `decision_at`; phiên bản đính chính chưa
 công bố không làm biến mất bản cũ trong một snapshot lịch sử.
@@ -97,6 +97,6 @@ thống vẫn loại tài liệu này. Do đó phần retriever không bị look
 
 ## Phạm vi hiện tại
 
-Dashboard dùng ba tài liệu giả lập và ghi rõ là dữ liệu minh họa để thấy cơ
-chế lọc. Mốc tiếp theo phải xây bộ nạp tài liệu thật, chốt quy tắc xác định
-`available_at` cho từng nguồn, rồi mới nối LLM và các agent.
+Dashboard đã chuyển sang manifest gồm ba bản tóm tắt có nguồn FPT chính thức.
+Đây là corpus nhỏ để xác nhận đường dữ liệu thật. Mốc tiếp theo là tự động tải
+và lưu raw snapshot, rồi mới nối LLM và các agent.

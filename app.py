@@ -1,4 +1,5 @@
 from datetime import date, datetime, time
+from pathlib import Path
 
 import streamlit as st
 
@@ -10,6 +11,7 @@ from pit_haf.data.point_in_time import (
 )
 from pit_haf.data.vnstock_provider import MarketDataError, VietnamMarketDataProvider
 from pit_haf.evaluation.buy_and_hold import compare_buy_and_hold
+from pit_haf.ingestion.document_manifest import DocumentManifestError, load_document_manifest
 from pit_haf.retrieval.temporal_store import TemporalDocument, TemporalDocumentStore
 
 st.set_page_config(page_title="PiT-HAF Việt Nam", page_icon="📈", layout="wide")
@@ -20,6 +22,9 @@ MA_CONFIG = MovingAverageConfig(
     trading_fee_rate=0.0015,
     sell_tax_rate=0.001,
     lot_size=100,
+)
+FPT_DOCUMENT_MANIFEST = (
+    Path(__file__).resolve().parent / "data" / "documents" / "fpt_official_2024.jsonl"
 )
 
 
@@ -32,46 +37,16 @@ def load_market_data(symbol: str, start: str, end: str):
     return stock, benchmark
 
 
-def demo_documents(ticker: str) -> list[TemporalDocument]:
-    """Build an explicitly synthetic corpus that makes the PiT gate visible."""
-    values = [
-        (
-            f"{ticker}-demo-q1",
-            "Báo cáo kết quả quý I — giả lập",
-            "Doanh thu và lợi nhuận tăng trưởng nhờ hoạt động kinh doanh cốt lõi.",
-            datetime(2024, 3, 31, 23, 59, tzinfo=VIETNAM_ZONE),
-            datetime(2024, 4, 20, 8, 0, tzinfo=VIETNAM_ZONE),
-        ),
-        (
-            f"{ticker}-demo-plan",
-            "Cập nhật kế hoạch kinh doanh — giả lập",
-            "Doanh nghiệp duy trì kế hoạch tăng trưởng và kiểm soát chi phí.",
-            datetime(2024, 5, 15, 9, 0, tzinfo=VIETNAM_ZONE),
-            datetime(2024, 5, 15, 10, 0, tzinfo=VIETNAM_ZONE),
-        ),
-        (
-            f"{ticker}-demo-q2",
-            "AI data center và lợi nhuận quý II — giả lập",
-            "Lợi nhuận tăng trưởng mạnh; mảng AI data center đóng góp tích cực.",
-            datetime(2024, 6, 30, 23, 59, tzinfo=VIETNAM_ZONE),
-            datetime(2024, 7, 20, 8, 0, tzinfo=VIETNAM_ZONE),
-        ),
-    ]
-    return [
-        TemporalDocument(
-            document_id=document_id,
-            version=1,
-            ticker=ticker,
-            title=title,
-            text=text,
-            source="SYNTHETIC_DEMO",
-            event_time=event_time,
-            available_at=available_at,
-            retrieved_at=available_at,
-            is_synthetic=True,
-        )
-        for document_id, title, text, event_time, available_at in values
-    ]
+@st.cache_data(show_spinner=False)
+def load_official_documents(ticker: str) -> list[TemporalDocument]:
+    """Load the curated real-source manifest through the validated ingestion layer."""
+    if ticker != "FPT":
+        raise DocumentManifestError(f"Chưa có manifest tài liệu chính thức cho {ticker}.")
+    return load_document_manifest(
+        FPT_DOCUMENT_MANIFEST,
+        allowed_hosts={"fpt.com"},
+        expected_ticker=ticker,
+    )
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
@@ -83,9 +58,14 @@ with st.sidebar:
         "Mô-đun",
         ["Baseline giá B0/B1", "PiT-RAG: truy xuất tài liệu"],
     )
+    ticker_options = (
+        ["FPT"]
+        if module == "PiT-RAG: truy xuất tài liệu"
+        else ["FPT", "VNM", "HPG", "VCB", "TCB", "SSI", "VIC", "MWG"]
+    )
     ticker = st.selectbox(
         "Mã cổ phiếu",
-        ["FPT", "VNM", "HPG", "VCB", "TCB", "SSI", "VIC", "MWG"],
+        ticker_options,
     )
     if module == "PiT-RAG: truy xuất tài liệu":
         retrieval_query = st.text_input(
@@ -94,7 +74,7 @@ with st.sidebar:
         )
         retrieval_date = st.date_input(
             "Ngày ra quyết định",
-            value=date(2024, 6, 30),
+            value=date(2024, 4, 15),
         )
         run_retrieval = st.button(
             "Chạy time-gated retrieval",
@@ -122,20 +102,26 @@ with st.sidebar:
 
 if module == "PiT-RAG: truy xuất tài liệu":
     st.subheader("Time-gated Retrieval")
-    st.warning(
-        "Ba tài liệu dưới đây là dữ liệu giả lập để kiểm thử cơ chế thời gian, "
-        "không phải thông tin thật về doanh nghiệp."
+    st.info(
+        "Corpus hiện gồm ba tài liệu FPT năm 2024 từ website chính thức. "
+        "Nội dung lưu trong manifest là bản tóm tắt có kiểm chứng và không phải dữ liệu giả lập."
     )
     if not run_retrieval:
         st.info("Nhấn **Chạy time-gated retrieval** để xem tài liệu tương lai bị loại.")
         st.stop()
 
     decision_at = datetime.combine(retrieval_date, time(16, 0), tzinfo=VIETNAM_ZONE)
-    documents = demo_documents(ticker)
-    with TemporalDocumentStore() as store:
-        for document in documents:
-            store.add(document)
-        retrieval = store.retrieve(retrieval_query, ticker, decision_at)
+    try:
+        documents = load_official_documents(ticker)
+        if any(document.is_synthetic for document in documents):
+            raise DocumentManifestError("Official corpus must not contain synthetic records.")
+        with TemporalDocumentStore() as store:
+            for document in documents:
+                store.add(document)
+            retrieval = store.retrieve(retrieval_query, ticker, decision_at)
+    except DocumentManifestError as exc:
+        st.error(f"Không thể nạp corpus tài liệu: {exc}")
+        st.stop()
 
     audit1, audit2, audit3, audit4 = st.columns(4)
     audit1.metric("Tổng ứng viên", retrieval.total_candidates)
@@ -161,6 +147,7 @@ if module == "PiT-RAG: truy xuất tài liệu":
                     "từ khớp": ", ".join(result.matched_terms),
                     "trích đoạn": result.snippet,
                     "nguồn": result.document.source,
+                    "URL chính thức": result.document.source_url,
                 }
                 for result in retrieval.results
             ],
@@ -169,7 +156,7 @@ if module == "PiT-RAG: truy xuất tài liệu":
     else:
         st.info("Không có tài liệu đủ điều kiện khớp câu truy vấn tại thời điểm này.")
 
-    with st.expander("Xem toàn bộ kho giả lập, gồm tài liệu bị loại"):
+    with st.expander("Xem toàn bộ kho nguồn chính thức, gồm tài liệu bị loại"):
         st.dataframe(
             [
                 {
@@ -177,6 +164,8 @@ if module == "PiT-RAG: truy xuất tài liệu":
                     "event_time": document.event_time.astimezone(VIETNAM_ZONE).isoformat(),
                     "available_at": document.available_at.astimezone(VIETNAM_ZONE).isoformat(),
                     "được phép dùng": document.available_at <= retrieval.decision_at,
+                    "bằng chứng available_at": document.availability_evidence,
+                    "URL": document.source_url,
                     "hash": document.content_hash[:12],
                 }
                 for document in documents
@@ -185,7 +174,12 @@ if module == "PiT-RAG: truy xuất tài liệu":
         )
     st.success(
         "Retriever đã loại tài liệu chưa công khai trước khi xếp hạng. "
-        "Mốc này chưa gọi LLM và chưa có nhiều agent."
+        "Mốc này dùng dữ liệu nguồn FPT thật; chưa gọi LLM và chưa có nhiều agent."
+    )
+    st.warning(
+        "Giờ công bố lịch sử không có trên trang, nên hệ thống dùng chính sách bảo thủ: "
+        "tài liệu có ngày công bố D chỉ khả dụng từ 00:00 ngày D+1. Snapshot nội dung "
+        "được thu thập năm 2026 nên vẫn cần kiểm tra bản lưu trữ web trước thí nghiệm khóa."
     )
     st.stop()
 

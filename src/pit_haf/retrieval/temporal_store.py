@@ -59,6 +59,7 @@ class TemporalDocument:
     available_at: datetime
     retrieved_at: datetime
     source_url: str | None = None
+    availability_evidence: str = "unspecified"
     is_synthetic: bool = False
     content_hash: str = field(init=False)
 
@@ -68,6 +69,11 @@ class TemporalDocument:
         object.__setattr__(self, "title", _required_text(self.title, "title"))
         object.__setattr__(self, "text", _required_text(self.text, "text"))
         object.__setattr__(self, "source", _required_text(self.source, "source"))
+        object.__setattr__(
+            self,
+            "availability_evidence",
+            _required_text(self.availability_evidence, "availability_evidence"),
+        )
         if not isinstance(self.version, int) or isinstance(self.version, bool) or self.version < 1:
             raise ValueError("version must be a positive integer.")
         if self.source_url is not None:
@@ -100,6 +106,7 @@ class TemporalDocument:
                 "available_at": available_at.isoformat(),
                 "retrieved_at": retrieved_at.isoformat(),
                 "source_url": self.source_url,
+                "availability_evidence": self.availability_evidence,
                 "is_synthetic": self.is_synthetic,
             },
             ensure_ascii=False,
@@ -165,6 +172,7 @@ class TemporalDocumentStore:
                 available_at TEXT NOT NULL,
                 retrieved_at TEXT NOT NULL,
                 source_url TEXT,
+                availability_evidence TEXT NOT NULL,
                 is_synthetic INTEGER NOT NULL,
                 content_hash TEXT NOT NULL,
                 PRIMARY KEY (document_id, version)
@@ -203,8 +211,8 @@ class TemporalDocumentStore:
             INSERT INTO temporal_documents (
                 document_id, version, ticker, title, text, source,
                 event_time, available_at, retrieved_at, source_url,
-                is_synthetic, content_hash
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                availability_evidence, is_synthetic, content_hash
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 document.document_id,
@@ -217,6 +225,7 @@ class TemporalDocumentStore:
                 _database_time(document.available_at),
                 _database_time(document.retrieved_at),
                 document.source_url,
+                document.availability_evidence,
                 int(document.is_synthetic),
                 document.content_hash,
             ),
@@ -288,6 +297,7 @@ class TemporalDocumentStore:
             available_at=_parse_database_time(row["available_at"]),
             retrieved_at=_parse_database_time(row["retrieved_at"]),
             source_url=row["source_url"],
+            availability_evidence=row["availability_evidence"],
             is_synthetic=bool(row["is_synthetic"]),
         )
 

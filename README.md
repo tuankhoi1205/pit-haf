@@ -48,10 +48,10 @@ lọc ngày chưa bảo đảm Point-in-Time và không loại bỏ kiến thứ
 
 Hiện đã có provider, Point-in-Time Guard cho giá ngày, B0 Buy & Hold/VNINDEX,
 B1 MA Crossover và Temporal Document Store với Time-gated Retrieval. Chế độ
-PiT-RAG trong dashboard đang dùng tài liệu giả lập có gắn nhãn để minh họa và
-kiểm thử việc loại thông tin tương lai; chưa phải kết quả phân tích doanh nghiệp.
+PiT-RAG trong dashboard dùng manifest gồm ba bản tóm tắt đã đối chiếu với nguồn
+FPT chính thức năm 2024, kèm URL, bằng chứng ngày công bố và content hash.
 
-Thứ tự tiếp tục: nạp tài liệu Việt Nam thật và chốt `available_at` theo nguồn
+Thứ tự tiếp tục: tự động tải và lưu raw snapshot từ nguồn chính thức
 → single LLM/Ollama → Naive RAG → Agentic-RAG/verifier → prediction ledger
 → ablation và thí nghiệm khóa → luận văn.
 

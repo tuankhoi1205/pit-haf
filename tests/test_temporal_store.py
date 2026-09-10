@@ -63,6 +63,7 @@ def test_future_document_is_filtered_before_ranking_even_when_highly_relevant():
     assert audit.eligible_candidates == 1
     assert audit.excluded_future_candidates == 1
     assert audit.passed
+    assert audit.results[0].document.availability_evidence == "unspecified"
 
 
 def test_document_available_exactly_at_decision_time_is_eligible():
