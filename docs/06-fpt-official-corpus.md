@@ -9,8 +9,8 @@ Dashboard không còn dùng tài liệu giả lập. Corpus ban đầu gồm ba 
    trang ghi ngày 10/04/2024.
 2. [Thỏa thuận giữa Vingroup và FPT](https://fpt.com/vi/tin-tuc/fpt-ky-ket-hop-tac-voi-vingroup),
    trang ghi ngày 11/04/2024.
-3. [Báo cáo tài chính hợp nhất quý I/2024](https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2024/april/20240422---fpt---bao-cao-tai-chinh-hop-nhat-quy-1-nam-2024.pdf),
-   văn bản công bố ghi thông tin được đăng trên website ngày 22/04/2024.
+3. [Kết quả kinh doanh quý I/2024](https://fpt.com/en/news/doanh-thu-va-loi-nhuan-quy-1-cua-fpt-vuot-ke-hoach-e-ra),
+   trang FPT ghi ngày 22/04/2024 và các số liệu doanh thu, lợi nhuận quý I.
 
 Manifest nằm tại `data/documents/fpt_official_2024.jsonl`. Mỗi dòng có URL,
 nguồn, thời gian sự kiện, thời gian khả dụng, thời điểm thu thập, cách chứng
@@ -27,7 +27,7 @@ available_at = 00:00 ngày D+1, Asia/Ho_Chi_Minh
 ```
 
 Với `decision_at = 15/04/2024 16:00 +07:00`, hai bài ngày 10 và 11 tháng 4 đủ
-điều kiện; báo cáo tài chính công bố ngày 22 tháng 4 bị loại trước BM25.
+điều kiện; kết quả quý I công bố ngày 22 tháng 4 bị loại trước BM25.
 
 ## Bộ nạp manifest
 
@@ -52,8 +52,11 @@ sau lần công bố đầu tiên. Vì vậy corpus này đủ để kiểm th�
 thật nhưng chưa đủ để tuyên bố tái tạo hoàn hảo tập thông tin của năm 2024.
 
 Trước thí nghiệm khóa cần tải raw PDF/HTML, lưu hash và dùng bản lưu web có
-timestamp khi có thể. Đối với PDF công bố thông tin, bằng chứng ngày công bố
-ngay trong văn bản mạnh hơn ngày hiển thị của một bài tin.
+timestamp khi có thể. Trong lần chạy downloader ngày 11/09/2026, URL PDF báo
+cáo tài chính dùng ở phiên bản manifest trước trả HTTP 404. Corpus chuyển sang
+bài kết quả kinh doanh cùng ngày trên website FPT để có nguồn còn truy cập
+được; thay đổi này được giữ trong lịch sử Git. Link rot là một lý do cần lưu
+raw snapshot sớm.
 
 ## Cách trình bày khi bảo vệ
 

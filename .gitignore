@@ -10,5 +10,6 @@ __pycache__/
 outputs/*
 !outputs/.gitkeep
 data/cache/
+data/raw/
 docs/lich-su-khoi-phuc.txt
 AGENTS.md

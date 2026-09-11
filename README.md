@@ -16,6 +16,12 @@ Mở thư mục chứa README này trong VS Code. Trong PowerShell tại thư m�
 Frontend: http://localhost:8501. Chạy kiểm tra nguồn FPT bằng `.\run.ps1 data`.
 Không cần kích hoạt môi trường bằng Activate.ps1; script gọi Python trong `.venv`.
 
+Tải raw snapshot HTML/PDF từ các URL chính thức đã khai báo trong manifest:
+
+```powershell
+.\run.ps1 snapshot
+```
+
 Nếu PowerShell chặn `run.ps1`, chạy Streamlit trực tiếp:
 
 ```powershell
@@ -76,10 +82,10 @@ B1 MA Crossover và Temporal Document Store với Time-gated Retrieval. Chế đ
 PiT-RAG trong dashboard dùng manifest gồm ba bản tóm tắt đã đối chiếu với nguồn
 FPT chính thức năm 2024, kèm URL, bằng chứng ngày công bố và content hash. Chế
 độ Single LLM dùng Ollama, ép JSON Schema và chỉ chấp nhận citation thuộc tập
-bằng chứng đã vượt qua PiT gate.
+bằng chứng đã vượt qua PiT gate. Pipeline raw snapshot tải HTML/PDF chính thức,
+lưu bytes theo SHA-256 và tạo retrieval record bất biến cho từng lần thu thập.
 
-Thứ tự tiếp tục: tự động tải và lưu raw snapshot từ nguồn chính thức
-→ Naive RAG đối chứng → Agentic-RAG/verifier → prediction ledger
+Thứ tự tiếp tục: Naive RAG đối chứng → Agentic-RAG/verifier → prediction ledger
 → ablation và thí nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,

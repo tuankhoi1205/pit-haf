@@ -49,7 +49,7 @@ def test_checked_in_fpt_manifest_contains_only_official_real_records():
     assert not any(document.is_synthetic for document in documents)
 
 
-def test_real_fpt_corpus_excludes_q1_financial_report_before_publication():
+def test_real_fpt_corpus_excludes_q1_results_before_publication():
     documents = load_document_manifest(FPT_MANIFEST, allowed_hosts={"fpt.com"})
     with TemporalDocumentStore() as store:
         for document in documents:
@@ -63,7 +63,7 @@ def test_real_fpt_corpus_excludes_q1_financial_report_before_publication():
     assert audit.total_candidates == 3
     assert audit.eligible_candidates == 2
     assert audit.excluded_future_candidates == 1
-    assert "fpt-consolidated-fs-q1-2024" not in {
+    assert "fpt-q1-2024-results" not in {
         result.document.document_id for result in audit.results
     }
     assert audit.passed
