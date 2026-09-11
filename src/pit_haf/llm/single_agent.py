@@ -36,10 +36,10 @@ class GroundedAnalysis(BaseModel):
 
     stance: Literal["positive", "neutral", "negative", "insufficient_evidence"]
     confidence: float = Field(ge=0, le=1)
-    summary: str = Field(min_length=1, max_length=1500)
-    key_drivers: list[str] = Field(max_length=5)
-    risks: list[str] = Field(max_length=5)
-    citations: list[EvidenceCitation] = Field(max_length=8)
+    summary: str = Field(min_length=1, max_length=600)
+    key_drivers: list[str] = Field(max_length=3)
+    risks: list[str] = Field(max_length=3)
+    citations: list[EvidenceCitation] = Field(max_length=3)
 
     @model_validator(mode="after")
     def require_grounding_for_directional_stance(self) -> GroundedAnalysis:
@@ -57,6 +57,14 @@ class SingleAgentConfig:
     temperature: float = 0.0
     seed: int = 42
     context_window: int = 4096
+    max_evidence_items: int = 2
+    max_output_tokens: int = 700
+
+    def __post_init__(self) -> None:
+        if self.max_evidence_items < 1:
+            raise ValueError("max_evidence_items must be positive.")
+        if self.max_output_tokens < 1:
+            raise ValueError("max_output_tokens must be positive.")
 
 
 @dataclass(frozen=True)
@@ -78,7 +86,10 @@ class LLMServiceError(RuntimeError):
     """Raised when the local LLM call or its output cannot be trusted."""
 
 
-def _build_prompt(retrieval: RetrievalAudit) -> str:
+def _build_prompt(retrieval: RetrievalAudit, *, max_evidence_items: int | None = None) -> str:
+    selected_results = retrieval.results
+    if max_evidence_items is not None:
+        selected_results = selected_results[:max_evidence_items]
     evidence = [
         {
             "document_id": result.document.document_id,
@@ -88,7 +99,7 @@ def _build_prompt(retrieval: RetrievalAudit) -> str:
             "source_url": result.document.source_url,
             "available_at": result.document.available_at.isoformat(),
         }
-        for result in retrieval.results
+        for result in selected_results
     ]
     schema = GroundedAnalysis.model_json_schema()
     return (
@@ -99,7 +110,8 @@ def _build_prompt(retrieval: RetrievalAudit) -> str:
         f"EVIDENCE_JSON:\n{json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\n\n"
         "Bắt buộc trả đủ sáu trường trong schema. Khi stance khác insufficient_evidence, "
         "citations phải có ít nhất một phần tử và document_id phải sao chép nguyên văn "
-        "từ EVIDENCE_JSON.\n"
+        "từ EVIDENCE_JSON. Viết ngắn gọn: summary tối đa ba câu; key_drivers, risks và "
+        "citations mỗi trường tối đa ba phần tử.\n"
         "Trả về duy nhất một JSON object theo schema sau:\n"
         f"{json.dumps(schema, ensure_ascii=False, sort_keys=True)}"
     )
@@ -133,7 +145,11 @@ def run_single_agent(
             raise LLMServiceError("Future evidence reached the LLM boundary.")
 
     selected_config = config or SingleAgentConfig()
-    prompt = _build_prompt(retrieval)
+    selected_results = retrieval.results[: selected_config.max_evidence_items]
+    prompt = _build_prompt(
+        retrieval,
+        max_evidence_items=selected_config.max_evidence_items,
+    )
     prompt_hash = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     active_client = client or ollama.Client(host=selected_config.host)
     started_at = time.perf_counter()
@@ -151,6 +167,7 @@ def run_single_agent(
                 "temperature": selected_config.temperature,
                 "seed": selected_config.seed,
                 "num_ctx": selected_config.context_window,
+                "num_predict": selected_config.max_output_tokens,
             },
         )
     except Exception as exc:
@@ -165,7 +182,7 @@ def run_single_agent(
     except ValidationError as exc:
         raise LLMServiceError(f"Ollama output does not match the analysis schema: {exc}") from exc
 
-    evidence_ids = tuple(result.document.document_id for result in retrieval.results)
+    evidence_ids = tuple(result.document.document_id for result in selected_results)
     unknown_citations = {
         citation.document_id for citation in analysis.citations if citation.document_id not in evidence_ids
     }

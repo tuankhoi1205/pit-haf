@@ -81,6 +81,42 @@ def test_agent_prompt_contains_only_time_eligible_evidence():
     assert client.calls[0]["think"] is False
     assert client.calls[0]["options"]["temperature"] == 0
     assert client.calls[0]["options"]["num_ctx"] == 4096
+    assert client.calls[0]["options"]["num_predict"] == 700
+
+
+def test_agent_limits_prompt_to_top_ranked_evidence():
+    with TemporalDocumentStore() as store:
+        for index in range(4):
+            store.add(
+                doc(
+                    f"eligible-{index}",
+                    f"Doanh thu lợi nhuận tăng trưởng {index}.",
+                    10,
+                )
+            )
+        retrieval = store.retrieve(
+            "doanh thu lợi nhuận tăng trưởng",
+            "FPT",
+            datetime(2024, 4, 15, 16, 0, tzinfo=VN_TZ),
+        )
+    selected_ids = tuple(result.document.document_id for result in retrieval.results[:2])
+    client = FakeClient(valid_payload(selected_ids[0]))
+
+    run = run_single_agent(retrieval, client=client)
+
+    prompt = client.calls[0]["messages"][1]["content"]
+    assert run.evidence_ids == selected_ids
+    assert all(document_id in prompt for document_id in selected_ids)
+    assert all(
+        result.document.document_id not in prompt for result in retrieval.results[2:]
+    )
+
+
+def test_agent_config_rejects_invalid_budgets():
+    with pytest.raises(ValueError, match="max_evidence_items"):
+        SingleAgentConfig(max_evidence_items=0)
+    with pytest.raises(ValueError, match="max_output_tokens"):
+        SingleAgentConfig(max_output_tokens=0)
 
 
 def test_agent_rejects_citation_outside_eligible_evidence():

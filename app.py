@@ -12,6 +12,11 @@ from pit_haf.data.point_in_time import (
 from pit_haf.data.vnstock_provider import MarketDataError, VietnamMarketDataProvider
 from pit_haf.evaluation.buy_and_hold import compare_buy_and_hold
 from pit_haf.ingestion.document_manifest import DocumentManifestError, load_document_manifest
+from pit_haf.ingestion.raw_corpus import (
+    RawCorpusError,
+    RawCorpusMissingError,
+    build_raw_snapshot_corpus,
+)
 from pit_haf.llm.single_agent import (
     DEFAULT_OLLAMA_MODEL,
     LLMServiceError,
@@ -32,6 +37,7 @@ MA_CONFIG = MovingAverageConfig(
 FPT_DOCUMENT_MANIFEST = (
     Path(__file__).resolve().parent / "data" / "documents" / "fpt_official_2024.jsonl"
 )
+RAW_SNAPSHOT_ROOT = Path(__file__).resolve().parent / "data" / "raw"
 RETRIEVAL_MODULE = "PiT-RAG: truy xuất tài liệu"
 SINGLE_LLM_MODULE = "Single LLM + PiT-RAG"
 DOCUMENT_MODULES = {RETRIEVAL_MODULE, SINGLE_LLM_MODULE}
@@ -58,8 +64,19 @@ def load_official_documents(ticker: str) -> list[TemporalDocument]:
     )
 
 
+@st.cache_data(ttl=60, show_spinner=False)
+def load_retrieval_corpus(ticker: str):
+    """Prefer verified raw chunks and explicitly fall back when snapshots are absent."""
+    source_documents = load_official_documents(ticker)
+    try:
+        raw_corpus = build_raw_snapshot_corpus(source_documents, RAW_SNAPSHOT_ROOT)
+    except RawCorpusMissingError as exc:
+        return source_documents, source_documents, (), str(exc)
+    return source_documents, list(raw_corpus.documents), raw_corpus.sources, None
+
+
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M3.3: Baseline giá → Time-gated Retrieval → Single LLM có citation")
+st.caption("Mốc M3.5: Raw snapshot → Time-gated chunk retrieval → Single LLM có citation")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
@@ -122,8 +139,8 @@ if module in DOCUMENT_MODULES:
         else "Time-gated Retrieval"
     )
     st.info(
-        "Corpus hiện gồm ba tài liệu FPT năm 2024 từ website chính thức. "
-        "Nội dung lưu trong manifest là bản tóm tắt có kiểm chứng và không phải dữ liệu giả lập."
+        "Corpus nguồn gồm ba tài liệu FPT năm 2024 từ website chính thức. "
+        "Khi raw snapshot tồn tại, RAG tìm trong thân bài đã trích xuất và chia chunk."
     )
     if not run_retrieval:
         action = (
@@ -136,21 +153,50 @@ if module in DOCUMENT_MODULES:
 
     decision_at = datetime.combine(retrieval_date, time(16, 0), tzinfo=VIETNAM_ZONE)
     try:
-        documents = load_official_documents(ticker)
-        if any(document.is_synthetic for document in documents):
+        source_documents, retrieval_documents, snapshot_audits, fallback_reason = (
+            load_retrieval_corpus(ticker)
+        )
+        if any(document.is_synthetic for document in retrieval_documents):
             raise DocumentManifestError("Official corpus must not contain synthetic records.")
         with TemporalDocumentStore() as store:
-            for document in documents:
+            for document in retrieval_documents:
                 store.add(document)
             retrieval = store.retrieve(retrieval_query, ticker, decision_at)
-    except DocumentManifestError as exc:
+    except (DocumentManifestError, RawCorpusError) as exc:
         st.error(f"Không thể nạp corpus tài liệu: {exc}")
         st.stop()
 
+    if fallback_reason:
+        st.warning(
+            "Chưa có đủ raw snapshot nên RAG đang dùng ba bản tóm tắt trong manifest. "
+            f"Chi tiết: {fallback_reason}"
+        )
+    else:
+        st.success(
+            f"RAG đang dùng {len(retrieval_documents)} chunk trích từ "
+            f"{len(snapshot_audits)} raw snapshot đã kiểm tra hash."
+        )
+        with st.expander("Audit raw snapshot được dùng để tạo chunk"):
+            st.dataframe(
+                [
+                    {
+                        "document_id": audit.document_id,
+                        "retrieved_at": audit.retrieved_at.isoformat(),
+                        "content_type": audit.content_type,
+                        "content_validation": audit.content_validation,
+                        "số chunk": audit.chunk_count,
+                        "số byte": audit.byte_length,
+                        "raw_sha256": audit.raw_sha256,
+                    }
+                    for audit in snapshot_audits
+                ],
+                width="stretch",
+            )
+
     audit1, audit2, audit3, audit4 = st.columns(4)
-    audit1.metric("Tổng ứng viên", retrieval.total_candidates)
-    audit2.metric("Đủ điều kiện", retrieval.eligible_candidates)
-    audit3.metric("Tương lai bị loại", retrieval.excluded_future_candidates)
+    audit1.metric("Tổng chunk", retrieval.total_candidates)
+    audit2.metric("Chunk đủ điều kiện", retrieval.eligible_candidates)
+    audit3.metric("Chunk tương lai bị loại", retrieval.excluded_future_candidates)
     audit4.metric("PiT audit", "PASS" if retrieval.passed else "FAIL")
     st.code(
         f"{retrieval.temporal_filter}\n"
@@ -192,7 +238,7 @@ if module in DOCUMENT_MODULES:
                     "URL": document.source_url,
                     "hash": document.content_hash[:12],
                 }
-                for document in documents
+                for document in source_documents
             ],
             width="stretch",
         )
@@ -203,10 +249,15 @@ if module in DOCUMENT_MODULES:
             st.error("Không có bằng chứng phù hợp để gửi vào LLM.")
             st.stop()
         try:
+            llm_config = SingleAgentConfig(model=llm_model)
+            st.caption(
+                f"Ngân sách LLM: tối đa {llm_config.max_evidence_items} chunk xếp hạng cao "
+                f"nhất và {llm_config.max_output_tokens} token đầu ra."
+            )
             with st.spinner(f"Đang phân tích bằng {llm_model}..."):
                 llm_run = run_single_agent(
                     retrieval,
-                    SingleAgentConfig(model=llm_model),
+                    llm_config,
                 )
         except LLMServiceError as exc:
             st.error(f"Không thể chạy Single LLM: {exc}")
@@ -255,6 +306,9 @@ if module in DOCUMENT_MODULES:
                 f"model={llm_run.model}\n"
                 f"decision_at={llm_run.decision_at}\n"
                 f"prompt_hash={llm_run.prompt_hash}\n"
+                f"evidence_items={len(llm_run.evidence_ids)}/"
+                f"{llm_config.max_evidence_items}\n"
+                f"max_output_tokens={llm_config.max_output_tokens}\n"
                 f"pit_passed={llm_run.pit_passed}",
                 language="text",
             )

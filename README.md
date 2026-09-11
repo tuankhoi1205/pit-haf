@@ -84,6 +84,8 @@ FPT chính thức năm 2024, kèm URL, bằng chứng ngày công bố và conte
 độ Single LLM dùng Ollama, ép JSON Schema và chỉ chấp nhận citation thuộc tập
 bằng chứng đã vượt qua PiT gate. Pipeline raw snapshot tải HTML/PDF chính thức,
 lưu bytes theo SHA-256 và tạo retrieval record bất biến cho từng lần thu thập.
+Dashboard ưu tiên trích thân bài HTML thành các chunk có `available_at`, kiểm
+tra lại raw hash rồi mới đưa chunk vào Temporal Document Store.
 
 Thứ tự tiếp tục: Naive RAG đối chứng → Agentic-RAG/verifier → prediction ledger
 → ablation và thí nghiệm khóa → luận văn.
