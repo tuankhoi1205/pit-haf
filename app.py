@@ -3,6 +3,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from pit_haf.agents.evidence_verifier import verify_single_agent_run
 from pit_haf.backtest.ma_crossover import MovingAverageConfig, run_ma_crossover
 from pit_haf.data.point_in_time import (
     VIETNAM_ZONE,
@@ -76,7 +77,7 @@ def load_retrieval_corpus(ticker: str):
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M3.6: Naive-RAG control ↔ PiT-RAG → Single LLM có citation")
+st.caption("Mốc M3.7: PiT-RAG → Single LLM → Evidence Verifier có audit")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
@@ -325,6 +326,7 @@ if module in DOCUMENT_MODULES:
                     retrieval,
                     llm_config,
                 )
+                verification = verify_single_agent_run(llm_run, retrieval)
         except LLMServiceError as exc:
             st.error(f"Không thể chạy Single LLM: {exc}")
             st.info(
@@ -366,6 +368,51 @@ if module in DOCUMENT_MODULES:
             st.markdown(
                 f"- `{citation.document_id}` — {citation.claim} "
                 f"([nguồn chính thức]({cited_document.source_url}))"
+            )
+
+        st.divider()
+        st.subheader("Evidence Verifier")
+        st.caption(
+            "Verifier deterministic kiểm tra độc lập ID, thời gian, số liệu và mức khớp "
+            "từ khóa của từng citation; bước này không gọi thêm LLM."
+        )
+        verifier_labels = {"pass": "PASS", "weak": "WEAK", "fail": "FAIL"}
+        verify1, verify2, verify3, verify4 = st.columns(4)
+        verify1.metric("Verifier", verifier_labels[verification.overall_verdict])
+        verify2.metric(
+            "Citation PASS",
+            f"{verification.passed_count}/{verification.citation_count}",
+        )
+        verify3.metric("Citation WEAK", verification.weak_count)
+        verify4.metric("Citation FAIL", verification.failed_count)
+        st.dataframe(
+            [
+                {
+                    "document_id": check.document_id,
+                    "verdict": verifier_labels[check.verdict],
+                    "PiT": "PASS" if check.temporal_passed else "FAIL",
+                    "số liệu": "PASS" if check.numeric_passed else "FAIL",
+                    "khớp từ khóa": f"{check.lexical_support_ratio:.0%}",
+                    "số không có trong nguồn": ", ".join(check.missing_numbers),
+                    "lý do": "; ".join(check.reasons),
+                    "claim": check.claim,
+                }
+                for check in verification.citation_checks
+            ],
+            width="stretch",
+        )
+        if verification.run_issues:
+            st.error("; ".join(verification.run_issues))
+        if verification.overall_verdict == "pass":
+            st.success("Verifier: mọi citation đều vượt các kiểm tra deterministic.")
+        elif verification.overall_verdict == "weak":
+            st.warning(
+                "Verifier: không phát hiện lỗi cứng, nhưng có citation cần kiểm tra "
+                "ngữ nghĩa thủ công hoặc bằng Critic Agent."
+            )
+        else:
+            st.error(
+                "Verifier: có citation không đạt. Không nên dùng kết quả này để tạo tín hiệu."
             )
         with st.expander("Thông tin tái lập LLM"):
             st.code(

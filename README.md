@@ -88,8 +88,10 @@ Dashboard ưu tiên trích thân bài HTML thành các chunk có `available_at`,
 tra lại raw hash rồi mới đưa chunk vào Temporal Document Store.
 Chế độ PiT-RAG hiển thị thêm đối chứng Naive RAG dùng cùng BM25 nhưng bỏ time
 gate, nhờ đó đo trực tiếp số chunk tương lai lọt vào top-k.
+Single LLM được nối với Evidence Verifier deterministic để kiểm tra lại citation
+ID, ranh giới thời gian, số liệu và mức khớp từ khóa trước khi dùng kết quả.
 
-Thứ tự tiếp tục: Agentic-RAG/verifier → prediction ledger
+Thứ tự tiếp tục: Critic Agent → prediction ledger
 → ablation và thí nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,
