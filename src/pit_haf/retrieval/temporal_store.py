@@ -149,6 +149,42 @@ class RetrievalAudit:
         return all(result.document.available_at <= self.decision_at for result in self.results)
 
 
+@dataclass(frozen=True)
+class NaiveRetrievalAudit:
+    """Deliberately time-unsafe retrieval output used only as an ablation control."""
+
+    query: str
+    ticker: str
+    decision_at: datetime
+    total_candidates: int
+    historically_available_candidates: int
+    future_candidates: int
+    superseded_candidates: int
+    results: tuple[RetrievalResult, ...]
+    retrieval_policy: str = "NO available_at filter (ablation control)"
+
+    @property
+    def passed(self) -> bool:
+        """The intentionally unsafe control can never satisfy the PiT contract."""
+        return False
+
+    @property
+    def leaked_results(self) -> tuple[RetrievalResult, ...]:
+        return tuple(
+            result
+            for result in self.results
+            if result.document.available_at > self.decision_at
+        )
+
+    @property
+    def leaked_result_count(self) -> int:
+        return len(self.leaked_results)
+
+    @property
+    def leakage_detected(self) -> bool:
+        return bool(self.leaked_results)
+
+
 class TemporalDocumentStore:
     """SQLite document store whose primary retrieval invariant is time gating."""
 
@@ -283,6 +319,50 @@ class TemporalDocumentStore:
         if not audit.passed:
             raise RuntimeError("Point-in-Time invariant failed after document filtering.")
         return audit
+
+    def retrieve_without_time_gate(
+        self,
+        query: str,
+        ticker: str,
+        decision_at: datetime,
+        limit: int = 5,
+    ) -> NaiveRetrievalAudit:
+        """Rank all documents regardless of availability for the naive-RAG control."""
+        clean_query = _required_text(query, "query")
+        clean_ticker = _required_text(ticker, "ticker").upper()
+        decision = _aware_utc(decision_at, "decision_at")
+        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+            raise ValueError("limit must be a positive integer.")
+
+        rows = self._connection.execute(
+            """
+            SELECT * FROM temporal_documents
+            WHERE ticker = ?
+            ORDER BY available_at ASC, document_id ASC, version ASC
+            """,
+            (clean_ticker,),
+        ).fetchall()
+        all_versions = [self._document_from_row(row) for row in rows]
+        current_by_id: dict[str, TemporalDocument] = {}
+        for document in all_versions:
+            current = current_by_id.get(document.document_id)
+            if current is None or document.version > current.version:
+                current_by_id[document.document_id] = document
+        current_documents = list(current_by_id.values())
+        ranked = self._rank_bm25(clean_query, current_documents, limit)
+        historically_available = sum(
+            document.available_at <= decision for document in all_versions
+        )
+        return NaiveRetrievalAudit(
+            query=clean_query,
+            ticker=clean_ticker,
+            decision_at=decision,
+            total_candidates=len(all_versions),
+            historically_available_candidates=historically_available,
+            future_candidates=len(all_versions) - historically_available,
+            superseded_candidates=len(all_versions) - len(current_documents),
+            results=tuple(ranked),
+        )
 
     @staticmethod
     def _document_from_row(row: sqlite3.Row) -> TemporalDocument:

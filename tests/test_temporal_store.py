@@ -66,6 +66,45 @@ def test_future_document_is_filtered_before_ranking_even_when_highly_relevant():
     assert audit.results[0].document.availability_evidence == "unspecified"
 
 
+def test_naive_control_exposes_future_document_that_pit_retrieval_blocks():
+    past = document(
+        "past",
+        "Kế hoạch lợi nhuận",
+        "Lợi nhuận tăng trưởng từ hoạt động cốt lõi.",
+        "2024-04-20T08:00:00",
+    )
+    future = document(
+        "future",
+        "AI data center lợi nhuận tăng trưởng",
+        "Kết quả tương lai khớp AI data center lợi nhuận tăng trưởng.",
+        "2024-07-20T08:00:00",
+    )
+
+    with TemporalDocumentStore() as store:
+        store.add(past)
+        store.add(future)
+        pit = store.retrieve(
+            "AI data center lợi nhuận tăng trưởng",
+            "FPT",
+            at("2024-06-30T16:00:00"),
+        )
+        naive = store.retrieve_without_time_gate(
+            "AI data center lợi nhuận tăng trưởng",
+            "FPT",
+            at("2024-06-30T16:00:00"),
+        )
+
+    assert all(result.document.document_id != "future" for result in pit.results)
+    assert naive.results[0].document.document_id == "future"
+    assert naive.total_candidates == 2
+    assert naive.historically_available_candidates == 1
+    assert naive.future_candidates == 1
+    assert naive.leaked_result_count == 1
+    assert naive.leakage_detected
+    assert not naive.passed
+    assert naive.retrieval_policy == "NO available_at filter (ablation control)"
+
+
 def test_document_available_exactly_at_decision_time_is_eligible():
     item = document("boundary", "Kế hoạch", "Kế hoạch tăng trưởng", "2024-05-10T09:00:00")
     with TemporalDocumentStore() as store:

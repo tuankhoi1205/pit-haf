@@ -157,6 +157,22 @@ def test_agent_rejects_empty_evidence_without_calling_backend():
     assert not client.calls
 
 
+def test_agent_rejects_naive_time_unsafe_retrieval_without_calling_backend():
+    with TemporalDocumentStore() as store:
+        store.add(doc("eligible", "Lợi nhuận tăng trưởng.", 10))
+        store.add(doc("future", "Kết quả tương lai lợi nhuận tăng trưởng.", 25))
+        naive = store.retrieve_without_time_gate(
+            "lợi nhuận tăng trưởng",
+            "FPT",
+            datetime(2024, 4, 15, 16, 0, tzinfo=VN_TZ),
+        )
+    client = FakeClient(valid_payload("eligible"))
+
+    with pytest.raises(LLMServiceError, match="failed Point-in-Time audit"):
+        run_single_agent(naive, client=client)
+    assert not client.calls
+
+
 def test_agent_wraps_backend_connection_error():
     client = FakeClient(error=ConnectionError("server refused connection"))
 

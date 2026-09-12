@@ -76,7 +76,7 @@ def load_retrieval_corpus(ticker: str):
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M3.5: Raw snapshot → Time-gated chunk retrieval → Single LLM có citation")
+st.caption("Mốc M3.6: Naive-RAG control ↔ PiT-RAG → Single LLM có citation")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
@@ -162,6 +162,15 @@ if module in DOCUMENT_MODULES:
             for document in retrieval_documents:
                 store.add(document)
             retrieval = store.retrieve(retrieval_query, ticker, decision_at)
+            naive_retrieval = (
+                store.retrieve_without_time_gate(
+                    retrieval_query,
+                    ticker,
+                    decision_at,
+                )
+                if module == RETRIEVAL_MODULE
+                else None
+            )
     except (DocumentManifestError, RawCorpusError) as exc:
         st.error(f"Không thể nạp corpus tài liệu: {exc}")
         st.stop()
@@ -243,6 +252,63 @@ if module in DOCUMENT_MODULES:
             width="stretch",
         )
     st.success("Retriever đã loại tài liệu chưa công khai trước khi xếp hạng.")
+
+    if module == RETRIEVAL_MODULE and naive_retrieval is not None:
+        st.divider()
+        st.subheader("Đối chứng Naive RAG không có time gate")
+        st.caption(
+            "Naive RAG dùng cùng corpus, truy vấn, BM25 và top-k nhưng xếp hạng tất cả "
+            "chunk, kể cả chunk chưa được công bố tại decision_at."
+        )
+        naive1, naive2, naive3, naive4 = st.columns(4)
+        naive1.metric("Naive: tổng chunk", naive_retrieval.total_candidates)
+        naive2.metric("Naive: chunk tương lai được mở", naive_retrieval.future_candidates)
+        naive3.metric("Naive: tương lai trong top 5", naive_retrieval.leaked_result_count)
+        naive4.metric(
+            "Naive leakage audit",
+            "FAIL" if naive_retrieval.leakage_detected else "PASS",
+        )
+        st.code(
+            f"{naive_retrieval.retrieval_policy}\n"
+            f"decision_at = {decision_at.isoformat()}",
+            language="text",
+        )
+        st.dataframe(
+            [
+                {
+                    "hạng": rank,
+                    "document_id": result.document.document_id,
+                    "điểm BM25": round(result.score, 4),
+                    "available_at": result.document.available_at.astimezone(
+                        VIETNAM_ZONE
+                    ).isoformat(),
+                    "tài liệu tương lai": result.document.available_at > decision_at,
+                    "trích đoạn": result.snippet,
+                }
+                for rank, result in enumerate(naive_retrieval.results, start=1)
+            ],
+            width="stretch",
+        )
+        if naive_retrieval.leakage_detected:
+            leaked_ids = ", ".join(
+                result.document.document_id
+                for result in naive_retrieval.leaked_results
+            )
+            st.error(
+                f"Đối chứng Naive RAG đã đưa {naive_retrieval.leaked_result_count} chunk "
+                f"tương lai vào top 5: {leaked_ids}. Đây là kết quả FAIL mong đợi của "
+                "phép ablation; PiT-RAG phía trên vẫn PASS."
+            )
+        else:
+            st.info(
+                "Truy vấn này chưa làm tài liệu tương lai lọt vào top 5. Hãy đổi truy vấn "
+                "hoặc decision_at; việc không quan sát leakage không chứng minh Naive RAG an toàn."
+            )
+        st.caption(
+            "Không so sánh trực tiếp trị tuyệt đối điểm BM25 vì hai phương pháp xếp hạng "
+            "trên hai tập ứng viên khác nhau, làm IDF thay đổi. So sánh thứ hạng và số "
+            "chunk tương lai trong top-k."
+        )
 
     if module == SINGLE_LLM_MODULE:
         if not retrieval.results:

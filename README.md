@@ -86,8 +86,10 @@ bằng chứng đã vượt qua PiT gate. Pipeline raw snapshot tải HTML/PDF c
 lưu bytes theo SHA-256 và tạo retrieval record bất biến cho từng lần thu thập.
 Dashboard ưu tiên trích thân bài HTML thành các chunk có `available_at`, kiểm
 tra lại raw hash rồi mới đưa chunk vào Temporal Document Store.
+Chế độ PiT-RAG hiển thị thêm đối chứng Naive RAG dùng cùng BM25 nhưng bỏ time
+gate, nhờ đó đo trực tiếp số chunk tương lai lọt vào top-k.
 
-Thứ tự tiếp tục: Naive RAG đối chứng → Agentic-RAG/verifier → prediction ledger
+Thứ tự tiếp tục: Agentic-RAG/verifier → prediction ledger
 → ablation và thí nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,

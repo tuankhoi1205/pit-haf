@@ -1,6 +1,7 @@
 """Point-in-Time document storage and retrieval."""
 
 from pit_haf.retrieval.temporal_store import (
+    NaiveRetrievalAudit,
     RetrievalAudit,
     RetrievalResult,
     TemporalDocument,
@@ -8,6 +9,7 @@ from pit_haf.retrieval.temporal_store import (
 )
 
 __all__ = [
+    "NaiveRetrievalAudit",
     "RetrievalAudit",
     "RetrievalResult",
     "TemporalDocument",
