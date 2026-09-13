@@ -40,8 +40,8 @@ $env:OLLAMA_MODELS = 'D:\code\KLTN\ollama-models'
 ```
 
 Mở terminal thứ hai, chạy Streamlit như trên rồi chọn mô-đun
-`Single LLM + PiT-RAG`. Cấu hình mặc định dùng 4.096 token để phù hợp VRAM
-4 GB của RTX 3050 trên máy này.
+`Single LLM baseline + Critic Agent`. Hai vai trò gọi cùng model tuần tự. Cấu
+hình mặc định dùng 4.096 token để phù hợp VRAM 4 GB của RTX 3050 trên máy này.
 
 Trên máy hiện tại, Python nền 3.11 được đặt trong `.python/` và `.venv` trỏ
 vào bản này, nên lệnh chạy không phụ thuộc Python Windows Store trong AppData.
@@ -90,9 +90,11 @@ Chế độ PiT-RAG hiển thị thêm đối chứng Naive RAG dùng cùng BM25
 gate, nhờ đó đo trực tiếp số chunk tương lai lọt vào top-k.
 Single LLM được nối với Evidence Verifier deterministic để kiểm tra lại citation
 ID, ranh giới thời gian, số liệu và mức khớp từ khóa trước khi dùng kết quả.
+Critic Agent sau đó đọc lại đúng evidence của run ban đầu và trả
+`ACCEPT/REVISE/REJECT` cùng các finding có citation về suy diễn thiếu bằng
+chứng, mâu thuẫn, rủi ro bị bỏ sót hoặc confidence quá cao.
 
-Thứ tự tiếp tục: Critic Agent → prediction ledger
-→ ablation và thí nghiệm khóa → luận văn.
+Thứ tự tiếp tục: prediction ledger → ablation và thí nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,
 theo mong muốn học từng module trong cuộc trò chuyện gốc.

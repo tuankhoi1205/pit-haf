@@ -3,6 +3,11 @@ from pathlib import Path
 
 import streamlit as st
 
+from pit_haf.agents.critic_agent import (
+    CriticAgentConfig,
+    CriticAgentError,
+    run_critic_agent,
+)
 from pit_haf.agents.evidence_verifier import verify_single_agent_run
 from pit_haf.backtest.ma_crossover import MovingAverageConfig, run_ma_crossover
 from pit_haf.data.point_in_time import (
@@ -40,7 +45,7 @@ FPT_DOCUMENT_MANIFEST = (
 )
 RAW_SNAPSHOT_ROOT = Path(__file__).resolve().parent / "data" / "raw"
 RETRIEVAL_MODULE = "PiT-RAG: truy xuất tài liệu"
-SINGLE_LLM_MODULE = "Single LLM + PiT-RAG"
+SINGLE_LLM_MODULE = "Single LLM baseline + Critic Agent"
 DOCUMENT_MODULES = {RETRIEVAL_MODULE, SINGLE_LLM_MODULE}
 
 
@@ -77,7 +82,7 @@ def load_retrieval_corpus(ticker: str):
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M3.7: PiT-RAG → Single LLM → Evidence Verifier có audit")
+st.caption("Mốc M3.8: PiT-RAG → Single LLM → Evidence Verifier → Critic Agent")
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
@@ -107,7 +112,7 @@ with st.sidebar:
             llm_model = st.text_input("Ollama model", value=DEFAULT_OLLAMA_MODEL)
         run_retrieval = st.button(
             (
-                "Truy xuất và phân tích bằng LLM"
+                "Phân tích và phản biện bằng LLM"
                 if module == SINGLE_LLM_MODULE
                 else "Chạy time-gated retrieval"
             ),
@@ -135,7 +140,7 @@ with st.sidebar:
 
 if module in DOCUMENT_MODULES:
     st.subheader(
-        "Single LLM trên bằng chứng Point-in-Time"
+        "Phân tích và phản biện trên bằng chứng Point-in-Time"
         if module == SINGLE_LLM_MODULE
         else "Time-gated Retrieval"
     )
@@ -145,7 +150,7 @@ if module in DOCUMENT_MODULES:
     )
     if not run_retrieval:
         action = (
-            "Truy xuất và phân tích bằng LLM"
+            "Phân tích và phản biện bằng LLM"
             if module == SINGLE_LLM_MODULE
             else "Chạy time-gated retrieval"
         )
@@ -414,6 +419,98 @@ if module in DOCUMENT_MODULES:
             st.error(
                 "Verifier: có citation không đạt. Không nên dùng kết quả này để tạo tín hiệu."
             )
+
+        st.divider()
+        st.subheader("Critic Agent")
+        st.caption(
+            "Critic gọi LLM lần hai để tìm suy diễn vượt bằng chứng, mâu thuẫn, rủi ro "
+            "bị bỏ sót và độ tin cậy quá cao. Nó chỉ nhận đúng evidence của lần chạy đầu."
+        )
+        if verification.overall_verdict == "fail":
+            st.error("Critic bị chặn vì Evidence Verifier đã FAIL.")
+        else:
+            critic_config = CriticAgentConfig(model=llm_model)
+            try:
+                with st.spinner(f"Đang phản biện bằng {llm_model}..."):
+                    critic_run = run_critic_agent(
+                        llm_run,
+                        verification,
+                        retrieval,
+                        critic_config,
+                    )
+            except CriticAgentError as exc:
+                st.error(f"Không thể chạy Critic Agent: {exc}")
+            else:
+                critic_labels = {
+                    "accept": "ACCEPT",
+                    "revise": "REVISE",
+                    "reject": "REJECT",
+                }
+                critic1, critic2, critic3, critic4 = st.columns(4)
+                critic1.metric(
+                    "Phán quyết Critic",
+                    critic_labels[critic_run.assessment.verdict],
+                )
+                critic2.metric(
+                    "Stance đề xuất",
+                    stance_labels[critic_run.assessment.recommended_stance],
+                )
+                critic3.metric(
+                    "Độ tin cậy đề xuất",
+                    f"{critic_run.assessment.recommended_confidence:.0%}",
+                )
+                critic4.metric(
+                    "Thời gian Critic",
+                    f"{critic_run.latency_seconds:.2f}s",
+                )
+                st.write("**Kết luận phản biện**")
+                st.write(critic_run.assessment.summary)
+
+                category_labels = {
+                    "unsupported_inference": "Suy diễn thiếu bằng chứng",
+                    "contradiction": "Mâu thuẫn",
+                    "missing_risk": "Bỏ sót rủi ro",
+                    "overconfidence": "Quá tự tin",
+                }
+                if critic_run.assessment.findings:
+                    st.write("**Các vấn đề Critic phát hiện**")
+                    st.dataframe(
+                        [
+                            {
+                                "mức độ": finding.severity.upper(),
+                                "loại": category_labels[finding.category],
+                                "kết luận được xét": finding.claim_under_review,
+                                "phản biện": finding.critique,
+                                "evidence": ", ".join(finding.evidence_ids),
+                            }
+                            for finding in critic_run.assessment.findings
+                        ],
+                        width="stretch",
+                    )
+                if critic_run.assessment.verdict == "accept":
+                    st.success("Critic chấp nhận phân tích trong phạm vi evidence hiện có.")
+                elif critic_run.assessment.verdict == "revise":
+                    st.warning("Critic yêu cầu chỉnh lại phân tích trước khi dùng tiếp.")
+                else:
+                    st.error("Critic bác bỏ phân tích; không được chuyển thành tín hiệu.")
+
+                with st.expander("Thông tin tái lập Critic"):
+                    st.code(
+                        f"model={critic_run.model}\n"
+                        f"decision_at={critic_run.decision_at}\n"
+                        f"source_prompt_hash={critic_run.source_prompt_hash}\n"
+                        f"critic_prompt_hash={critic_run.prompt_hash}\n"
+                        f"evidence_items={len(critic_run.evidence_ids)}\n"
+                        f"verifier_verdict={critic_run.verifier_verdict}\n"
+                        f"pit_passed={critic_run.pit_passed}",
+                        language="text",
+                    )
+                    st.json(critic_run.raw_response)
+                st.info(
+                    "Critic hiện dùng cùng model với agent phân tích để phù hợp phần cứng. "
+                    "Hai vai trò có prompt và output riêng nhưng lỗi của chúng có thể tương quan."
+                )
+
         with st.expander("Thông tin tái lập LLM"):
             st.code(
                 f"model={llm_run.model}\n"
