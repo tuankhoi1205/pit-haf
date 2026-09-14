@@ -78,6 +78,8 @@ def test_agent_prompt_contains_only_time_eligible_evidence():
     assert "Kết quả tương lai" not in prompt
     assert run.evidence_ids == ("eligible-document",)
     assert run.pit_passed
+    assert run.forecast_horizon_sessions == 5
+    assert "5 phiên giao dịch tiếp theo" in prompt
     assert client.calls[0]["think"] is False
     assert client.calls[0]["options"]["temperature"] == 0
     assert client.calls[0]["options"]["num_ctx"] == 4096
@@ -117,6 +119,8 @@ def test_agent_config_rejects_invalid_budgets():
         SingleAgentConfig(max_evidence_items=0)
     with pytest.raises(ValueError, match="max_output_tokens"):
         SingleAgentConfig(max_output_tokens=0)
+    with pytest.raises(ValueError, match="forecast_horizon_sessions"):
+        SingleAgentConfig(forecast_horizon_sessions=0)
 
 
 def test_agent_rejects_citation_outside_eligible_evidence():

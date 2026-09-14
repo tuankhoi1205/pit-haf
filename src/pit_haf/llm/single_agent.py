@@ -59,12 +59,15 @@ class SingleAgentConfig:
     context_window: int = 4096
     max_evidence_items: int = 2
     max_output_tokens: int = 700
+    forecast_horizon_sessions: int = 5
 
     def __post_init__(self) -> None:
         if self.max_evidence_items < 1:
             raise ValueError("max_evidence_items must be positive.")
         if self.max_output_tokens < 1:
             raise ValueError("max_output_tokens must be positive.")
+        if self.forecast_horizon_sessions < 1:
+            raise ValueError("forecast_horizon_sessions must be positive.")
 
 
 @dataclass(frozen=True)
@@ -80,13 +83,19 @@ class SingleAgentRun:
     evidence_ids: tuple[str, ...]
     decision_at: str
     pit_passed: bool
+    forecast_horizon_sessions: int
 
 
 class LLMServiceError(RuntimeError):
     """Raised when the local LLM call or its output cannot be trusted."""
 
 
-def _build_prompt(retrieval: RetrievalAudit, *, max_evidence_items: int | None = None) -> str:
+def _build_prompt(
+    retrieval: RetrievalAudit,
+    *,
+    max_evidence_items: int | None = None,
+    forecast_horizon_sessions: int = 5,
+) -> str:
     selected_results = retrieval.results
     if max_evidence_items is not None:
         selected_results = selected_results[:max_evidence_items]
@@ -105,8 +114,9 @@ def _build_prompt(retrieval: RetrievalAudit, *, max_evidence_items: int | None =
     return (
         f"Phân tích mã {retrieval.ticker} tại decision_at={retrieval.decision_at.isoformat()}.\n"
         f"Câu hỏi nghiên cứu: {retrieval.query}\n"
-        "Đánh giá hàm ý của bằng chứng đối với triển vọng doanh nghiệp tại đúng thời điểm "
-        "ra quyết định. Không dự báo mức giá cụ thể.\n\n"
+        "Đánh giá hướng tác động của bằng chứng lên cổ phiếu trong "
+        f"{forecast_horizon_sessions} phiên giao dịch tiếp theo kể từ decision_at. "
+        "Không dự báo mức giá cụ thể.\n\n"
         f"EVIDENCE_JSON:\n{json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\n\n"
         "Bắt buộc trả đủ sáu trường trong schema. Khi stance khác insufficient_evidence, "
         "citations phải có ít nhất một phần tử và document_id phải sao chép nguyên văn "
@@ -149,6 +159,7 @@ def run_single_agent(
     prompt = _build_prompt(
         retrieval,
         max_evidence_items=selected_config.max_evidence_items,
+        forecast_horizon_sessions=selected_config.forecast_horizon_sessions,
     )
     prompt_hash = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     active_client = client or ollama.Client(host=selected_config.host)
@@ -202,4 +213,5 @@ def run_single_agent(
         evidence_ids=evidence_ids,
         decision_at=retrieval.decision_at.isoformat(),
         pit_passed=True,
+        forecast_horizon_sessions=selected_config.forecast_horizon_sessions,
     )

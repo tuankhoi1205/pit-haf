@@ -61,6 +61,7 @@ def run_for(citation: EvidenceCitation, *, decision_at: str | None = None) -> Si
         evidence_ids=("fpt-guidance__chunk_0001",),
         decision_at=decision_at or retrieval().decision_at.isoformat(),
         pit_passed=True,
+        forecast_horizon_sessions=5,
     )
 
 

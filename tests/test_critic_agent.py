@@ -91,6 +91,7 @@ def original_run(*, invented_number: bool = False) -> SingleAgentRun:
         evidence_ids=("eligible-document",),
         decision_at=DECISION_AT.isoformat(),
         pit_passed=True,
+        forecast_horizon_sessions=5,
     )
 
 
@@ -144,6 +145,7 @@ def test_critic_prompt_contains_only_original_time_eligible_evidence():
     assert critic_run.evidence_ids == ("eligible-document",)
     assert critic_run.pit_passed
     assert critic_run.source_prompt_hash == run.prompt_hash
+    assert critic_run.forecast_horizon_sessions == 5
     assert client.calls[0]["think"] is False
     assert client.calls[0]["options"]["temperature"] == 0
     assert client.calls[0]["options"]["num_predict"] == 1000
@@ -265,6 +267,15 @@ def test_critic_schema_requires_finding_for_revision():
 
     with pytest.raises(ValueError, match="requires at least one finding"):
         CriticAssessment.model_validate(payload)
+
+
+def test_critic_schema_supports_horizon_mismatch_finding():
+    payload = revised_payload()
+    payload["findings"][0]["category"] = "horizon_mismatch"
+
+    assessment = CriticAssessment.model_validate(payload)
+
+    assert assessment.findings[0].category == "horizon_mismatch"
 
 
 def test_critic_wraps_backend_connection_error():

@@ -29,6 +29,7 @@ Critic được giao bốn loại phản biện ngữ nghĩa:
 - `contradiction`: kết luận mâu thuẫn với evidence;
 - `missing_risk`: bỏ qua rủi ro có trong evidence;
 - `overconfidence`: confidence cao hơn mức corpus nhỏ có thể hỗ trợ.
+- `horizon_mismatch`: bằng chứng dài hạn chưa hỗ trợ dự báo ở chân trời ngắn.
 
 Mọi finding phải citation vào evidence gốc. Citation lạ làm cả critic run thất
 bại. Confidence đề xuất không được cao hơn confidence của phân tích ban đầu.

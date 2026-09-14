@@ -93,8 +93,14 @@ ID, ranh giới thời gian, số liệu và mức khớp từ khóa trước kh
 Critic Agent sau đó đọc lại đúng evidence của run ban đầu và trả
 `ACCEPT/REVISE/REJECT` cùng các finding có citation về suy diễn thiếu bằng
 chứng, mâu thuẫn, rủi ro bị bỏ sót hoặc confidence quá cao.
+Mỗi dự báo khóa chân trời mặc định năm phiên và được ghi vào Prediction Ledger
+SQLite theo transaction append-only. Ledger lưu đầy đủ hai prompt/output,
+retrieval, verifier và Critic; trigger chặn sửa/xóa và chuỗi SHA-256 phát hiện
+record bị can thiệp. Dữ liệu ledger cục bộ nằm trong `data/ledger/` và không đưa
+vào Git.
 
-Thứ tự tiếp tục: prediction ledger → ablation và thí nghiệm khóa → luận văn.
+Thứ tự tiếp tục: outcome labeler → signal policy/backtest → ablation và thí
+nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,
 theo mong muốn học từng module trong cuộc trò chuyện gốc.

@@ -1,3 +1,4 @@
+import os
 from datetime import date, datetime, time
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from pit_haf.agents.critic_agent import (
     run_critic_agent,
 )
 from pit_haf.agents.evidence_verifier import verify_single_agent_run
+from pit_haf.audit.prediction_ledger import PredictionLedger, PredictionLedgerError
 from pit_haf.backtest.ma_crossover import MovingAverageConfig, run_ma_crossover
 from pit_haf.data.point_in_time import (
     VIETNAM_ZONE,
@@ -44,6 +46,12 @@ FPT_DOCUMENT_MANIFEST = (
     Path(__file__).resolve().parent / "data" / "documents" / "fpt_official_2024.jsonl"
 )
 RAW_SNAPSHOT_ROOT = Path(__file__).resolve().parent / "data" / "raw"
+PREDICTION_LEDGER_PATH = Path(
+    os.environ.get(
+        "PIT_HAF_LEDGER_PATH",
+        str(Path(__file__).resolve().parent / "data" / "ledger" / "predictions.sqlite3"),
+    )
+)
 RETRIEVAL_MODULE = "PiT-RAG: truy xuất tài liệu"
 SINGLE_LLM_MODULE = "Single LLM baseline + Critic Agent"
 DOCUMENT_MODULES = {RETRIEVAL_MODULE, SINGLE_LLM_MODULE}
@@ -82,7 +90,9 @@ def load_retrieval_corpus(ticker: str):
 
 
 st.title("PiT-HAF — Phân tích cổ phiếu Việt Nam")
-st.caption("Mốc M3.8: PiT-RAG → Single LLM → Evidence Verifier → Critic Agent")
+st.caption(
+    "Mốc M3.9: PiT-RAG → Single LLM → Evidence Verifier → Critic → Prediction Ledger"
+)
 
 with st.sidebar:
     st.header("Cấu hình thí nghiệm")
@@ -110,6 +120,13 @@ with st.sidebar:
         )
         if module == SINGLE_LLM_MODULE:
             llm_model = st.text_input("Ollama model", value=DEFAULT_OLLAMA_MODEL)
+            forecast_horizon_sessions = st.number_input(
+                "Chân trời dự báo (phiên giao dịch)",
+                min_value=1,
+                max_value=60,
+                value=5,
+                step=1,
+            )
         run_retrieval = st.button(
             (
                 "Phân tích và phản biện bằng LLM"
@@ -321,10 +338,14 @@ if module in DOCUMENT_MODULES:
             st.error("Không có bằng chứng phù hợp để gửi vào LLM.")
             st.stop()
         try:
-            llm_config = SingleAgentConfig(model=llm_model)
+            llm_config = SingleAgentConfig(
+                model=llm_model,
+                forecast_horizon_sessions=int(forecast_horizon_sessions),
+            )
             st.caption(
                 f"Ngân sách LLM: tối đa {llm_config.max_evidence_items} chunk xếp hạng cao "
-                f"nhất và {llm_config.max_output_tokens} token đầu ra."
+                f"nhất, {llm_config.max_output_tokens} token đầu ra và chân trời "
+                f"{llm_config.forecast_horizon_sessions} phiên."
             )
             with st.spinner(f"Đang phân tích bằng {llm_model}..."):
                 llm_run = run_single_agent(
@@ -347,7 +368,10 @@ if module in DOCUMENT_MODULES:
             "insufficient_evidence": "Chưa đủ bằng chứng",
         }
         llm1, llm2, llm3, llm4 = st.columns(4)
-        llm1.metric("Nhận định", stance_labels[llm_run.analysis.stance])
+        llm1.metric(
+            f"Nhận định {llm_run.forecast_horizon_sessions} phiên",
+            stance_labels[llm_run.analysis.stance],
+        )
         llm2.metric("Độ tin cậy", f"{llm_run.analysis.confidence:.0%}")
         llm3.metric("Số bằng chứng", len(llm_run.evidence_ids))
         llm4.metric("Thời gian LLM", f"{llm_run.latency_seconds:.2f}s")
@@ -471,6 +495,7 @@ if module in DOCUMENT_MODULES:
                     "contradiction": "Mâu thuẫn",
                     "missing_risk": "Bỏ sót rủi ro",
                     "overconfidence": "Quá tự tin",
+                    "horizon_mismatch": "Lệch chân trời dự báo",
                 }
                 if critic_run.assessment.findings:
                     st.write("**Các vấn đề Critic phát hiện**")
@@ -501,6 +526,8 @@ if module in DOCUMENT_MODULES:
                         f"source_prompt_hash={critic_run.source_prompt_hash}\n"
                         f"critic_prompt_hash={critic_run.prompt_hash}\n"
                         f"evidence_items={len(critic_run.evidence_ids)}\n"
+                        f"forecast_horizon_sessions="
+                        f"{critic_run.forecast_horizon_sessions}\n"
                         f"verifier_verdict={critic_run.verifier_verdict}\n"
                         f"pit_passed={critic_run.pit_passed}",
                         language="text",
@@ -511,6 +538,49 @@ if module in DOCUMENT_MODULES:
                     "Hai vai trò có prompt và output riêng nhưng lỗi của chúng có thể tương quan."
                 )
 
+                st.divider()
+                st.subheader("Prediction Ledger")
+                try:
+                    ledger = PredictionLedger(PREDICTION_LEDGER_PATH)
+                    ledger_receipt = ledger.append(
+                        retrieval,
+                        llm_run,
+                        verification,
+                        critic_run,
+                    )
+                    ledger_audit = ledger.verify()
+                except PredictionLedgerError as exc:
+                    st.error(f"Không thể ghi Prediction Ledger: {exc}")
+                else:
+                    ledger1, ledger2, ledger3, ledger4 = st.columns(4)
+                    ledger1.metric("Ledger record", f"#{ledger_receipt.sequence}")
+                    ledger2.metric(
+                        "Hash chain",
+                        "PASS" if ledger_audit.chain_valid else "FAIL",
+                    )
+                    ledger3.metric(
+                        "Đủ điều kiện tạo tín hiệu",
+                        "CÓ" if ledger_receipt.signal_eligible else "KHÔNG",
+                    )
+                    ledger4.metric(
+                        "Tổng record",
+                        ledger_audit.record_count,
+                    )
+                    st.code(
+                        f"path={ledger_receipt.path}\n"
+                        f"record_hash={ledger_receipt.record_hash}\n"
+                        f"previous_record_hash={ledger_receipt.previous_record_hash}",
+                        language="text",
+                    )
+                    st.success(
+                        "Đã ghi nguyên tử retrieval, hai prompt/output, verifier và "
+                        "Critic vào ledger append-only."
+                    )
+                    st.caption(
+                        "Nhãn lợi suất tương lai đang PENDING. Chỉ record có Verifier "
+                        "PASS và Critic ACCEPT mới được đánh dấu đủ điều kiện tạo tín hiệu."
+                    )
+
         with st.expander("Thông tin tái lập LLM"):
             st.code(
                 f"model={llm_run.model}\n"
@@ -518,6 +588,7 @@ if module in DOCUMENT_MODULES:
                 f"prompt_hash={llm_run.prompt_hash}\n"
                 f"evidence_items={len(llm_run.evidence_ids)}/"
                 f"{llm_config.max_evidence_items}\n"
+                f"forecast_horizon_sessions={llm_run.forecast_horizon_sessions}\n"
                 f"max_output_tokens={llm_config.max_output_tokens}\n"
                 f"pit_passed={llm_run.pit_passed}",
                 language="text",

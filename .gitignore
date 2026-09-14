@@ -11,5 +11,6 @@ outputs/*
 !outputs/.gitkeep
 data/cache/
 data/raw/
+data/ledger/
 docs/lich-su-khoi-phuc.txt
 AGENTS.md
