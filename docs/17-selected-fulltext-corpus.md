@@ -54,27 +54,47 @@ hơn số tài liệu vì một số công bố có nhiều attachment. Không c
 metadata-only. Snapshot manifest chuẩn hóa toàn bộ file thành
 `TemporalDocument`, khóa 36 ticker, URL chính thức, timestamp và provenance.
 
-## Pilot raw snapshot và dung lượng
+## Download plan và raw snapshot có resume
 
-Sáu PDF FPT đã được tải thử bằng `pit_haf.ingestion.raw_snapshot`: ba công bố và
-ba báo cáo tài chính. Tất cả đều có chữ ký `%PDF`, content hash và record bất
-biến. Raw bytes nằm trong `data/raw/` và không đưa vào Git.
+`pit_haf.ingestion.download_plan` xếp toàn bộ 1.616 attachment theo thứ tự có
+thể tái lập:
+
+1. 700 attachment từng xuất hiện trong PiT top-5, số decision point tham chiếu
+   giảm dần;
+2. 916 báo cáo tài chính cốt lõi còn lại;
+3. trong cùng mức ưu tiên: ticker, `available_at`, `document_id`.
 
 ```powershell
+.\run.ps1 download-plan
+.\run.ps1 snapshot-batch
 .\run.ps1 snapshot-inventory
 ```
 
-Inventory hiện có:
+Downloader kiểm tra lại metadata, manifest content hash, byte length, SHA-256
+và chữ ký PDF trước khi tái sử dụng file cũ. File hợp lệ không tính vào quota.
+File bị sửa được ghi là lỗi thay vì âm thầm tải đè. Mỗi lần `snapshot-batch`
+dùng soft quota 128 MiB và giới hạn 50 MiB mỗi file. Quota được kiểm tra trước
+mỗi request nên tổng mới có thể vượt tối đa kích thước một file. Log chi tiết
+của batch gần nhất nằm trong `data/cache/vn30_snapshot_batch_latest.json`; đây
+là artifact vận hành và không đưa vào Git.
 
-- 6 file `captured`;
-- 1.610 file `pending`;
+## Batch đầu và dung lượng
+
+Batch đầu tải 136 PDF mới (133,71 MiB), nhận lại 6 PDF FPT pilot đã có và không
+gặp lỗi. Tổng mới vượt quota 128 MiB là 5,71 MiB do file cuối phải hoàn thành
+trước khi biết kích thước thực. Raw bytes nằm trong `data/raw/` và không đưa
+vào Git.
+
+Inventory sau batch có:
+
+- 142 file `captured`;
+- 1.474 file `pending`;
 - 0 file lỗi;
-- 37,17 MiB đã tải.
+- 170,88 MiB đã tải.
 
-Ba công bố mẫu trung bình 0,90 MiB; ba báo cáo tài chính mẫu trung bình 11,49
-MiB. Ngoại suy thô cho 1.616 attachment cho kết quả khoảng 11 GiB. Đây chỉ là
-ước lượng từ sáu file, không phải kích thước cam kết. Vì vậy lần tải toàn bộ cần
-chạy theo batch có quota dung lượng, resume từ inventory và ghi lỗi từng file.
+Ước lượng ban đầu khoảng 11 GiB được suy ra từ sáu file pilot, nên chỉ dùng để
+lập kế hoạch dung lượng. Các batch tiếp theo tiếp tục bằng cùng lệnh; downloader
+resume từ raw snapshot đã kiểm chứng và chỉ dùng quota cho file mới.
 
 Mốc này mới chứng minh đường dữ liệu từ catalog tới PDF thật. Full-text RAG chỉ
 được tuyên bố sau khi PDF được trích text, kiểm tra tỷ lệ trang có nội dung và

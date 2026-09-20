@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-09-20T07:20:00.829360+00:00",
+  "generated_at": "2026-09-20T07:31:58.075095+00:00",
   "document_count": 1616,
   "status_counts": {
-    "captured": 6,
-    "pending": 1610
+    "captured": 142,
+    "pending": 1474
   },
-  "captured_bytes": 38972804,
-  "captured_mib": 37.167362213134766,
+  "captured_bytes": 179181301,
+  "captured_mib": 170.88060474395752,
   "input_sha256": {
     "snapshot_manifest": "dfff28336f548dba3a9eb2f482f311c6df71a020196323c03e74d7999b577827"
   },
   "output_path": "data/documents/vn30_snapshot_inventory_2022_2025.csv",
-  "output_sha256": "5157107cb66f54c7030a3969e21184acbd7bf4442331108fc917976e52acf617"
+  "output_sha256": "dae09d4ff806df17e0062ab4d8c8b7d72e78c0b6d2345596a6703f3fb61597e1"
 }

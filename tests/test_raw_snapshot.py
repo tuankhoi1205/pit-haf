@@ -11,6 +11,8 @@ from pit_haf.ingestion.raw_snapshot import (
     RawSnapshotError,
     capture_document_snapshot,
     capture_document_snapshots,
+    capture_snapshot_batch,
+    load_existing_snapshot,
 )
 from pit_haf.retrieval.temporal_store import TemporalDocument
 
@@ -214,3 +216,107 @@ def test_batch_uses_one_retrieval_timestamp(tmp_path):
     assert {snapshot.retrieved_at for snapshot in snapshots} == {
         datetime(2026, 9, 11, 2, tzinfo=ZoneInfo("UTC"))
     }
+
+
+def test_existing_snapshot_is_verified_and_reused_without_network(tmp_path):
+    source = document()
+    captured = capture_document_snapshot(
+        source,
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+        transport=fake_transport(),
+    )
+
+    existing = load_existing_snapshot(
+        source,
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+    )
+    batch = capture_snapshot_batch(
+        [source],
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+        transport=lambda *_args: pytest.fail("verified snapshot must not be downloaded"),
+    )
+
+    assert existing is not None
+    assert existing.raw_sha256 == captured.raw_sha256
+    assert [snapshot.document_id for snapshot in batch.reused] == [source.document_id]
+    assert not batch.captured
+    assert batch.new_bytes == 0
+
+
+def test_tampered_existing_snapshot_is_failure_instead_of_redownload(tmp_path):
+    source = document()
+    snapshot = capture_document_snapshot(
+        source,
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+        transport=fake_transport(),
+    )
+    tampered = bytearray(snapshot.blob_path.read_bytes())
+    tampered[-1] ^= 1
+    snapshot.blob_path.write_bytes(tampered)
+
+    batch = capture_snapshot_batch(
+        [source],
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+        transport=lambda *_args: pytest.fail("tampered snapshot must be reported"),
+    )
+
+    assert not batch.captured
+    assert not batch.reused
+    assert len(batch.failures) == 1
+    assert "SHA-256 mismatch" in batch.failures[0].error
+
+
+def test_soft_quota_defers_documents_after_one_new_file(tmp_path):
+    first = document()
+    second = replace(first, document_id="second")
+
+    batch = capture_snapshot_batch(
+        [first, second],
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+        max_total_bytes=6,
+        transport=lambda *_args: DownloadedResource(
+            final_url="https://fpt.com/report.pdf",
+            status_code=200,
+            headers={"Content-Type": "application/pdf"},
+            content=b"%PDF-x",
+        ),
+    )
+
+    assert [snapshot.document_id for snapshot in batch.captured] == [first.document_id]
+    assert batch.new_bytes == 6
+    assert batch.deferred_document_ids == (second.document_id,)
+
+
+def test_reused_file_does_not_consume_batch_quota(tmp_path):
+    first = document()
+    second = replace(first, document_id="second")
+    capture_document_snapshot(
+        first,
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+        transport=fake_transport(),
+    )
+
+    batch = capture_snapshot_batch(
+        [first, second],
+        tmp_path,
+        allowed_hosts={"fpt.com"},
+        max_total_bytes=6,
+        transport=lambda *_args: DownloadedResource(
+            final_url="https://fpt.com/report.pdf",
+            status_code=200,
+            headers={"Content-Type": "application/pdf"},
+            content=b"%PDF-x",
+        ),
+    )
+
+    assert [snapshot.document_id for snapshot in batch.reused] == [first.document_id]
+    assert [snapshot.document_id for snapshot in batch.captured] == [second.document_id]
+    assert batch.new_bytes == 6
+    assert not batch.deferred_document_ids

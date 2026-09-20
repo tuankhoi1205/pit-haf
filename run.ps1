@@ -1,4 +1,4 @@
-param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','adjustment-audit','labels','pilot','retrieval-full','corpus-select','attachments','snapshot-manifest','snapshot-inventory')][string]$Task = 'app')
+param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','adjustment-audit','labels','pilot','retrieval-full','corpus-select','attachments','snapshot-manifest','download-plan','snapshot-batch','snapshot-inventory')][string]$Task = 'app')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonExe = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
@@ -17,6 +17,18 @@ switch ($Task) {
   'corpus-select' { & $pythonExe -m pit_haf.ingestion.corpus_selection }
   'attachments' { & $pythonExe -m pit_haf.ingestion.attachment_resolver }
   'snapshot-manifest' { & $pythonExe -m pit_haf.ingestion.attachment_manifest }
+  'download-plan' { & $pythonExe -m pit_haf.ingestion.download_plan }
+  'snapshot-batch' {
+    & $pythonExe -m pit_haf.ingestion.raw_snapshot `
+      --manifest data/documents/vn30_snapshot_manifest_2022_2025.jsonl `
+      --output data/raw/vn30_2022_2025 `
+      --allowed-host staticfile.hsx.vn `
+      --id-file data/documents/vn30_snapshot_download_plan_2022_2025.csv `
+      --max-total-bytes 134217728 `
+      --max-bytes 52428800 `
+      --timeout-seconds 45 `
+      --summary data/cache/vn30_snapshot_batch_latest.json
+  }
   'snapshot-inventory' { & $pythonExe -m pit_haf.ingestion.snapshot_inventory }
   'pilot' { & $pythonExe -m pit_haf.evaluation.pilot_retrieval }
   'retrieval-full' {

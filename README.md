@@ -97,6 +97,8 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
 .\run.ps1 corpus-select
 .\run.ps1 attachments
 .\run.ps1 snapshot-manifest
+.\run.ps1 download-plan
+.\run.ps1 snapshot-batch
 .\run.ps1 snapshot-inventory
 ```
 
@@ -118,8 +120,11 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
   trong top-5 tại 1.143 điểm.
 - Corpus chọn lọc: 1.577 tài liệu phủ 36 mã và 1.410/1.410 decision point;
   resolver HOSE chuyển chúng thành 1.616 attachment có URL file chính thức.
-- Raw pilot: 6 PDF FPT đã được tải, kiểm tra chữ ký PDF và SHA-256; inventory
-  hiện ghi 6 `captured`, 1.610 `pending`, không có lỗi.
+- Download plan: 700 attachment từng được PiT top-5 dùng được ưu tiên theo số
+  decision point tham chiếu; 916 báo cáo tài chính cốt lõi còn lại ở tier 2.
+- Raw snapshot: batch đầu tải 136 PDF mới và tái sử dụng 6 PDF pilot sau khi
+  kiểm tra metadata/hash; inventory hiện ghi 142 `captured`, 1.474 `pending`,
+  không có lỗi (170,88 MiB).
 
 Các con số, chính sách thời gian, đường dẫn output và giới hạn của dữ liệu được
 ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog metadata đã được

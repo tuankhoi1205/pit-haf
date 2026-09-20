@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import html
 import json
+import os
 import re
 import urllib.error
 import urllib.parse
@@ -57,6 +59,28 @@ class RawSnapshot:
     final_url: str
     blob_path: Path
     metadata_path: Path
+
+
+@dataclass(frozen=True)
+class SnapshotFailure:
+    """One explicit failure in a resumable snapshot batch."""
+
+    document_id: str
+    source_url: str
+    error: str
+
+
+@dataclass(frozen=True)
+class SnapshotBatchResult:
+    """Captured, reused, failed and quota-deferred work for one batch."""
+
+    retrieved_at: datetime
+    captured: tuple[RawSnapshot, ...]
+    reused: tuple[RawSnapshot, ...]
+    failures: tuple[SnapshotFailure, ...]
+    deferred_document_ids: tuple[str, ...]
+    new_bytes: int
+    max_total_bytes: int | None
 
 
 SnapshotTransport = Callable[
@@ -204,6 +228,106 @@ def _write_immutable(path: Path, content: bytes) -> None:
             raise RawSnapshotError(f"Immutable snapshot path has different content: {path}")
 
 
+def load_existing_snapshot(
+    document: TemporalDocument,
+    output_root: str | Path,
+    *,
+    allowed_hosts: set[str] | frozenset[str],
+) -> RawSnapshot | None:
+    """Return the newest verified local snapshot, or None when none was captured."""
+    root = Path(output_root).resolve()
+    ticker = _safe_component(document.ticker, "ticker")
+    document_id = _safe_component(document.document_id, "document_id")
+    records_dir = root / ticker / document_id / f"v{document.version}" / "records"
+    metadata_paths = sorted(records_dir.glob("*.json")) if records_dir.is_dir() else []
+    if not metadata_paths:
+        return None
+    normalized_hosts = frozenset(host.casefold() for host in allowed_hosts)
+    if not normalized_hosts:
+        raise RawSnapshotError("At least one allowed source host is required.")
+    candidates: list[tuple[datetime, Path, dict[str, Any]]] = []
+    try:
+        for metadata_path in metadata_paths:
+            payload = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                raise RawSnapshotError(
+                    f"Snapshot metadata must be an object: {metadata_path}"
+                )
+            retrieved_value = payload.get("retrieved_at")
+            if not isinstance(retrieved_value, str):
+                raise RawSnapshotError(f"Snapshot has no retrieved_at: {metadata_path}")
+            retrieved_at = datetime.fromisoformat(retrieved_value)
+            if retrieved_at.tzinfo is None or retrieved_at.utcoffset() is None:
+                raise RawSnapshotError(
+                    f"Snapshot retrieved_at needs timezone: {metadata_path}"
+                )
+            candidates.append(
+                (retrieved_at.astimezone(timezone.utc), metadata_path, payload)
+            )
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        raise RawSnapshotError(f"Cannot validate existing snapshot: {exc}") from exc
+
+    retrieved_at, metadata_path, metadata = max(candidates, key=lambda item: item[0])
+    if metadata.get("document_id") != document.document_id:
+        raise RawSnapshotError("Existing snapshot document_id mismatch.")
+    if metadata.get("document_version") != document.version:
+        raise RawSnapshotError("Existing snapshot document_version mismatch.")
+    if metadata.get("manifest_content_hash") != document.content_hash:
+        raise RawSnapshotError("Existing snapshot manifest content hash mismatch.")
+    source_url = metadata.get("source_url")
+    final_url = metadata.get("final_url")
+    if source_url != document.source_url:
+        raise RawSnapshotError("Existing snapshot source URL mismatch.")
+    if not isinstance(source_url, str) or not isinstance(final_url, str):
+        raise RawSnapshotError("Existing snapshot has invalid source URLs.")
+    _validate_https_url(source_url, normalized_hosts)
+    _validate_https_url(final_url, normalized_hosts)
+    content_type = metadata.get("content_type")
+    if not isinstance(content_type, str) or content_type not in SUPPORTED_MEDIA_TYPES:
+        raise RawSnapshotError("Existing snapshot has unsupported content type.")
+    relative_value = metadata.get("blob_path")
+    if not isinstance(relative_value, str) or not relative_value:
+        raise RawSnapshotError("Existing snapshot has no blob_path.")
+    relative_path = Path(relative_value)
+    if relative_path.is_absolute():
+        raise RawSnapshotError("Existing snapshot blob_path must be relative.")
+    blob_path = (root / relative_path).resolve()
+    if not blob_path.is_relative_to(root):
+        raise RawSnapshotError("Existing snapshot blob_path escapes raw root.")
+    try:
+        content = blob_path.read_bytes()
+    except OSError as exc:
+        raise RawSnapshotError(f"Cannot read existing snapshot blob: {exc}") from exc
+    byte_length = metadata.get("byte_length")
+    if (
+        not isinstance(byte_length, int)
+        or isinstance(byte_length, bool)
+        or byte_length < 1
+        or len(content) != byte_length
+    ):
+        raise RawSnapshotError("Existing snapshot byte length mismatch.")
+    raw_sha256 = metadata.get("raw_sha256")
+    actual_sha256 = hashlib.sha256(content).hexdigest()
+    if not isinstance(raw_sha256, str) or raw_sha256 != actual_sha256:
+        raise RawSnapshotError("Existing snapshot raw SHA-256 mismatch.")
+    content_validation = _validate_resource_identity(document, content_type, content)
+    if metadata.get("content_validation") != content_validation:
+        raise RawSnapshotError("Existing snapshot content validation mismatch.")
+    return RawSnapshot(
+        document_id=document.document_id,
+        version=document.version,
+        retrieved_at=retrieved_at,
+        content_type=content_type,
+        content_validation=content_validation,
+        byte_length=byte_length,
+        raw_sha256=raw_sha256,
+        source_url=source_url,
+        final_url=final_url,
+        blob_path=blob_path,
+        metadata_path=metadata_path,
+    )
+
+
 def capture_document_snapshot(
     document: TemporalDocument,
     output_root: str | Path,
@@ -333,6 +457,145 @@ def capture_document_snapshots(
     ]
 
 
+def capture_snapshot_batch(
+    documents: Sequence[TemporalDocument],
+    output_root: str | Path,
+    *,
+    allowed_hosts: set[str] | frozenset[str],
+    retrieved_at: datetime | None = None,
+    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    max_total_bytes: int | None = None,
+    refresh: bool = False,
+    transport: SnapshotTransport | None = None,
+) -> SnapshotBatchResult:
+    """Capture an ordered batch, reusing verified files and respecting a soft quota.
+
+    The quota is checked before each new download. Because the response size is only
+    known after download, new_bytes may exceed max_total_bytes by at most one file.
+    """
+    if max_total_bytes is not None and (
+        not isinstance(max_total_bytes, int)
+        or isinstance(max_total_bytes, bool)
+        or max_total_bytes < 1
+    ):
+        raise RawSnapshotError("max_total_bytes must be a positive integer.")
+    batch_time = _normalize_retrieved_at(retrieved_at)
+    captured: list[RawSnapshot] = []
+    reused: list[RawSnapshot] = []
+    failures: list[SnapshotFailure] = []
+    deferred: list[str] = []
+    new_bytes = 0
+    for document in documents:
+        try:
+            if not refresh:
+                existing = load_existing_snapshot(
+                    document,
+                    output_root,
+                    allowed_hosts=allowed_hosts,
+                )
+                if existing is not None:
+                    reused.append(existing)
+                    continue
+            if max_total_bytes is not None and new_bytes >= max_total_bytes:
+                deferred.append(document.document_id)
+                continue
+            snapshot = capture_document_snapshot(
+                document,
+                output_root,
+                allowed_hosts=allowed_hosts,
+                retrieved_at=batch_time,
+                timeout_seconds=timeout_seconds,
+                max_bytes=max_bytes,
+                transport=transport,
+            )
+            captured.append(snapshot)
+            new_bytes += snapshot.byte_length
+        except RawSnapshotError as exc:
+            failures.append(
+                SnapshotFailure(
+                    document_id=document.document_id,
+                    source_url=document.source_url or "",
+                    error=str(exc),
+                )
+            )
+    return SnapshotBatchResult(
+        retrieved_at=batch_time,
+        captured=tuple(captured),
+        reused=tuple(reused),
+        failures=tuple(failures),
+        deferred_document_ids=tuple(deferred),
+        new_bytes=new_bytes,
+        max_total_bytes=max_total_bytes,
+    )
+
+
+def _load_ordered_document_ids(path: Path) -> list[str]:
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            if reader.fieldnames is None or "document_id" not in reader.fieldnames:
+                raise RawSnapshotError("ID file must contain a document_id column.")
+            identities = [str(row.get("document_id") or "").strip() for row in reader]
+    except OSError as exc:
+        raise RawSnapshotError(f"Cannot read ID file {path}: {exc}") from exc
+    if not identities or any(not identity for identity in identities):
+        raise RawSnapshotError("ID file contains no usable document IDs.")
+    if len(identities) != len(set(identities)):
+        raise RawSnapshotError("ID file contains duplicate document IDs.")
+    return identities
+
+
+def _snapshot_payload(snapshot: RawSnapshot) -> dict[str, object]:
+    return {
+        "document_id": snapshot.document_id,
+        "content_type": snapshot.content_type,
+        "content_validation": snapshot.content_validation,
+        "byte_length": snapshot.byte_length,
+        "raw_sha256": snapshot.raw_sha256,
+        "blob_path": str(snapshot.blob_path),
+        "metadata_path": str(snapshot.metadata_path),
+    }
+
+
+def _batch_payload(batch: SnapshotBatchResult) -> dict[str, object]:
+    return {
+        "schema_version": 1,
+        "retrieved_at": batch.retrieved_at.isoformat(),
+        "quota_policy": (
+            "soft quota checked before each new download; may exceed by one file"
+            if batch.max_total_bytes is not None
+            else "unlimited"
+        ),
+        "max_total_bytes": batch.max_total_bytes,
+        "new_bytes": batch.new_bytes,
+        "captured_count": len(batch.captured),
+        "reused_count": len(batch.reused),
+        "failure_count": len(batch.failures),
+        "deferred_count": len(batch.deferred_document_ids),
+        "captured": [_snapshot_payload(snapshot) for snapshot in batch.captured],
+        "reused": [_snapshot_payload(snapshot) for snapshot in batch.reused],
+        "failures": [
+            {
+                "document_id": failure.document_id,
+                "source_url": failure.source_url,
+                "error": failure.error,
+            }
+            for failure in batch.failures
+        ],
+        "deferred_document_ids": list(batch.deferred_document_ids),
+    }
+
+
+def _write_json_atomic(path: Path, payload: Mapping[str, object]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    os.replace(temporary, path)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -344,12 +607,20 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--ticker")
     parser.add_argument("--allowed-host", action="append", default=["fpt.com"])
     parser.add_argument("--document-id", action="append", default=[])
+    parser.add_argument("--id-file", type=Path)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--max-bytes", type=int, default=DEFAULT_MAX_BYTES)
+    parser.add_argument("--max-total-bytes", type=int)
+    parser.add_argument("--timeout-seconds", type=float, default=DEFAULT_TIMEOUT_SECONDS)
+    parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--summary", type=Path)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
+    if args.document_id and args.id_file:
+        raise RawSnapshotError("Use either --document-id or --id-file, not both.")
     allowed_hosts = set(args.allowed_host)
     documents = load_document_manifest(
         args.manifest,
@@ -360,7 +631,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         documents = [document for document in documents if document.ticker == ticker]
         if not documents:
             raise RawSnapshotError(f"Manifest has no documents for ticker {ticker}.")
-    if args.document_id:
+    if args.id_file:
+        ordered_ids = _load_ordered_document_ids(args.id_file)
+        documents_by_id = {document.document_id: document for document in documents}
+        missing = set(ordered_ids) - set(documents_by_id)
+        if missing:
+            raise RawSnapshotError(
+                f"Requested document_id not found: {', '.join(sorted(missing))}."
+            )
+        documents = [documents_by_id[document_id] for document_id in ordered_ids]
+    elif args.document_id:
         wanted = set(args.document_id)
         documents = [document for document in documents if document.document_id in wanted]
         missing = wanted - {document.document_id for document in documents}
@@ -372,50 +652,36 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.limit < 1:
             raise RawSnapshotError("limit must be positive.")
         documents = documents[: args.limit]
-    batch_time = datetime.now(timezone.utc)
-    snapshots: list[RawSnapshot] = []
-    failures: list[dict[str, str]] = []
-    for document in documents:
-        try:
-            snapshots.append(
-                capture_document_snapshot(
-                    document,
-                    args.output,
-                    allowed_hosts=allowed_hosts,
-                    retrieved_at=batch_time,
-                )
-            )
-        except RawSnapshotError as exc:
-            failures.append(
-                {
-                    "document_id": document.document_id,
-                    "source_url": document.source_url or "",
-                    "error": str(exc),
-                }
-            )
-    print(
-        json.dumps(
-            {
-                "retrieved_at": batch_time.isoformat(),
-                "snapshots": [
-                    {
-                        "document_id": snapshot.document_id,
-                        "content_type": snapshot.content_type,
-                        "content_validation": snapshot.content_validation,
-                        "byte_length": snapshot.byte_length,
-                        "raw_sha256": snapshot.raw_sha256,
-                        "blob_path": str(snapshot.blob_path),
-                        "metadata_path": str(snapshot.metadata_path),
-                    }
-                    for snapshot in snapshots
-                ],
-                "failures": failures,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
+    batch = capture_snapshot_batch(
+        documents,
+        args.output,
+        allowed_hosts=allowed_hosts,
+        timeout_seconds=args.timeout_seconds,
+        max_bytes=args.max_bytes,
+        max_total_bytes=args.max_total_bytes,
+        refresh=args.refresh,
     )
-    return 1 if failures else 0
+    payload = _batch_payload(batch)
+    if args.summary:
+        _write_json_atomic(args.summary, payload)
+    console_payload = {
+        key: payload[key]
+        for key in (
+            "retrieved_at",
+            "quota_policy",
+            "max_total_bytes",
+            "new_bytes",
+            "captured_count",
+            "reused_count",
+            "failure_count",
+            "deferred_count",
+        )
+    }
+    console_payload["failures"] = payload["failures"]
+    if args.summary:
+        console_payload["summary_path"] = args.summary.as_posix()
+    print(json.dumps(console_payload, ensure_ascii=False, indent=2))
+    return 1 if batch.failures else 0
 
 
 if __name__ == "__main__":
