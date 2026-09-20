@@ -1,4 +1,4 @@
-param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','adjustment-audit','labels','pilot','retrieval-full')][string]$Task = 'app')
+param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','adjustment-audit','labels','pilot','retrieval-full','corpus-select','attachments','snapshot-manifest','snapshot-inventory')][string]$Task = 'app')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonExe = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
@@ -14,6 +14,10 @@ switch ($Task) {
   'decisions' { & $pythonExe -m pit_haf.evaluation.decision_points }
   'adjustment-audit' { & $pythonExe -m pit_haf.evaluation.price_adjustment_audit }
   'labels' { & $pythonExe -m pit_haf.evaluation.outcome_labels }
+  'corpus-select' { & $pythonExe -m pit_haf.ingestion.corpus_selection }
+  'attachments' { & $pythonExe -m pit_haf.ingestion.attachment_resolver }
+  'snapshot-manifest' { & $pythonExe -m pit_haf.ingestion.attachment_manifest }
+  'snapshot-inventory' { & $pythonExe -m pit_haf.ingestion.snapshot_inventory }
   'pilot' { & $pythonExe -m pit_haf.evaluation.pilot_retrieval }
   'retrieval-full' {
     & $pythonExe -m pit_haf.evaluation.pilot_retrieval `

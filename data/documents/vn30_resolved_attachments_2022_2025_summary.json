@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-20T07:13:32.144543+00:00",
+  "selected_document_count": 1577,
+  "resolved_parent_document_count": 1577,
+  "attachment_manifest_row_count": 1616,
+  "resolution_status_counts": {
+    "resolved": 1616
+  },
+  "cache_action_counts": {
+    "direct": 924,
+    "downloaded": 653
+  },
+  "input_sha256": {
+    "selection_manifest": "ad14be00337b465967733a1783ab2787b4228aa79ddc553ac9327d1e07267ed7"
+  },
+  "output_path": "data/documents/vn30_resolved_attachments_2022_2025.jsonl",
+  "output_sha256": "c3c62989b6157c05791c9116a5ae376c87a40d3b35e6f9fba7eae63c7e28d816"
+}

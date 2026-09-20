@@ -100,8 +100,20 @@ def _default_transport(
     timeout_seconds: float,
     max_bytes: int,
 ) -> DownloadedResource:
+    parsed_url = urllib.parse.urlsplit(url)
+    request_url = urllib.parse.urlunsplit(
+        (
+            parsed_url.scheme,
+            parsed_url.netloc,
+            urllib.parse.quote(urllib.parse.unquote(parsed_url.path), safe="/%:@"),
+            urllib.parse.quote_plus(
+                urllib.parse.unquote_plus(parsed_url.query), safe="=&%:@"
+            ),
+            parsed_url.fragment,
+        )
+    )
     request = urllib.request.Request(
-        url,
+        request_url,
         headers={
             "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.1",
             "User-Agent": "PiT-HAF-research-snapshot/0.1",
@@ -329,8 +341,10 @@ def _build_parser() -> argparse.ArgumentParser:
         default=Path("data/documents/fpt_official_2024.jsonl"),
     )
     parser.add_argument("--output", type=Path, default=Path("data/raw"))
-    parser.add_argument("--ticker", default="FPT")
+    parser.add_argument("--ticker")
     parser.add_argument("--allowed-host", action="append", default=["fpt.com"])
+    parser.add_argument("--document-id", action="append", default=[])
+    parser.add_argument("--limit", type=int)
     return parser
 
 
@@ -340,8 +354,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     documents = load_document_manifest(
         args.manifest,
         allowed_hosts=allowed_hosts,
-        expected_ticker=args.ticker,
     )
+    if args.ticker:
+        ticker = args.ticker.strip().upper()
+        documents = [document for document in documents if document.ticker == ticker]
+        if not documents:
+            raise RawSnapshotError(f"Manifest has no documents for ticker {ticker}.")
+    if args.document_id:
+        wanted = set(args.document_id)
+        documents = [document for document in documents if document.document_id in wanted]
+        missing = wanted - {document.document_id for document in documents}
+        if missing:
+            raise RawSnapshotError(
+                f"Requested document_id not found: {', '.join(sorted(missing))}."
+            )
+    if args.limit is not None:
+        if args.limit < 1:
+            raise RawSnapshotError("limit must be positive.")
+        documents = documents[: args.limit]
     batch_time = datetime.now(timezone.utc)
     snapshots: list[RawSnapshot] = []
     failures: list[dict[str, str]] = []

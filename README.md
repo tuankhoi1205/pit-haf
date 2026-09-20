@@ -94,6 +94,10 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
 .\run.ps1 labels
 .\run.ps1 pilot
 .\run.ps1 retrieval-full
+.\run.ps1 corpus-select
+.\run.ps1 attachments
+.\run.ps1 snapshot-manifest
+.\run.ps1 snapshot-inventory
 ```
 
 - Universe: 8 kỳ cơ cấu, 240 dòng thành viên và 36 mã duy nhất.
@@ -112,11 +116,15 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
   lai trong PiT retrieval. Naive RAG bị leakage tại 76/94 điểm.
 - Full retrieval audit: 1.410/1.410 điểm vượt time gate; Naive RAG bị leakage
   trong top-5 tại 1.143 điểm.
+- Corpus chọn lọc: 1.577 tài liệu phủ 36 mã và 1.410/1.410 decision point;
+  resolver HOSE chuyển chúng thành 1.616 attachment có URL file chính thức.
+- Raw pilot: 6 PDF FPT đã được tải, kiểm tra chữ ký PDF và SHA-256; inventory
+  hiện ghi 6 `captured`, 1.610 `pending`, không có lỗi.
 
 Các con số, chính sách thời gian, đường dẫn output và giới hạn của dữ liệu được
-ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog hiện là metadata và
-tóm tắt HOSE; bước tải/trích toàn văn PDF sẽ được thực hiện có chọn lọc từ
-catalog, không tải ngẫu nhiên hàng nghìn file.
+ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog metadata đã được
+chuyển thành corpus chọn lọc, attachment manifest và inventory; xem
+`docs/17-selected-fulltext-corpus.md`.
 
 Kiểm chứng giá điều chỉnh và hợp đồng outcome được ghi tại
 `docs/16-price-adjustment-outcome-labels.md`. Outcome hiện là nhãn gộp, chưa trừ
@@ -153,7 +161,7 @@ retrieval, verifier và Critic; trigger chặn sửa/xóa và chuỗi SHA-256 ph
 record bị can thiệp. Dữ liệu ledger cục bộ nằm trong `data/ledger/` và không đưa
 vào Git.
 
-Thứ tự tiếp tục: tải và trích toàn văn tài liệu được chọn → sinh dự báo khóa
+Thứ tự tiếp tục: tải theo batch có quota và trích text PDF → sinh dự báo khóa
 theo decision point → signal policy/backtest sau chi phí → ablation và thí
 nghiệm khóa → luận văn.
 

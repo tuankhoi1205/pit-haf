@@ -101,6 +101,10 @@ kết quả dự báo hoặc lợi nhuận giao dịch.
 .\run.ps1 labels
 .\run.ps1 pilot
 .\run.ps1 retrieval-full
+.\run.ps1 corpus-select
+.\run.ps1 attachments
+.\run.ps1 snapshot-manifest
+.\run.ps1 snapshot-inventory
 .\run.ps1 test
 .\run.ps1 lint
 ```
@@ -115,7 +119,7 @@ Kết quả hiện tại chứng minh được bốn điểm: universe tránh su
 nguồn tài liệu có mốc thời gian và định danh; decision schedule có thể tái lập;
 time gate ngăn tài liệu tương lai ở quy mô toàn bộ VN30 lịch sử.
 
-Kết quả hiện tại chưa chứng minh khả năng sinh lời, chưa đánh giá LLM/agent trên
-1.380 điểm hoàn chỉnh, và chưa dùng toàn văn của mọi PDF. Các việc tiếp theo là
-chọn và trích toàn văn tài liệu, sinh dự báo khóa, rồi chạy signal policy và
+Kết quả hiện tại chưa chứng minh khả năng sinh lời và chưa đánh giá LLM/agent
+trên 1.380 điểm hoàn chỉnh. Corpus PDF đã được chọn và resolve; các việc tiếp
+theo là tải theo batch, trích text, sinh dự báo khóa, rồi chạy signal policy và
 backtest sau chi phí.
