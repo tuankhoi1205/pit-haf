@@ -1,4 +1,4 @@
-"""Daily Vietnamese market data from Vnstock 4.0.7 / KBS.
+"""Daily Vietnamese market data from Vnstock 4.0.7 / KBS and VCI.
 
 This adapter validates data and units. Date filtering alone is NOT a complete
 Point-in-Time guarantee: publication times and historical revisions still matter.
@@ -37,7 +37,7 @@ def _date_range(start: str, end: str) -> tuple[pd.Timestamp, pd.Timestamp]:
 def normalize_ohlcv(
     raw: pd.DataFrame, *, start: str, end: str, asset_type: AssetType
 ) -> pd.DataFrame:
-    """Validate KBS bars, filter inclusive dates, and convert equity prices to VND.
+    """Validate source bars, filter inclusive dates, and convert equity prices to VND.
 
     session_date is a daily bar label, NOT the time its close became available.
     This pure transformation does not make network requests or change raw.
@@ -47,8 +47,9 @@ def normalize_ohlcv(
         raise ValueError("asset_type must be equity or index.")
     if not isinstance(raw, pd.DataFrame) or raw.empty:
         raise MarketDataError("The source returned no rows.")
-    if str(raw.attrs.get("source", "")).upper() != "KBS":
-        raise MarketDataError("Expected KBS metadata; refusing an unknown price unit.")
+    source = str(raw.attrs.get("source", "")).upper()
+    if source not in {"KBS", "VCI"}:
+        raise MarketDataError("Expected KBS/VCI metadata; refusing an unknown price unit.")
     if not raw.columns.is_unique:
         raise MarketDataError("The source returned duplicate column names.")
     missing = set(REQUIRED_COLUMNS) - set(raw.columns)
@@ -96,7 +97,7 @@ def normalize_ohlcv(
     frame["volume"] = frame["volume"].astype("int64")
     frame = frame.sort_values("session_date").reset_index(drop=True)
     frame.attrs = {
-        "source": "KBS",
+        "source": source,
         "interval": "1D",
         "asset_type": asset_type,
         "price_unit": "VND" if asset_type == "equity" else "points",
@@ -145,14 +146,24 @@ class VietnamMarketDataProvider:
 
         market = Market()
         asset = market.equity(symbol) if asset_type == "equity" else market.index(symbol)
+        source = "kbs" if asset_type == "equity" else "vci"
         try:
             raw = asset.ohlcv(
-                start=start, end=end, interval="1D", count=None, source="kbs"
+                start=start, end=end, interval="1D", count=None, source=source
             )
         except Exception as exc:
-            raise MarketDataError(f"Could not download {symbol} from Vnstock/KBS.") from exc
+            raise MarketDataError(
+                f"Could not download {symbol} from Vnstock/{source.upper()}."
+            ) from exc
         if not isinstance(raw, pd.DataFrame) or raw.empty:
-            raise MarketDataError(f"Vnstock/KBS returned no data for {symbol}.")
+            raise MarketDataError(
+                f"Vnstock/{source.upper()} returned no data for {symbol}."
+            )
+        raw.attrs.update(
+            source=source.upper(),
+            symbol=symbol,
+            interval="1D",
+        )
         return raw
 
 

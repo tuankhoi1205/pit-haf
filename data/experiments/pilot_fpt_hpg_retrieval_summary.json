@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-19T09:07:18.168899+00:00",
+  "run_scope": "pilot",
+  "tickers": [
+    "FPT",
+    "HPG"
+  ],
+  "decision_point_count": 94,
+  "complete_horizon_count": 92,
+  "document_count": 486,
+  "query": "doanh thu lợi nhuận kết quả kinh doanh báo cáo tài chính dòng tiền rủi ro cổ tức",
+  "top_k": 5,
+  "pit_temporal_violation_count": 0,
+  "pit_decisions_with_results": 94,
+  "naive_decisions_with_topk_leakage": 76,
+  "naive_topk_leaked_result_count": 244,
+  "by_ticker": {
+    "FPT": {
+      "decision_points": 47,
+      "documents": 274,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 38
+    },
+    "HPG": {
+      "decision_points": 47,
+      "documents": 212,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 38
+    }
+  },
+  "outputs": {
+    "decisions": "data/experiments/pilot_fpt_hpg_decision_points.csv",
+    "audit": "data/experiments/pilot_fpt_hpg_retrieval_audit.csv"
+  },
+  "input_sha256": {
+    "catalog": "0e8063fc0ca56c4c3e6da07ecf0a86422492bb2d95665e97fac4932281ae9e23",
+    "decisions": "e6e0c93fe79a31d05f92651ab1f3c0d2c5e3556b4affe03e45d1c910732b10dd"
+  },
+  "output_sha256": {
+    "decisions": "033079d1f957920b8a0459f3d60785920507f698e20a84b43b0fe2271f5c2704",
+    "audit": "ef4e20d053ac0fa7cbdb8057f097c1edc8296760aabe11f2d3b639f981405002"
+  },
+  "scope_note": "This retrieval run validates universe selection, document availability, BM25 retrieval, and the no-future-evidence invariant. It does not call an LLM or score returns."
+}

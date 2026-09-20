@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-19T09:11:07.676929+00:00",
+  "run_scope": "full",
+  "tickers": [
+    "ACB",
+    "BCM",
+    "BID",
+    "BVH",
+    "CTG",
+    "DGC",
+    "FPT",
+    "GAS",
+    "GVR",
+    "HDB",
+    "HPG",
+    "KDH",
+    "LPB",
+    "MBB",
+    "MSN",
+    "MWG",
+    "NVL",
+    "PDR",
+    "PLX",
+    "PNJ",
+    "POW",
+    "SAB",
+    "SHB",
+    "SSB",
+    "SSI",
+    "STB",
+    "TCB",
+    "TPB",
+    "VCB",
+    "VHM",
+    "VIB",
+    "VIC",
+    "VJC",
+    "VNM",
+    "VPB",
+    "VRE"
+  ],
+  "decision_point_count": 1410,
+  "complete_horizon_count": 1380,
+  "document_count": 13018,
+  "query": "doanh thu lợi nhuận kết quả kinh doanh báo cáo tài chính dòng tiền rủi ro cổ tức",
+  "top_k": 5,
+  "pit_temporal_violation_count": 0,
+  "pit_decisions_with_results": 1410,
+  "naive_decisions_with_topk_leakage": 1143,
+  "naive_topk_leaked_result_count": 3456,
+  "by_ticker": {
+    "ACB": {
+      "decision_points": 47,
+      "documents": 251,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 40
+    },
+    "BCM": {
+      "decision_points": 35,
+      "documents": 249,
+      "pit_decisions_with_results": 35,
+      "naive_decisions_with_topk_leakage": 28
+    },
+    "BID": {
+      "decision_points": 47,
+      "documents": 386,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 35
+    },
+    "BVH": {
+      "decision_points": 42,
+      "documents": 245,
+      "pit_decisions_with_results": 42,
+      "naive_decisions_with_topk_leakage": 42
+    },
+    "CTG": {
+      "decision_points": 47,
+      "documents": 375,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 46
+    },
+    "DGC": {
+      "decision_points": 5,
+      "documents": 265,
+      "pit_decisions_with_results": 5,
+      "naive_decisions_with_topk_leakage": 0
+    },
+    "FPT": {
+      "decision_points": 47,
+      "documents": 274,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 38
+    },
+    "GAS": {
+      "decision_points": 47,
+      "documents": 208,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 43
+    },
+    "GVR": {
+      "decision_points": 47,
+      "documents": 187,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 9
+    },
+    "HDB": {
+      "decision_points": 47,
+      "documents": 573,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 46
+    },
+    "HPG": {
+      "decision_points": 47,
+      "documents": 212,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 38
+    },
+    "KDH": {
+      "decision_points": 12,
+      "documents": 430,
+      "pit_decisions_with_results": 12,
+      "naive_decisions_with_topk_leakage": 12
+    },
+    "LPB": {
+      "decision_points": 11,
+      "documents": 772,
+      "pit_decisions_with_results": 11,
+      "naive_decisions_with_topk_leakage": 0
+    },
+    "MBB": {
+      "decision_points": 47,
+      "documents": 609,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 42
+    },
+    "MSN": {
+      "decision_points": 47,
+      "documents": 288,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 11
+    },
+    "MWG": {
+      "decision_points": 47,
+      "documents": 306,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 38
+    },
+    "NVL": {
+      "decision_points": 18,
+      "documents": 609,
+      "pit_decisions_with_results": 18,
+      "naive_decisions_with_topk_leakage": 18
+    },
+    "PDR": {
+      "decision_points": 18,
+      "documents": 460,
+      "pit_decisions_with_results": 18,
+      "naive_decisions_with_topk_leakage": 18
+    },
+    "PLX": {
+      "decision_points": 47,
+      "documents": 205,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 39
+    },
+    "PNJ": {
+      "decision_points": 6,
+      "documents": 478,
+      "pit_decisions_with_results": 6,
+      "naive_decisions_with_topk_leakage": 6
+    },
+    "POW": {
+      "decision_points": 36,
+      "documents": 180,
+      "pit_decisions_with_results": 36,
+      "naive_decisions_with_topk_leakage": 36
+    },
+    "SAB": {
+      "decision_points": 47,
+      "documents": 191,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 34
+    },
+    "SHB": {
+      "decision_points": 29,
+      "documents": 335,
+      "pit_decisions_with_results": 29,
+      "naive_decisions_with_topk_leakage": 25
+    },
+    "SSB": {
+      "decision_points": 29,
+      "documents": 686,
+      "pit_decisions_with_results": 29,
+      "naive_decisions_with_topk_leakage": 25
+    },
+    "SSI": {
+      "decision_points": 47,
+      "documents": 405,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 43
+    },
+    "STB": {
+      "decision_points": 47,
+      "documents": 328,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 45
+    },
+    "TCB": {
+      "decision_points": 47,
+      "documents": 668,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 45
+    },
+    "TPB": {
+      "decision_points": 47,
+      "documents": 321,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 45
+    },
+    "VCB": {
+      "decision_points": 47,
+      "documents": 349,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 38
+    },
+    "VHM": {
+      "decision_points": 47,
+      "documents": 205,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 33
+    },
+    "VIB": {
+      "decision_points": 41,
+      "documents": 392,
+      "pit_decisions_with_results": 41,
+      "naive_decisions_with_topk_leakage": 36
+    },
+    "VIC": {
+      "decision_points": 47,
+      "documents": 343,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 26
+    },
+    "VJC": {
+      "decision_points": 47,
+      "documents": 244,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 39
+    },
+    "VNM": {
+      "decision_points": 47,
+      "documents": 324,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 39
+    },
+    "VPB": {
+      "decision_points": 47,
+      "documents": 508,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 42
+    },
+    "VRE": {
+      "decision_points": 47,
+      "documents": 157,
+      "pit_decisions_with_results": 47,
+      "naive_decisions_with_topk_leakage": 43
+    }
+  },
+  "outputs": {
+    "decisions": "data/experiments/vn30_full_retrieval_decision_points.csv",
+    "audit": "data/experiments/vn30_full_retrieval_audit.csv"
+  },
+  "input_sha256": {
+    "catalog": "0e8063fc0ca56c4c3e6da07ecf0a86422492bb2d95665e97fac4932281ae9e23",
+    "decisions": "e6e0c93fe79a31d05f92651ab1f3c0d2c5e3556b4affe03e45d1c910732b10dd"
+  },
+  "output_sha256": {
+    "decisions": "e6e0c93fe79a31d05f92651ab1f3c0d2c5e3556b4affe03e45d1c910732b10dd",
+    "audit": "e875a89718e91bdceefafcf62f8311273f73c0d9eb580c0d1224fe6a086aeca6"
+  },
+  "scope_note": "This retrieval run validates universe selection, document availability, BM25 retrieval, and the no-future-evidence invariant. It does not call an LLM or score returns."
+}

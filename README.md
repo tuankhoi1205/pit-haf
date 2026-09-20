@@ -10,6 +10,11 @@ Mở thư mục chứa README này trong VS Code. Trong PowerShell tại thư m�
 ```powershell
 .\run.ps1 test
 .\run.ps1 lint
+.\run.ps1 universe
+.\run.ps1 market
+.\run.ps1 catalog
+.\run.ps1 decisions
+.\run.ps1 pilot
 .\run.ps1 app
 ```
 
@@ -68,6 +73,43 @@ Không tìm thấy thư mục cũ `D:\CODE\KLTN\KhoaLuan\pit-haf` trên máy nà
 Không có lại API key, cache giá, môi trường Poetry và repository thực nghiệm
 AI Hedge Fund riêng trên máy cũ. Model Ollama hiện được cài cục bộ ngoài Git.
 
+## Universe VN30 lịch sử
+
+`data/universe/vn30_membership_history.csv` chứa tám kỳ cơ cấu bán niên từ
+2022 đến 2025. Mỗi kỳ có đúng 30 mã và hợp lịch sử có 36 mã. Loader
+`pit_haf.data.vn30_universe` kiểm tra ngày hiệu lực, nguồn, trùng lặp và cho
+phép lấy đúng thành phần đang hoạt động tại từng ngày. Xem
+`docs/14-vn30-dynamic-universe.md`.
+
+## Bộ dữ liệu đánh giá VN30 2022–2025
+
+Pipeline nghiên cứu hiện chạy theo thứ tự:
+
+```powershell
+.\run.ps1 universe
+.\run.ps1 market
+.\run.ps1 catalog
+.\run.ps1 decisions
+.\run.ps1 pilot
+.\run.ps1 retrieval-full
+```
+
+- Universe: 8 kỳ cơ cấu, 240 dòng thành viên và 36 mã duy nhất.
+- Market panel: 36 cổ phiếu cùng VNINDEX, 36.889 dòng giá ngày.
+- HOSE catalog: 13.018 tài liệu metadata chính thức gồm 11.289 công bố và
+  1.729 báo cáo tài chính. Catalog loại 23 bản ghi bị gán nhầm mã.
+- Decision schedule: 1.410 điểm quyết định tháng; 1.380 điểm có đủ tương lai
+  cho cả ba horizon 1/5/20 phiên.
+- Pilot FPT + HPG: 94 điểm quyết định, 486 tài liệu, không có bằng chứng tương
+  lai trong PiT retrieval. Naive RAG bị leakage tại 76/94 điểm.
+- Full retrieval audit: 1.410/1.410 điểm vượt time gate; Naive RAG bị leakage
+  trong top-5 tại 1.143 điểm.
+
+Các con số, chính sách thời gian, đường dẫn output và giới hạn của dữ liệu được
+ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog hiện là metadata và
+tóm tắt HOSE; bước tải/trích toàn văn PDF sẽ được thực hiện có chọn lọc từ
+catalog, không tải ngẫu nhiên hàng nghìn file.
+
 ## Mốc nghiên cứu cần tiếp tục
 
 Hướng mới nhất: Point-in-Time Agentic-RAG hỗ trợ phân tích cổ phiếu Việt Nam.
@@ -99,8 +141,9 @@ retrieval, verifier và Critic; trigger chặn sửa/xóa và chuỗi SHA-256 ph
 record bị can thiệp. Dữ liệu ledger cục bộ nằm trong `data/ledger/` và không đưa
 vào Git.
 
-Thứ tự tiếp tục: outcome labeler → signal policy/backtest → ablation và thí
-nghiệm khóa → luận văn.
+Thứ tự tiếp tục: kiểm tra điều chỉnh cổ tức/chia tách của giá → outcome labeler
+→ tải và trích toàn văn tài liệu được chọn → signal policy/backtest → ablation
+và thí nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,
 theo mong muốn học từng module trong cuộc trò chuyện gốc.

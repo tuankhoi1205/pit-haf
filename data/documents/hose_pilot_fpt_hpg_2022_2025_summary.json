@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-19T08:57:50.313135+00:00",
+  "period_start": "2022-01-01",
+  "period_end": "2025-12-31",
+  "ticker_count": 2,
+  "tickers": [
+    "FPT",
+    "HPG"
+  ],
+  "document_count": 486,
+  "document_kind_counts": {
+    "corporate_disclosure": 390,
+    "financial_report": 96
+  },
+  "identity_mismatches_excluded": 5,
+  "catalog_path": "data/documents/hose_pilot_fpt_hpg_2022_2025.jsonl",
+  "catalog_sha256": "8f411cd26a074ab12e8a390c7f5118e8076fd3506bb814afa554275f92a81679",
+  "news_attachment_policy": "News metadata is cataloged first. Its attachment_catalog_url is resolved only when a disclosure is selected for a raw snapshot.",
+  "availability_policy": "News uses postedDate. Media uses max(publishDate, createdDate), converted from the Unix timestamps supplied by HOSE.",
+  "ticker_summaries": {
+    "FPT": {
+      "cache_action": "downloaded",
+      "raw_news": 225,
+      "raw_media": 338,
+      "excluded_outside_range": 285,
+      "excluded_identity_mismatch": 4,
+      "accepted_news": 225,
+      "accepted_financial_report": 49,
+      "accepted_annual_report": 0
+    },
+    "HPG": {
+      "cache_action": "downloaded",
+      "raw_news": 165,
+      "raw_media": 228,
+      "excluded_outside_range": 180,
+      "excluded_identity_mismatch": 1,
+      "accepted_news": 165,
+      "accepted_financial_report": 47,
+      "accepted_annual_report": 0
+    }
+  }
+}

@@ -1,13 +1,25 @@
-param([ValidateSet('test','lint','app','data','snapshot')][string]$Task = 'app')
+param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','pilot','retrieval-full')][string]$Task = 'app')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonExe = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 if (!(Test-Path -LiteralPath $pythonExe)) { throw 'Missing .venv. See README.md for setup.' }
 switch ($Task) {
-  'test' { & $pythonExe -m pytest -q }
+  'test' { & $pythonExe -m pytest -q tests }
   'lint' { & $pythonExe -m ruff check app.py src tests }
   'app' { & $pythonExe -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false }
   'data' { & $pythonExe -m pit_haf.data.vnstock_provider --symbol FPT --start 2024-01-01 --end 2024-06-30 }
+  'universe' { & $pythonExe -m pit_haf.data.vn30_universe }
+  'market' { & $pythonExe -m pit_haf.data.market_panel }
+  'catalog' { & $pythonExe -m pit_haf.ingestion.hose_catalog }
+  'decisions' { & $pythonExe -m pit_haf.evaluation.decision_points }
+  'pilot' { & $pythonExe -m pit_haf.evaluation.pilot_retrieval }
+  'retrieval-full' {
+    & $pythonExe -m pit_haf.evaluation.pilot_retrieval `
+      --all-tickers `
+      --pilot-decisions data/experiments/vn30_full_retrieval_decision_points.csv `
+      --audit data/experiments/vn30_full_retrieval_audit.csv `
+      --summary data/experiments/vn30_full_retrieval_summary.json
+  }
   'snapshot' {
     & $pythonExe -m pit_haf.ingestion.raw_snapshot `
       --manifest data/documents/fpt_official_2024.jsonl `

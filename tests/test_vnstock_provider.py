@@ -48,6 +48,13 @@ def test_index_stays_in_points(raw):
     assert result.attrs["price_unit"] == "points"
 
 
+
+def test_vci_index_source_is_validated_without_price_scaling(raw):
+    raw.attrs["source"] = "VCI"
+    result = normalize(raw, asset_type="index")
+    assert result.attrs["source"] == "VCI"
+    assert result["close"].tolist() == [100, 103]
+
 def test_inclusive_range_excludes_later_data(raw):
     result = normalize(raw, start="2024-01-02", end="2024-01-02")
     assert result["close"].tolist() == [100_000]

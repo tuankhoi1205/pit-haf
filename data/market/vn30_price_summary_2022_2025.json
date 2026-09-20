@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "symbols_requested": 37,
+  "symbols_ok": 37,
+  "symbols_failed": 0,
+  "total_rows": 36889,
+  "first_session": "2022-01-04",
+  "last_session": "2025-12-31",
+  "adjustment_statuses": [
+    "unknown"
+  ],
+  "failed_symbols": [],
+  "inventory_path": "data/market/vn30_price_inventory_2022_2025.csv"
+}
