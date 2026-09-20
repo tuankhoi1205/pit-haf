@@ -268,9 +268,9 @@ def write_decision_schedule(
         "execution_policy": "next_exchange_session_open",
         "exit_policy": "close_on_signal_session_plus_horizon_exchange_sessions",
         "labels_materialized": False,
-        "labels_blocked_reason": (
-            "The current market inventory reports adjustment_status=unknown. Schedule dates "
-            "are valid, but return labels remain unset until corporate-action adjustment is audited."
+        "label_materialization_policy": (
+            "The immutable decision schedule excludes ex-post outcomes. Run the separate "
+            "price-adjustment audit and outcome-label commands to materialize returns."
         ),
         "documents_at_first_decision": int(
             frame.loc[

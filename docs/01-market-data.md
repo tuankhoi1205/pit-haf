@@ -64,7 +64,9 @@ không tự lưu metadata. Snapshot và file metadata riêng là công việc �
 - Lọc `[start, end]` chưa bảo đảm Point-in-Time. Bước sau cần `available_at`
   (thời điểm thực sự có thể biết dữ liệu) và `decision_at` (thời điểm quyết định).
 - `retrieved_at` là lúc tải về hiện tại, khác với thời điểm công bố lịch sử.
-- Tình trạng điều chỉnh cổ tức/chia tách chưa xác minh (`adjustment_status=unknown`).
+- Metadata ở tầng tải vẫn ghi `adjustment_status=unknown` vì API không trả cờ
+  điều chỉnh. Tầng đánh giá đã kiểm chứng riêng bằng tài liệu nhà cung cấp và ba
+  sự kiện quyền FPT 2022–2024; xem `docs/16-price-adjustment-outcome-labels.md`.
   Không xem chuỗi này là bản lưu nguyên trạng tại thời điểm lịch sử.
 - Lọc dữ liệu ngoài không loại bỏ kiến thức tương lai đã học trong trọng số LLM.
 - Nguồn trực tuyến có thể thay đổi hoặc thiếu phiên. Số dòng hợp lệ không chứng

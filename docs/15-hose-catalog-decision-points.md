@@ -38,9 +38,10 @@ biên thời gian, ngày trùng và SHA-256. Tác vụ có thể chạy tiếp s
 hạn tốc độ. VNINDEX dùng nguồn VCI vì bản KBS ngày 15/05/2023 có giá đóng cửa
 nằm ngoài biên low/high.
 
-Inventory vẫn ghi `adjustment_status=unknown`. Vì vậy lịch phiên đã dùng được,
-nhưng pipeline chưa ghi return label và chưa tuyên bố kết quả backtest cuối
-cùng cho đến khi kiểm tra cách điều chỉnh cổ tức, thưởng cổ phiếu và chia tách.
+Inventory vẫn giữ metadata gốc `adjustment_status=unknown` vì API không trả cờ
+điều chỉnh. Audit độc lập ở bước kế tiếp đã xác nhận chuỗi dùng giá điều chỉnh
+kỹ thuật và sinh nhãn return mà không sửa ngược metadata nguồn; xem
+`docs/16-price-adjustment-outcome-labels.md`.
 
 ### 3. Catalog tài liệu chính thức
 
@@ -96,6 +97,8 @@ kết quả dự báo hoặc lợi nhuận giao dịch.
 .\run.ps1 market
 .\run.ps1 catalog
 .\run.ps1 decisions
+.\run.ps1 adjustment-audit
+.\run.ps1 labels
 .\run.ps1 pilot
 .\run.ps1 retrieval-full
 .\run.ps1 test
@@ -113,6 +116,6 @@ nguồn tài liệu có mốc thời gian và định danh; decision schedule c�
 time gate ngăn tài liệu tương lai ở quy mô toàn bộ VN30 lịch sử.
 
 Kết quả hiện tại chưa chứng minh khả năng sinh lời, chưa đánh giá LLM/agent trên
-1.380 điểm hoàn chỉnh, và chưa dùng toàn văn của mọi PDF. Ba việc tiếp theo là
-kiểm tra adjusted price, sinh outcome label, rồi chọn và trích toàn văn tài liệu
-cho các thí nghiệm LLM/agent.
+1.380 điểm hoàn chỉnh, và chưa dùng toàn văn của mọi PDF. Các việc tiếp theo là
+chọn và trích toàn văn tài liệu, sinh dự báo khóa, rồi chạy signal policy và
+backtest sau chi phí.

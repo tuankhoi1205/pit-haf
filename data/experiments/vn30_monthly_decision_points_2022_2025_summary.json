@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-09-19T09:03:28.102235+00:00",
+  "generated_at": "2026-09-20T06:45:46.039012+00:00",
   "decision_point_count": 1410,
   "complete_h1_h5_h20_count": 1380,
   "incomplete_future_window_count": 30,
@@ -17,7 +17,7 @@
   "execution_policy": "next_exchange_session_open",
   "exit_policy": "close_on_signal_session_plus_horizon_exchange_sessions",
   "labels_materialized": false,
-  "labels_blocked_reason": "The current market inventory reports adjustment_status=unknown. Schedule dates are valid, but return labels remain unset until corporate-action adjustment is audited.",
+  "label_materialization_policy": "The immutable decision schedule excludes ex-post outcomes. Run the separate price-adjustment audit and outcome-label commands to materialize returns.",
   "documents_at_first_decision": 361,
   "documents_at_last_decision": 10616,
   "input_sha256": {

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-20T06:47:09.290101+00:00",
+  "provider": "vnstock/KBS",
+  "provider_documentation_url": "https://www.vnstocks.com/docs/vnstock-data/du-lieu-giao-dich",
+  "provider_documentation_claim": "historical OHLCV is technically adjusted",
+  "method": "documented_share_issue_vs_cached_ex_right_price_continuity",
+  "case_count": 3,
+  "passed_case_count": 3,
+  "cases": [
+    {
+      "ticker": "FPT",
+      "event_label": "2022 stock dividend",
+      "ex_date": "2022-06-13",
+      "record_date": "2022-06-14",
+      "share_ratio": 0.2,
+      "official_source_url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/general-meetings-of-shareholders/monthly-report/2023/march/bctn2022_20230327.pdf",
+      "previous_session": "2022-06-10",
+      "previous_close": 55070.0,
+      "ex_date_open": 53370.0,
+      "ex_date_close": 52280.0,
+      "observed_open_gap_pct": -3.08698020700926,
+      "observed_close_return_pct": -5.066279280915198,
+      "theoretical_unadjusted_share_drop_pct": -16.666666666666664,
+      "continuous_adjusted_series_check": true
+    },
+    {
+      "ticker": "FPT",
+      "event_label": "2023 stock dividend",
+      "ex_date": "2023-07-05",
+      "record_date": "2023-07-06",
+      "share_ratio": 0.15,
+      "official_source_url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/general-meetings-of-shareholders/monthly-report/2024/bctn-fpt-2023-vn.pdf",
+      "previous_session": "2023-07-04",
+      "previous_close": 53380.0,
+      "ex_date_open": 53600.0,
+      "ex_date_close": 53380.0,
+      "observed_open_gap_pct": 0.4121393780442073,
+      "observed_close_return_pct": 0.0,
+      "theoretical_unadjusted_share_drop_pct": -13.043478260869556,
+      "continuous_adjusted_series_check": true
+    },
+    {
+      "ticker": "FPT",
+      "event_label": "2024 capital increase",
+      "ex_date": "2024-06-12",
+      "record_date": "2024-06-13",
+      "share_ratio": 0.15,
+      "official_source_url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2024/june/20240603--fpt--cbtt-quyet-dinh-so-75-ve-phuong-an-chi-tra-co-tuc-con-lai-nam-2023-bang-tien-va-phat.pdf",
+      "previous_session": "2024-06-11",
+      "previous_close": 105770.0,
+      "ex_date_open": 106940.0,
+      "ex_date_close": 110370.0,
+      "observed_open_gap_pct": 1.106173773281638,
+      "observed_close_return_pct": 4.349059279568879,
+      "theoretical_unadjusted_share_drop_pct": -13.043478260869556,
+      "continuous_adjusted_series_check": true
+    }
+  ],
+  "conclusion": "provider_adjusted_technical_confirmed",
+  "approved_for_outcome_labels": true,
+  "price_cache_sha256": {
+    "FPT": "72ca4955a65f93f5112c063975d3d04a0922279d95b0f29fa4e8a2829653d38c"
+  },
+  "limitation": "This verifies the downloaded series for ex-post return labels. It does not prove that historical adjusted values were available in the same form at each past decision time, so raw price features still require revision-aware handling.",
+  "input_sha256": {
+    "cases": "d6959303eca3360362feedcb992835d173c176a799a468a119e6734df9b0d826",
+    "price_caches": {
+      "FPT": "72ca4955a65f93f5112c063975d3d04a0922279d95b0f29fa4e8a2829653d38c"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-20T06:47:11.086831+00:00",
+  "decision_point_count": 1410,
+  "labeled_count": 1380,
+  "status_counts": {
+    "INCOMPLETE_FUTURE_WINDOW": 30,
+    "LABELED": 1380
+  },
+  "horizons_sessions": [
+    1,
+    5,
+    20
+  ],
+  "execution_policy": "next_exchange_session_open",
+  "exit_policy": "close_on_signal_session_plus_horizon_exchange_sessions",
+  "return_formula": "adjusted_exit_close / adjusted_next_session_open - 1",
+  "price_basis": "provider_adjusted_technical",
+  "transaction_costs_included": false,
+  "missing_values_zero_filled": false,
+  "return_summary": {
+    "h1": {
+      "count": 1380,
+      "mean": 1.2280749847174229e-05,
+      "median": 0.0
+    },
+    "h5": {
+      "count": 1380,
+      "mean": -0.0006196784338409908,
+      "median": 0.0023866348448686736
+    },
+    "h20": {
+      "count": 1380,
+      "mean": 0.0059943270507323435,
+      "median": 0.0
+    }
+  },
+  "input_sha256": {
+    "decisions": "e6e0c93fe79a31d05f92651ab1f3c0d2c5e3556b4affe03e45d1c910732b10dd",
+    "price_inventory": "db6c0aca9ce4f95981343a012e7ee87ae3c412a541c4a5b71bab9b3aec8b2e78",
+    "price_adjustment_audit": "fcb82898e89f833b1e46a7fef83b40a261193398afd737e3e4ae2f3da25f2946"
+  },
+  "output_path": "data/experiments/vn30_monthly_outcomes_2022_2025.csv",
+  "output_sha256": "0e8aaf66330b474b7ef96d074a533514c3706c517f3055fc7eeff35a17480061"
+}

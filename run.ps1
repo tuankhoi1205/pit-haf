@@ -1,4 +1,4 @@
-param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','pilot','retrieval-full')][string]$Task = 'app')
+param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','adjustment-audit','labels','pilot','retrieval-full')][string]$Task = 'app')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonExe = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
@@ -12,6 +12,8 @@ switch ($Task) {
   'market' { & $pythonExe -m pit_haf.data.market_panel }
   'catalog' { & $pythonExe -m pit_haf.ingestion.hose_catalog }
   'decisions' { & $pythonExe -m pit_haf.evaluation.decision_points }
+  'adjustment-audit' { & $pythonExe -m pit_haf.evaluation.price_adjustment_audit }
+  'labels' { & $pythonExe -m pit_haf.evaluation.outcome_labels }
   'pilot' { & $pythonExe -m pit_haf.evaluation.pilot_retrieval }
   'retrieval-full' {
     & $pythonExe -m pit_haf.evaluation.pilot_retrieval `

@@ -90,6 +90,8 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
 .\run.ps1 market
 .\run.ps1 catalog
 .\run.ps1 decisions
+.\run.ps1 adjustment-audit
+.\run.ps1 labels
 .\run.ps1 pilot
 .\run.ps1 retrieval-full
 ```
@@ -100,6 +102,12 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
   1.729 báo cáo tài chính. Catalog loại 23 bản ghi bị gán nhầm mã.
 - Decision schedule: 1.410 điểm quyết định tháng; 1.380 điểm có đủ tương lai
   cho cả ba horizon 1/5/20 phiên.
+- Price adjustment audit: ba sự kiện quyền FPT 2022–2024 đều xác nhận chuỗi
+  Vnstock/KBS liên tục qua ngày không hưởng quyền, phù hợp tài liệu nhà cung cấp
+  rằng OHLCV lịch sử là giá điều chỉnh kỹ thuật.
+- Outcome labels: 1.380/1.410 điểm đã có lợi suất gộp 1/5/20 phiên theo công
+  thức `adjusted close / next-session adjusted open - 1`; 30 điểm tháng 12/2025
+  được giữ trạng thái thiếu tương lai và không điền 0.
 - Pilot FPT + HPG: 94 điểm quyết định, 486 tài liệu, không có bằng chứng tương
   lai trong PiT retrieval. Naive RAG bị leakage tại 76/94 điểm.
 - Full retrieval audit: 1.410/1.410 điểm vượt time gate; Naive RAG bị leakage
@@ -109,6 +117,10 @@ Các con số, chính sách thời gian, đường dẫn output và giới hạn
 ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog hiện là metadata và
 tóm tắt HOSE; bước tải/trích toàn văn PDF sẽ được thực hiện có chọn lọc từ
 catalog, không tải ngẫu nhiên hàng nghìn file.
+
+Kiểm chứng giá điều chỉnh và hợp đồng outcome được ghi tại
+`docs/16-price-adjustment-outcome-labels.md`. Outcome hiện là nhãn gộp, chưa trừ
+phí giao dịch; phí chỉ được áp dụng một lần ở signal policy/backtest.
 
 ## Mốc nghiên cứu cần tiếp tục
 
@@ -141,9 +153,9 @@ retrieval, verifier và Critic; trigger chặn sửa/xóa và chuỗi SHA-256 ph
 record bị can thiệp. Dữ liệu ledger cục bộ nằm trong `data/ledger/` và không đưa
 vào Git.
 
-Thứ tự tiếp tục: kiểm tra điều chỉnh cổ tức/chia tách của giá → outcome labeler
-→ tải và trích toàn văn tài liệu được chọn → signal policy/backtest → ablation
-và thí nghiệm khóa → luận văn.
+Thứ tự tiếp tục: tải và trích toàn văn tài liệu được chọn → sinh dự báo khóa
+theo decision point → signal policy/backtest sau chi phí → ablation và thí
+nghiệm khóa → luận văn.
 
 Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,
 theo mong muốn học từng module trong cuộc trò chuyện gốc.
