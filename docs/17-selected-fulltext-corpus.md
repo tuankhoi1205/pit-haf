@@ -96,6 +96,7 @@ Inventory sau batch có:
 lập kế hoạch dung lượng. Các batch tiếp theo tiếp tục bằng cùng lệnh; downloader
 resume từ raw snapshot đã kiểm chứng và chỉ dùng quota cho file mới.
 
-Mốc này mới chứng minh đường dữ liệu từ catalog tới PDF thật. Full-text RAG chỉ
-được tuyên bố sau khi PDF được trích text, kiểm tra tỷ lệ trang có nội dung và
-đưa các chunk giữ nguyên `available_at` vào Temporal Document Store.
+Batch hiện tại đã được trích text và kiểm tra theo trang. Kết quả, giới hạn OCR
+và smoke test Temporal Document Store được ghi tại
+`docs/18-pdf-extraction-audit.md`. Full-text RAG toàn corpus chỉ được tuyên bố
+sau khi xử lý OCR queue và tải các batch còn lại.

@@ -13,6 +13,7 @@ dependencies = [
   "pydantic",
   "ollama",
   "python-dotenv",
+  "pypdf==6.19.0",
 ]
 
 [dependency-groups]

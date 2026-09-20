@@ -100,6 +100,7 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
 .\run.ps1 download-plan
 .\run.ps1 snapshot-batch
 .\run.ps1 snapshot-inventory
+.\run.ps1 pdf-extract
 ```
 
 - Universe: 8 kỳ cơ cấu, 240 dòng thành viên và 36 mã duy nhất.
@@ -125,11 +126,16 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
 - Raw snapshot: batch đầu tải 136 PDF mới và tái sử dụng 6 PDF pilot sau khi
   kiểm tra metadata/hash; inventory hiện ghi 142 `captured`, 1.474 `pending`,
   không có lỗi (170,88 MiB).
+- PDF extraction: 32/142 file có text layer, tạo 181 chunk từ 104 trang cho 16
+  mã; 110 file scan được đưa vào OCR queue và chưa được dùng làm bằng chứng.
 
 Các con số, chính sách thời gian, đường dẫn output và giới hạn của dữ liệu được
 ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog metadata đã được
 chuyển thành corpus chọn lọc, attachment manifest và inventory; xem
 `docs/17-selected-fulltext-corpus.md`.
+
+Audit trích PDF, chính sách loại file scan và OCR queue được ghi tại
+`docs/18-pdf-extraction-audit.md`.
 
 Kiểm chứng giá điều chỉnh và hợp đồng outcome được ghi tại
 `docs/16-price-adjustment-outcome-labels.md`. Outcome hiện là nhãn gộp, chưa trừ
