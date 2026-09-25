@@ -1,7 +1,7 @@
 [project]
 name = "pit-haf"
 version = "0.1.0"
-description = "Recovered PiT-HAF thesis project"
+description = "Point-in-Time Hybrid Agent Framework for Vietnamese stock analysis"
 requires-python = ">=3.11,<3.12"
 dependencies = [
   "numpy==2.2.6",

@@ -1,89 +1,146 @@
-# PiT-HAF — Dự án khóa luận được phục hồi
+# PiT-HAF — Point-in-Time Hybrid Agent Framework cho phân tích cổ phiếu Việt Nam
 
-Phục hồi ngày 10/09/2026 từ cuộc trò chuyện do chủ dự án cung cấp:
-https://chatgpt.com/s/cx_6aa22a7bbaa481918f53df4155f19eb1
+Đây là mã nguồn và pipeline thực nghiệm cho khóa luận của tôi về **Agentic RAG
+Point-in-Time trong phân tích cổ phiếu Việt Nam**. Tôi xây dựng hệ thống để trả
+lời một câu hỏi chính: khi chỉ được sử dụng thông tin thực sự đã công bố tại
+thời điểm ra quyết định, RAG và các agent kiểm chứng có tạo ra phân tích đáng
+tin cậy, có thể truy vết và có giá trị thực nghiệm hay không?
 
-## Mở và chạy trên máy này
+PiT-HAF không được xem là công cụ khuyến nghị đầu tư. Mục tiêu của dự án là đo
+lường chất lượng bằng chứng, rò rỉ dữ liệu tương lai, khả năng tái lập và hiệu
+quả của tín hiệu sau chi phí giao dịch.
 
-Mở thư mục chứa README này trong VS Code. Trong PowerShell tại thư mục này:
+## Bài toán nghiên cứu
+
+Một backtest tài chính có thể cho kết quả quá lạc quan nếu dùng danh sách cổ
+phiếu hiện tại, tài liệu công bố sau ngày dự báo hoặc kiến thức tương lai của mô
+hình. Tôi xử lý ba nguồn sai lệch này bằng:
+
+- **universe động:** dùng thành phần VN30 đúng theo từng kỳ cơ cấu 2022–2025 để
+  hạn chế survivorship bias;
+- **time gate:** chỉ cho retrieval và agent đọc tài liệu có
+  `available_at <= decision_at`;
+- **provenance:** lưu nguồn, thời điểm công bố, SHA-256, evidence ID, prompt và
+  output của từng lần phân tích;
+- **đối chứng trực tiếp:** chạy Naive RAG và PiT-RAG trên cùng corpus, truy vấn,
+  BM25 và top-k để đo phần cải thiện đến từ time gate;
+- **kiểm chứng nhiều tầng:** Evidence Verifier kiểm tra quy tắc cứng, Critic
+  Agent kiểm tra suy diễn và Prediction Ledger lưu vết append-only.
+
+## Kiến trúc hiện tại
+
+```text
+VN30 lịch sử + giá điều chỉnh + tài liệu HOSE
+                    |
+                    v
+        Decision points 2022–2025
+                    |
+                    v
+      Temporal Document Store + BM25
+          |                         |
+          v                         v
+     Naive RAG                  PiT-RAG
+   (không time gate)      (available_at <= decision_at)
+                                    |
+                                    v
+                         Single LLM phân tích
+                                    |
+                                    v
+                 Evidence Verifier -> Critic Agent
+                                    |
+                                    v
+                         Prediction Ledger
+                                    |
+                                    v
+                  Signal policy và backtest sau phí
+```
+
+Tầng agent hiện đã triển khai một agent phân tích, một verifier deterministic
+và một Critic Agent. Signal policy, backtest toàn bộ decision point và các
+ablation cuối là phần thực nghiệm tiếp theo; README không coi các phần này là
+kết quả đã hoàn thành.
+
+## Dữ liệu và trạng thái thực nghiệm
+
+| Thành phần | Kết quả hiện có |
+| --- | --- |
+| Universe | 8 kỳ cơ cấu VN30, 240 dòng thành viên, 36 mã duy nhất |
+| Giá thị trường | 36 cổ phiếu và VNINDEX, 36.889 dòng giá ngày |
+| Decision points | 1.410 điểm theo tháng; 1.380 điểm đủ nhãn 1/5/20 phiên |
+| Catalog HOSE | 13.018 metadata tài liệu chính thức |
+| Retrieval audit | 1.410/1.410 điểm vượt PiT time gate |
+| Naive RAG | Có tài liệu tương lai trong top-5 tại 1.143/1.410 điểm |
+| Corpus chọn lọc | 1.577 tài liệu cha, 1.616 attachment, phủ toàn bộ decision point |
+| Raw snapshot | 142 file đã tải, 1.474 file đang chờ, 170,88 MiB, không có lỗi |
+| Trích PDF | 32 file có text layer, 181 chunk từ 104 trang của 16 mã |
+| OCR pilot | CER 15,46%, không đạt quality gate 10%; OCR chunk chưa được đưa vào RAG |
+
+Các con số trên là trạng thái của artifact được lưu trong repository, chưa phải
+kết quả cuối của khóa luận. Raw PDF, text trích xuất, cache và ledger cục bộ
+không được đưa vào Git; các manifest, summary và hash dùng để tái lập và kiểm
+tra dữ liệu.
+
+## Baseline và ablation
+
+Tôi dùng các mốc so sánh sau để tách đóng góp của từng thành phần:
+
+1. **B0 — Buy & Hold:** chuẩn tham chiếu thị trường đơn giản.
+2. **B1 — MA Crossover:** chiến lược kỹ thuật, tín hiệu ngày `t` được thực thi
+   từ phiên kế tiếp.
+3. **Naive RAG:** cùng BM25 và top-k nhưng không có time gate.
+4. **PiT-RAG:** chỉ truy xuất bằng chứng đã sẵn có tại decision time.
+5. **Single LLM:** mô hình sinh phân tích có citation từ tập evidence PiT.
+6. **Verifier + Critic:** chỉ run có Verifier `PASS` và Critic `ACCEPT` mới đủ
+   điều kiện chuyển thành tín hiệu.
+
+Outcome hiện được tính từ giá mở cửa phiên kế tiếp đến giá đóng cửa sau horizon
+1, 5 hoặc 20 phiên. Phí giao dịch sẽ được áp dụng một lần tại signal
+policy/backtest, không trừ trực tiếp vào nhãn lợi suất gộp.
+
+## Cài đặt
+
+Yêu cầu Python 3.11. Tôi dùng `uv` để tạo môi trường và khóa dependency:
+
+```powershell
+cd D:\code\KLTN\pit-haf
+uv sync --python 3.11
+```
+
+Chạy kiểm thử và lint:
 
 ```powershell
 .\run.ps1 test
 .\run.ps1 lint
-.\run.ps1 universe
-.\run.ps1 market
-.\run.ps1 catalog
-.\run.ps1 decisions
-.\run.ps1 pilot
-.\run.ps1 app
 ```
 
-Frontend: http://localhost:8501. Chạy kiểm tra nguồn FPT bằng `.\run.ps1 data`.
-Không cần kích hoạt môi trường bằng Activate.ps1; script gọi Python trong `.venv`.
-
-Tải raw snapshot HTML/PDF từ các URL chính thức đã khai báo trong manifest:
+Nếu PowerShell chặn script, có thể dùng Python trong môi trường trực tiếp:
 
 ```powershell
-.\run.ps1 snapshot
-```
-
-Nếu PowerShell chặn `run.ps1`, chạy Streamlit trực tiếp:
-
-```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-### Chạy Single LLM trên máy hiện tại
-
-Ollama 0.34.0 được cài tại `D:\code\KLTN\Ollama`; model
-`qwen3:4b-instruct-2507-q4_K_M` nằm trong `D:\code\KLTN\ollama-models`.
-Sau khi khởi động lại Windows, mở terminal thứ nhất và giữ nó chạy:
+## Chạy dashboard
 
 ```powershell
-$env:OLLAMA_MODELS = 'D:\code\KLTN\ollama-models'
-& 'D:\code\KLTN\Ollama\ollama.exe' serve
+.\run.ps1 app
 ```
 
-Mở terminal thứ hai, chạy Streamlit như trên rồi chọn mô-đun
-`Single LLM baseline + Critic Agent`. Hai vai trò gọi cùng model tuần tự. Cấu
-hình mặc định dùng 4.096 token để phù hợp VRAM 4 GB của RTX 3050 trên máy này.
+Mở <http://localhost:8501>. Dashboard hiện cho phép:
 
-Trên máy hiện tại, Python nền 3.11 được đặt trong `.python/` và `.venv` trỏ
-vào bản này, nên lệnh chạy không phụ thuộc Python Windows Store trong AppData.
-Cả hai thư mục môi trường đều được Git bỏ qua.
+- so sánh Buy & Hold, VNINDEX và MA Crossover;
+- truy xuất PiT-RAG và xem đối chứng Naive RAG;
+- chạy Single LLM có citation bằng Ollama;
+- xem kết quả Evidence Verifier, Critic Agent và trạng thái Prediction Ledger.
 
-Môi trường mới được dựng bằng uv, Python 3.11, với các phiên bản đã xác nhận
-trong lịch sử: NumPy 2.2.6, Pandas 2.3.3, Vnstock 4.0.7. `uv.lock` ghi các
-dependency của lần phục hồi này, không phải lockfile của máy cũ.
-Khi chuyển máy, cài uv rồi chạy `uv sync --python 3.11` tại thư mục dự án.
+Mô hình Ollama mặc định là `qwen3:4b-instruct-2507-q4_K_M`. Trước khi dùng mô
+đun Single LLM, cần cài Ollama, tải model và giữ dịch vụ `ollama serve` đang
+chạy. Các pipeline dữ liệu, retrieval audit và baseline định lượng không phụ
+thuộc Ollama.
 
-## Phạm vi phục hồi
+## Tái lập pipeline dữ liệu
 
-- `src/pit_haf/data/vnstock_provider.py`: trích từ bản diff gốc và áp dụng bản sửa ISO8601 cuối.
-- `tests/test_vnstock_provider.py`: lấy bộ kiểm thử gốc và bản sửa cuối; có thể khác định dạng sau Ruff.
-- `app.py`: dashboard cổ phiếu Việt Nam gồm B0/B1, PiT-RAG và Single LLM có citation.
-- `docs/01-market-data.md`: bài hướng dẫn gốc về provider.
-- `docs/de-cuong-nghien-cuu-pit-haf.md` và báo cáo đọc paper: tài liệu lịch sử, chưa cập nhật theo hướng Việt Nam cuối cùng.
-- `docs/translations/`: khôi phục nội dung Markdown bản dịch; chưa có lại DOCX và các hình gốc.
-- `docs/lich-su-khoi-phuc.txt`: bản chép nội dung trao đổi để tra cứu; định dạng có thể bị gộp và chứa các đề xuất cũ.
-- `pyproject.toml`, `uv.lock`, `run.ps1`, README và ghi chú tiến độ: tạo lại cho máy này.
-
-Không tìm thấy thư mục cũ `D:\CODE\KLTN\KhoaLuan\pit-haf` trên máy này.
-Đây là khôi phục từ nội dung chia sẻ, không phải bản sao ổ đĩa hay lịch sử Git.
-Không có lại API key, cache giá, môi trường Poetry và repository thực nghiệm
-AI Hedge Fund riêng trên máy cũ. Model Ollama hiện được cài cục bộ ngoài Git.
-
-## Universe VN30 lịch sử
-
-`data/universe/vn30_membership_history.csv` chứa tám kỳ cơ cấu bán niên từ
-2022 đến 2025. Mỗi kỳ có đúng 30 mã và hợp lịch sử có 36 mã. Loader
-`pit_haf.data.vn30_universe` kiểm tra ngày hiệu lực, nguồn, trùng lặp và cho
-phép lấy đúng thành phần đang hoạt động tại từng ngày. Xem
-`docs/14-vn30-dynamic-universe.md`.
-
-## Bộ dữ liệu đánh giá VN30 2022–2025
-
-Pipeline nghiên cứu hiện chạy theo thứ tự:
+Các bước được chạy theo thứ tự sau:
 
 ```powershell
 .\run.ps1 universe
@@ -104,80 +161,43 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
 .\run.ps1 ocr-pilot
 ```
 
-- Universe: 8 kỳ cơ cấu, 240 dòng thành viên và 36 mã duy nhất.
-- Market panel: 36 cổ phiếu cùng VNINDEX, 36.889 dòng giá ngày.
-- HOSE catalog: 13.018 tài liệu metadata chính thức gồm 11.289 công bố và
-  1.729 báo cáo tài chính. Catalog loại 23 bản ghi bị gán nhầm mã.
-- Decision schedule: 1.410 điểm quyết định tháng; 1.380 điểm có đủ tương lai
-  cho cả ba horizon 1/5/20 phiên.
-- Price adjustment audit: ba sự kiện quyền FPT 2022–2024 đều xác nhận chuỗi
-  Vnstock/KBS liên tục qua ngày không hưởng quyền, phù hợp tài liệu nhà cung cấp
-  rằng OHLCV lịch sử là giá điều chỉnh kỹ thuật.
-- Outcome labels: 1.380/1.410 điểm đã có lợi suất gộp 1/5/20 phiên theo công
-  thức `adjusted close / next-session adjusted open - 1`; 30 điểm tháng 12/2025
-  được giữ trạng thái thiếu tương lai và không điền 0.
-- Pilot FPT + HPG: 94 điểm quyết định, 486 tài liệu, không có bằng chứng tương
-  lai trong PiT retrieval. Naive RAG bị leakage tại 76/94 điểm.
-- Full retrieval audit: 1.410/1.410 điểm vượt time gate; Naive RAG bị leakage
-  trong top-5 tại 1.143 điểm.
-- Corpus chọn lọc: 1.577 tài liệu phủ 36 mã và 1.410/1.410 decision point;
-  resolver HOSE chuyển chúng thành 1.616 attachment có URL file chính thức.
-- Download plan: 700 attachment từng được PiT top-5 dùng được ưu tiên theo số
-  decision point tham chiếu; 916 báo cáo tài chính cốt lõi còn lại ở tier 2.
-- Raw snapshot: batch đầu tải 136 PDF mới và tái sử dụng 6 PDF pilot sau khi
-  kiểm tra metadata/hash; inventory hiện ghi 142 `captured`, 1.474 `pending`,
-  không có lỗi (170,88 MiB).
-- PDF extraction: 32/142 file có text layer, tạo 181 chunk từ 104 trang cho 16
-  mã; 110 file scan được đưa vào OCR queue và chưa được dùng làm bằng chứng.
-- OCR pilot: 3 tài liệu/14 trang tạo 22 chunk thử nghiệm nhưng CER tiếng Việt
-  là 15,46%, không vượt quality gate 10%; chunk OCR vẫn bị chặn khỏi RAG.
+`snapshot-batch` có quota và khả năng resume. Mỗi lần chạy tiếp tục từ inventory
+đã kiểm chứng, không tải lại file có metadata, kích thước và SHA-256 hợp lệ.
 
-Các con số, chính sách thời gian, đường dẫn output và giới hạn của dữ liệu được
-ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog metadata đã được
-chuyển thành corpus chọn lọc, attachment manifest và inventory; xem
-`docs/17-selected-fulltext-corpus.md`.
+## Cấu trúc repository
 
-Audit trích PDF, chính sách loại file scan và OCR queue được ghi tại
-`docs/18-pdf-extraction-audit.md`.
+```text
+app.py                 Dashboard Streamlit
+src/pit_haf/data       Universe, giá và Point-in-Time guard
+src/pit_haf/ingestion  Catalog, attachment, snapshot, PDF và OCR
+src/pit_haf/retrieval  Temporal Document Store và retrieval audit
+src/pit_haf/llm        Agent phân tích dùng Ollama
+src/pit_haf/agents     Evidence Verifier và Critic Agent
+src/pit_haf/audit      Prediction Ledger
+src/pit_haf/backtest   Các baseline giao dịch
+src/pit_haf/evaluation Decision points, outcome và thí nghiệm retrieval
+data                   Manifest, summary và artifact có thể đưa vào Git
+docs                   Thiết kế, hợp đồng dữ liệu và báo cáo từng mốc
+tests                  Kiểm thử tự động
+```
 
-Kiểm chứng giá điều chỉnh và hợp đồng outcome được ghi tại
-`docs/16-price-adjustment-outcome-labels.md`. Outcome hiện là nhãn gộp, chưa trừ
-phí giao dịch; phí chỉ được áp dụng một lần ở signal policy/backtest.
+Tài liệu kỹ thuật chính:
 
-## Mốc nghiên cứu cần tiếp tục
+- [VN30 universe động](docs/14-vn30-dynamic-universe.md)
+- [Catalog HOSE và decision points](docs/15-hose-catalog-decision-points.md)
+- [Giá điều chỉnh và outcome labels](docs/16-price-adjustment-outcome-labels.md)
+- [Corpus toàn văn chọn lọc](docs/17-selected-fulltext-corpus.md)
+- [Trích PDF và OCR quality gate](docs/18-pdf-extraction-audit.md)
+- [Prediction Ledger](docs/13-prediction-ledger.md)
 
-Hướng mới nhất: Point-in-Time Agentic-RAG hỗ trợ phân tích cổ phiếu Việt Nam.
-Đánh giá chất lượng bằng chứng, rò rỉ thời gian và khả năng tái lập; hiệu quả
-giao dịch là một khía cạnh đánh giá, không phải cam kết sinh lời.
+## Phần việc tiếp theo
 
-Đã có tầng tải/chuẩn hóa dữ liệu. `session_date` chưa phải `available_at`;
-lọc ngày chưa bảo đảm Point-in-Time và không loại bỏ kiến thức tương lai của LLM.
+1. Tiếp tục tải attachment theo batch và mở rộng full-text coverage.
+2. Cải thiện OCR tiếng Việt hoặc bổ sung bước sửa lỗi có đánh giá thủ công.
+3. Sinh dự báo đã khóa cho toàn bộ decision point bằng cấu hình cố định.
+4. Chuyển run hợp lệ thành tín hiệu và backtest sau chi phí giao dịch.
+5. Chạy ablation, kiểm định độ ổn định và tổng hợp bảng kết quả cho luận văn.
 
-Hiện đã có provider, Point-in-Time Guard cho giá ngày, B0 Buy & Hold/VNINDEX,
-B1 MA Crossover và Temporal Document Store với Time-gated Retrieval. Chế độ
-PiT-RAG trong dashboard dùng manifest gồm ba bản tóm tắt đã đối chiếu với nguồn
-FPT chính thức năm 2024, kèm URL, bằng chứng ngày công bố và content hash. Chế
-độ Single LLM dùng Ollama, ép JSON Schema và chỉ chấp nhận citation thuộc tập
-bằng chứng đã vượt qua PiT gate. Pipeline raw snapshot tải HTML/PDF chính thức,
-lưu bytes theo SHA-256 và tạo retrieval record bất biến cho từng lần thu thập.
-Dashboard ưu tiên trích thân bài HTML thành các chunk có `available_at`, kiểm
-tra lại raw hash rồi mới đưa chunk vào Temporal Document Store.
-Chế độ PiT-RAG hiển thị thêm đối chứng Naive RAG dùng cùng BM25 nhưng bỏ time
-gate, nhờ đó đo trực tiếp số chunk tương lai lọt vào top-k.
-Single LLM được nối với Evidence Verifier deterministic để kiểm tra lại citation
-ID, ranh giới thời gian, số liệu và mức khớp từ khóa trước khi dùng kết quả.
-Critic Agent sau đó đọc lại đúng evidence của run ban đầu và trả
-`ACCEPT/REVISE/REJECT` cùng các finding có citation về suy diễn thiếu bằng
-chứng, mâu thuẫn, rủi ro bị bỏ sót hoặc confidence quá cao.
-Mỗi dự báo khóa chân trời mặc định năm phiên và được ghi vào Prediction Ledger
-SQLite theo transaction append-only. Ledger lưu đầy đủ hai prompt/output,
-retrieval, verifier và Critic; trigger chặn sửa/xóa và chuỗi SHA-256 phát hiện
-record bị can thiệp. Dữ liệu ledger cục bộ nằm trong `data/ledger/` và không đưa
-vào Git.
-
-Thứ tự tiếp tục: tải theo batch có quota và trích text PDF → sinh dự báo khóa
-theo decision point → signal policy/backtest sau chi phí → ablation và thí
-nghiệm khóa → luận văn.
-
-Mỗi bước nên kèm input/output, kiểm thử lỗi và phần tự giải thích khi bảo vệ,
-theo mong muốn học từng module trong cuộc trò chuyện gốc.
+Giới hạn quan trọng hiện tại là 110/142 PDF trong batch đầu cần OCR và quality
+gate chưa đạt. Vì vậy tôi chưa dùng các OCR chunk này làm bằng chứng và chưa đưa
+ra kết luận về hiệu quả giao dịch của hệ thống hoàn chỉnh.
