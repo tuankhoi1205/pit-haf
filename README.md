@@ -101,6 +101,7 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
 .\run.ps1 snapshot-batch
 .\run.ps1 snapshot-inventory
 .\run.ps1 pdf-extract
+.\run.ps1 ocr-pilot
 ```
 
 - Universe: 8 kỳ cơ cấu, 240 dòng thành viên và 36 mã duy nhất.
@@ -128,6 +129,8 @@ Pipeline nghiên cứu hiện chạy theo thứ tự:
   không có lỗi (170,88 MiB).
 - PDF extraction: 32/142 file có text layer, tạo 181 chunk từ 104 trang cho 16
   mã; 110 file scan được đưa vào OCR queue và chưa được dùng làm bằng chứng.
+- OCR pilot: 3 tài liệu/14 trang tạo 22 chunk thử nghiệm nhưng CER tiếng Việt
+  là 15,46%, không vượt quality gate 10%; chunk OCR vẫn bị chặn khỏi RAG.
 
 Các con số, chính sách thời gian, đường dẫn output và giới hạn của dữ liệu được
 ghi tại `docs/15-hose-catalog-decision-points.md`. Catalog metadata đã được

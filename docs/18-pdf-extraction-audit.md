@@ -53,3 +53,40 @@ tất cả audit đều thỏa `available_at <= decision_at`.
 Kết quả này chứng minh đường đi PDF thật → text theo trang → chunk có provenance
 → PiT gate đã chạy. Nó chưa chứng minh full-text coverage cho toàn VN30 vì còn
 110 PDF cần OCR và 1.474 attachment chưa tải.
+
+## OCR pilot và quality gate
+
+OCR pilot dùng PDFium render ở scale 2×, RapidOCR 3.9.2, detector PP-OCRv6-small
+và recognizer `latin_PP-OCRv5-mobile`. Phiên bản package và SHA-256 của ba model
+ONNX đều được khóa trong summary. Recognizer đa ngôn ngữ này có tiếng Việt,
+nhưng chất lượng vẫn phải đo trên chính tài liệu HOSE thay vì suy ra từ tên
+model. Cấu hình cài đặt theo
+[RapidOCR](https://rapidai.github.io/RapidOCRDocs/main/en/install_usage/rapidocr/install/);
+phạm vi tiếng Việt của model Latin được đối chiếu với
+[PaddleOCR](https://www.paddleocr.ai/v3.3.0/en/version3.x/algorithm/PP-OCRv5/PP-OCRv5_multi_languages.html).
+
+```powershell
+.\run.ps1 ocr-pilot
+```
+
+Pilot xử lý ba tài liệu đầu OCR queue, gồm 14 trang, 480 dòng, 23.536 ký tự và
+22 chunk thử nghiệm. Chín dòng ở trang BID đầu tiên được chép tay sau khi xem
+ảnh render, tổng cộng 317 ký tự. Kết quả:
+
+- CER: 15,46%;
+- CER sau khi bỏ dấu: 2,84%, cho thấy phần lớn lỗi nằm ở dấu tiếng Việt;
+- WER: 52,00%;
+- tỷ lệ dòng khớp hoàn toàn: 0%;
+- quality gate yêu cầu CER không quá 10%: **không đạt**;
+- thử tăng render scale từ 2× lên 3× vẫn cho CER 15,46% trên cùng mẫu.
+
+Confidence trung bình ở trang mẫu vẫn khoảng 0,96 dù lỗi dấu tiếng Việt còn
+nhiều. Vì vậy confidence của model không được dùng thay cho ground truth. Tất
+cả OCR chunk mang `review_status=not_approved`, nằm trong `data/extracted/` và
+chưa được hợp nhất vào production RAG.
+
+Ground truth nằm tại `data/annotations/vn30_ocr_pilot_ground_truth.csv`. Audit,
+kết quả từng dòng và summary tương ứng nằm trong
+`data/documents/vn30_ocr_pilot_audit.csv`,
+`data/documents/vn30_ocr_pilot_evaluation.csv` và
+`data/documents/vn30_ocr_pilot_summary.json`.

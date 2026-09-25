@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-25T03:12:19.405462+00:00",
+  "pilot_policy": {
+    "document_limit": 3,
+    "render_scale": 2.0,
+    "min_line_score": 0.5,
+    "production_rag_admission": "blocked pending quality gate and review"
+  },
+  "engine": {
+    "rapidocr": "3.9.2",
+    "pypdfium2": "5.13.0",
+    "onnxruntime": "1.30.0",
+    "detector": "PP-OCRv6-small",
+    "recognizer": "latin_PP-OCRv5-mobile",
+    "model_sha256": {
+      "detector": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "classifier": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "recognizer": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+    }
+  },
+  "document_count": 3,
+  "page_count": 14,
+  "status_counts": {
+    "review_required": 14
+  },
+  "line_count": 480,
+  "character_count": 23536,
+  "chunk_count": 22,
+  "suspicious_character_count": 189,
+  "manual_evaluation": {
+    "annotated_line_count": 9,
+    "character_count": 317,
+    "character_errors": 49,
+    "cer": 0.15457413249211358,
+    "accent_insensitive_cer": 0.028391167192429023,
+    "wer": 0.52,
+    "exact_line_rate": 0.0,
+    "quality_gate_cer": 0.1,
+    "quality_gate_passed": false,
+    "output_path": "data/documents/vn30_ocr_pilot_evaluation.csv",
+    "output_sha256": "ff8882930bca5174caec716bfbe8112d741c29df2590418e04ad5dc0248590df"
+  },
+  "input_sha256": {
+    "ocr_queue": "bb1922379e5a14ed433c8d2db323c75493b4d2ad64e1bc0abc96dcfaaef40033",
+    "snapshot_manifest": "dfff28336f548dba3a9eb2f482f311c6df71a020196323c03e74d7999b577827",
+    "ground_truth": "e2a3f29163aa586fbb82f95e6ac4adfaea61e032f6996bb4ce93160b46a7ab52"
+  },
+  "output": {
+    "pages_path": "data/extracted/vn30_ocr_pilot_pages.jsonl",
+    "pages_sha256": "609fba417fd26931a638fcd52c7e34e79838c29bb83c990843ffdf0303007ec7",
+    "chunks_path": "data/extracted/vn30_ocr_pilot_chunks.jsonl",
+    "chunks_sha256": "659810e46b82daad1e9c2b43602cb3bf41157fd449b20537c9ce06dc3ddd39e8",
+    "audit_path": "data/documents/vn30_ocr_pilot_audit.csv",
+    "audit_sha256": "a4f308f29ea0cf6a0e5d5512df1156c9cd1b01401f67d6ca9e4ab97378037f31"
+  }
+}

@@ -1,4 +1,4 @@
-param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','adjustment-audit','labels','pilot','retrieval-full','corpus-select','attachments','snapshot-manifest','download-plan','snapshot-batch','snapshot-inventory','pdf-extract')][string]$Task = 'app')
+param([ValidateSet('test','lint','app','data','snapshot','universe','market','catalog','decisions','adjustment-audit','labels','pilot','retrieval-full','corpus-select','attachments','snapshot-manifest','download-plan','snapshot-batch','snapshot-inventory','pdf-extract','ocr-pilot')][string]$Task = 'app')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonExe = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
@@ -31,6 +31,7 @@ switch ($Task) {
   }
   'snapshot-inventory' { & $pythonExe -m pit_haf.ingestion.snapshot_inventory }
   'pdf-extract' { & $pythonExe -m pit_haf.ingestion.pdf_extraction }
+  'ocr-pilot' { & $pythonExe -m pit_haf.ingestion.ocr_pilot }
   'pilot' { & $pythonExe -m pit_haf.evaluation.pilot_retrieval }
   'retrieval-full' {
     & $pythonExe -m pit_haf.evaluation.pilot_retrieval `
