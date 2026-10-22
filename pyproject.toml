@@ -2,17 +2,19 @@
 name = "pit-haf"
 version = "0.1.0"
 description = "Recovered PiT-HAF thesis project"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.11"
 dependencies = [
   "numpy==2.2.6",
   "pandas==2.3.3",
-  "vnstock==4.0.7",
+  "vnstock>=4.0.7",
   "streamlit",
   "yfinance",
   "plotly",
   "pydantic",
   "ollama",
   "python-dotenv",
+  "fastapi",
+  "uvicorn",
 ]
 
 [dependency-groups]

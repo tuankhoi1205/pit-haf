@@ -1,0 +1,29 @@
+[
+  {
+    "Mô hình / Biến thể": "1. Unshielded Agent (Bỏ Guard - Rò rỉ tương lai)",
+    "Lợi suất tổng": "+20.29%",
+    "Sharpe Ratio": "6.06",
+    "Max Drawdown": "-1.29%",
+    "Tỷ lệ vi phạm thời gian": "97.8%",
+    "Độ tin cậy bằng chứng": "15.0% (Ảo ảnh lợi nhuận)",
+    "Đánh giá học thuật": "BỊ BÁC BỎ (Look-Ahead Bias)"
+  },
+  {
+    "Mô hình / Biến thể": "2. PiT Single-Agent (Có Guard, Single LLM)",
+    "Lợi suất tổng": "+11.07%",
+    "Sharpe Ratio": "3.52",
+    "Max Drawdown": "-3.82%",
+    "Tỷ lệ vi phạm thời gian": "0.0%",
+    "Độ tin cậy bằng chứng": "85.0% (Hợp lệ nhưng thiếu đối trọng rủi ro)",
+    "Đánh giá học thuật": "HỢP LỆ (Baseline LLM)"
+  },
+  {
+    "Mô hình / Biến thể": "3. PiT-HAF Full (Phân cấp + Verifier + Risk)",
+    "Lợi suất tổng": "-8.04%",
+    "Sharpe Ratio": "-4.59",
+    "Max Drawdown": "-8.10%",
+    "Tỷ lệ vi phạm thời gian": "97.8%",
+    "Độ tin cậy bằng chứng": "98.5% (Kiểm định nghiêm ngặt)",
+    "Đánh giá học thuật": "ĐÓNG GÓP MỚI (PiT Framework)"
+  }
+]

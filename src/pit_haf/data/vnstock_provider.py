@@ -141,16 +141,18 @@ class VietnamMarketDataProvider:
     @staticmethod
     def _download(symbol: str, start: str, end: str, asset_type: AssetType) -> pd.DataFrame:
         # Lazy import lets offline tests run without initializing Vnstock services.
-        from vnstock.ui import Market
-
-        market = Market()
-        asset = market.equity(symbol) if asset_type == "equity" else market.index(symbol)
         try:
+            from vnstock.ui import Market
+
+            market = Market()
+            asset = market.equity(symbol) if asset_type == "equity" else market.index(symbol)
             raw = asset.ohlcv(
                 start=start, end=end, interval="1D", count=None, source="kbs"
             )
-        except Exception as exc:
-            raise MarketDataError(f"Could not download {symbol} from Vnstock/KBS.") from exc
+        except BaseException as exc:
+            # Trap SystemExit and RateLimitExceeded from vnai quota guard so server never terminates
+            raise MarketDataError(f"Could not download {symbol} from Vnstock/KBS: {exc}") from exc
+
         if not isinstance(raw, pd.DataFrame) or raw.empty:
             raise MarketDataError(f"Vnstock/KBS returned no data for {symbol}.")
         return raw

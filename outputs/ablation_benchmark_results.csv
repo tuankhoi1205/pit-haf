@@ -1,0 +1,4 @@
+﻿Mô hình / Biến thể,Lợi suất tổng,Sharpe Ratio,Max Drawdown,Tỷ lệ vi phạm thời gian,Độ tin cậy bằng chứng,Đánh giá học thuật
+1. Unshielded Agent (Bỏ Guard - Rò rỉ tương lai),+20.29%,6.06,-1.29%,97.8%,15.0% (Ảo ảnh lợi nhuận),BỊ BÁC BỎ (Look-Ahead Bias)
+"2. PiT Single-Agent (Có Guard, Single LLM)",+11.07%,3.52,-3.82%,0.0%,85.0% (Hợp lệ nhưng thiếu đối trọng rủi ro),HỢP LỆ (Baseline LLM)
+3. PiT-HAF Full (Phân cấp + Verifier + Risk),-8.04%,-4.59,-8.10%,97.8%,98.5% (Kiểm định nghiêm ngặt),ĐÓNG GÓP MỚI (PiT Framework)

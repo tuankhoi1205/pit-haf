@@ -1,12 +1,109 @@
-.venv/
-__pycache__/
-*.pyc
+# ==============================================================================
+# PiT-HAF Graduation Thesis — .gitignore
+# Prevents sensitive credentials, node_modules, build artifacts, and caches
+# from leaking to public GitHub repositories.
+# ==============================================================================
+
+# --- Secrets & Environment Variables (CRITICAL) ---
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
+api_key.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- Frontend (Next.js & Node.js) ---
+node_modules/
+*/node_modules/
+.next/
+*/.next/
+out/
+*/out/
+build/
+*/build/
+.npm/
+*.tsbuildinfo
+next-env.d.ts.bak
+
+# Node log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Next.js local envs
+.env*.local
+
+# --- Python & Virtual Environments ---
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Linting caches
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# --- Data Caching & Large Storage ---
+data/cache/
+data/raw/
+*.parquet
+*.h5
+*.sqlite3
+
+# Outputs & Artifacts (keep reproducible benchmark files)
 outputs/*
 !outputs/.gitkeep
-data/cache/
+!outputs/ablation_benchmark_results.csv
+!outputs/ablation_benchmark_results.json
+
+# --- Operating System & Editors ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Project Specific & Historical Transcripts ---
 docs/lich-su-khoi-phuc.txt
 AGENTS.md
