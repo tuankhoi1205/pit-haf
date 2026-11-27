@@ -1,0 +1,12 @@
+{
+  "protocol": "concept_cell_review_v0.1",
+  "status": "development_not_frozen",
+  "source_metadata_sha256": "c96b1efcd65884bac93be0e24c584887e46b476fd90b6287616762780910ce4b",
+  "baseline_metadata_sha256": "0cffc18743426977f25a47cdd4f9ec7226edd7d0902063797c0c2efecf0aa611",
+  "parser_policy_sha256": "128812ca563da8b17dc3f6ed9ade6b531aefc701fc7ed089bc43c14016446e58",
+  "statement_policy_sha256": "8d13c6e68af022841da1d9174efb1ed7b132b1ff75eb05eeb74e4d1c7d5fecf1",
+  "concept_policy_sha256": "3559edf35272a600c42a439a3669d817b1a2b50b4149dd879777588697030112",
+  "query_form": "explicit_pack_period",
+  "max_cases_per_mode": 24,
+  "max_generation_calls": 0
+}

@@ -1,0 +1,19 @@
+{
+  "protocol": "statement_line_cells_v0.12",
+  "status": "development_not_frozen",
+  "unit_policy": "header_local_scaled_units_v0.11",
+  "header_segment_gap_page_fraction": 0.2,
+  "column_title_words": ["tai", "san", "nguon", "von", "no", "phai", "tra", "va", "chu", "huu"],
+  "fiscal_year_end_day_month": [31, 12],
+  "line_code_header": ["ma", "so"],
+  "line_code_pattern": "^[0-9]{2,3}[a-z]?$",
+  "line_code_header_band_font_heights": [1.5, 2.5],
+  "line_code_tolerance_font_heights": 1,
+  "max_following_lines": 2,
+  "max_prefix_lines": 2,
+  "continuation_gap_font_heights": 1.7,
+  "continuation_indent_font_heights": 3,
+  "sign_direction_word_pattern": "^\\(?(từ|cho|lãi|lỗ|thu|chi|phí|tăng|giảm)\\)?/\\(?(từ|cho|lãi|lỗ|thu|chi|tăng|giảm|sử)\\)?[,;:]?$",
+  "prefix_lines_are_candidates_only": true,
+  "allow_numeric_rescaling": false
+}

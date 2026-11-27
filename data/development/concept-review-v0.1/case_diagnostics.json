@@ -1,0 +1,1102 @@
+[
+  {
+    "row_id": 25,
+    "case_id": "dev01-FPT-income",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "profit"
+    ],
+    "admitted_pages": [
+      151,
+      152
+    ],
+    "cells_considered": 46,
+    "aspects": [
+      {
+        "aspect": "profit",
+        "status": "resolved",
+        "concept": "profit_after_tax",
+        "reasons": [],
+        "label": "Lợi nhuận sau thuế TNDN (60 = 50 – 51 – 52)",
+        "value": "9.427.422.530.444",
+        "unit": "VND",
+        "page": 152,
+        "line_code": "60",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "income_profit_after_tax"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "income_net_revenue": "passed",
+      "income_profit_after_tax": "passed"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "same_as_resolved_line"
+  },
+  {
+    "row_id": 26,
+    "case_id": "dev01-FPT-revenue",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "revenue"
+    ],
+    "admitted_pages": [
+      151,
+      152
+    ],
+    "cells_considered": 46,
+    "aspects": [
+      {
+        "aspect": "revenue",
+        "status": "resolved",
+        "concept": "net_revenue",
+        "reasons": [],
+        "label": "Doanh thu thuần về bán hàng và cung cấp dịch vụ (10 = 01 – 02)",
+        "value": "62.848.794.351.367",
+        "unit": "VND",
+        "page": 151,
+        "line_code": "10",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "income_net_revenue"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "income_net_revenue": "passed",
+      "income_profit_after_tax": "passed"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "same_as_resolved_line"
+  },
+  {
+    "row_id": 27,
+    "case_id": "dev01-FPT-growth",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 28,
+    "case_id": "dev01-FPT-assets",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "total_assets",
+      "total_liabilities"
+    ],
+    "admitted_pages": [
+      146,
+      147,
+      148,
+      149,
+      150
+    ],
+    "cells_considered": 166,
+    "aspects": [
+      {
+        "aspect": "total_assets",
+        "status": "resolved",
+        "concept": "total_assets",
+        "reasons": [],
+        "label": "TỔNG TÀI SẢN",
+        "value": "71.999.995.678.620",
+        "unit": "VND",
+        "page": 148,
+        "line_code": "270",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "balance_sheet_assets_equal_resources"
+        ]
+      },
+      {
+        "aspect": "total_liabilities",
+        "status": "resolved",
+        "concept": "total_liabilities",
+        "reasons": [],
+        "label": "NỢ PHẢI TRẢ",
+        "value": "36.272.455.573.820",
+        "unit": "VND",
+        "page": 149,
+        "line_code": "300",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "balance_sheet_resources_split"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed"
+    },
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 29,
+    "case_id": "dev01-FPT-cash",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "operating_cash_flow",
+      "cash_balance"
+    ],
+    "admitted_pages": [
+      153,
+      154
+    ],
+    "cells_considered": 66,
+    "aspects": [
+      {
+        "aspect": "operating_cash_flow",
+        "status": "resolved",
+        "concept": "operating_cash_flow",
+        "reasons": [],
+        "label": "Lưu chuyển tiền thuần từ hoạt động kinh doanh",
+        "value": "11.703.777.188.868",
+        "unit": "VND",
+        "page": 153,
+        "line_code": "20",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "cash_flow_net_change"
+        ]
+      },
+      {
+        "aspect": "cash_balance",
+        "status": "resolved",
+        "concept": "cash_end",
+        "reasons": [],
+        "label": "Tiền và tương đương tiền cuối năm",
+        "value": "9.315.440.438.884",
+        "unit": "VND",
+        "page": 154,
+        "line_code": "70",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "cash_flow_ending_cash"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "cash_flow_net_change": "passed",
+      "cash_flow_ending_cash": "passed"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "same_as_supporting_line"
+  },
+  {
+    "row_id": 30,
+    "case_id": "dev01-FPT-operations",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 31,
+    "case_id": "dev01-FPT-risk",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 32,
+    "case_id": "dev01-FPT-outlook",
+    "mode": "exploratory_current",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 33,
+    "case_id": "dev01-HPG-income",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "profit"
+    ],
+    "admitted_pages": [
+      103,
+      104
+    ],
+    "cells_considered": 44,
+    "aspects": [
+      {
+        "aspect": "profit",
+        "status": "resolved",
+        "concept": "profit_after_tax",
+        "reasons": [],
+        "label": "LỢI NHUẬN SAU THUẾ TNDN",
+        "value": "12.020.023.621.271",
+        "unit": "VND",
+        "page": 103,
+        "line_code": "60",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "income_profit_after_tax"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "income_net_revenue": "passed",
+      "income_profit_after_tax": "passed"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "same_as_resolved_line"
+  },
+  {
+    "row_id": 34,
+    "case_id": "dev01-HPG-revenue",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "revenue"
+    ],
+    "admitted_pages": [
+      103,
+      104
+    ],
+    "cells_considered": 44,
+    "aspects": [
+      {
+        "aspect": "revenue",
+        "status": "resolved",
+        "concept": "net_revenue",
+        "reasons": [],
+        "label": "DOANH THU THUẦN VỀ BÁN HÀNG VÀ CUNG CẤP DỊCH VỤ (10 = 01 - 02)",
+        "value": "138.855.112.131.387",
+        "unit": "VND",
+        "page": 103,
+        "line_code": "10",
+        "match_basis": "line_code_and_reconstructed_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "income_net_revenue"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "income_net_revenue": "passed",
+      "income_profit_after_tax": "passed"
+    },
+    "baseline_status": "candidate_checks_passed_needs_review",
+    "baseline_relation": "same_as_supporting_line"
+  },
+  {
+    "row_id": 35,
+    "case_id": "dev01-HPG-growth",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 36,
+    "case_id": "dev01-HPG-assets",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "total_assets",
+      "total_liabilities"
+    ],
+    "admitted_pages": [
+      99,
+      100,
+      101,
+      102
+    ],
+    "cells_considered": 154,
+    "aspects": [
+      {
+        "aspect": "total_assets",
+        "status": "resolved",
+        "concept": "total_assets",
+        "reasons": [],
+        "label": "TỔNG TÀI SẢN (270 = 100 + 200)",
+        "value": "224.489.707.553.981",
+        "unit": "VND",
+        "page": 101,
+        "line_code": "270",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "balance_sheet_assets_equal_resources"
+        ]
+      },
+      {
+        "aspect": "total_liabilities",
+        "status": "resolved",
+        "concept": "total_liabilities",
+        "reasons": [],
+        "label": "NỢ PHẢI TRẢ (300 = 310 + 330)",
+        "value": "109.842.249.570.282",
+        "unit": "VND",
+        "page": 101,
+        "line_code": "300",
+        "match_basis": "line_code_and_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": []
+      }
+    ],
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "not_checkable"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "different_cell"
+  },
+  {
+    "row_id": 37,
+    "case_id": "dev01-HPG-cash",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "operating_cash_flow",
+      "cash_balance"
+    ],
+    "admitted_pages": [
+      105,
+      106,
+      107
+    ],
+    "cells_considered": 68,
+    "aspects": [
+      {
+        "aspect": "operating_cash_flow",
+        "status": "resolved",
+        "concept": "operating_cash_flow",
+        "reasons": [],
+        "label": "LƯU CHUYỂN TIỀN THUẦN TỪ HOẠT ĐỘNG KINH DOANH",
+        "value": "6.608.320.655.215",
+        "unit": "VND",
+        "page": 105,
+        "line_code": "20",
+        "match_basis": "line_code_and_reconstructed_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "cash_flow_net_change"
+        ]
+      },
+      {
+        "aspect": "cash_balance",
+        "status": "resolved",
+        "concept": "cash_end",
+        "reasons": [],
+        "label": "TIỀN VÀ CÁC KHOẢN TƯƠNG ĐƯƠNG TIỀN CUỐI NĂM (70 = 50 + 60 + 61)",
+        "value": "6.887.646.139.852",
+        "unit": "VND",
+        "page": 107,
+        "line_code": "70",
+        "match_basis": "line_code_and_reconstructed_label",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "cash_flow_ending_cash"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "cash_flow_net_change": "passed",
+      "cash_flow_ending_cash": "passed"
+    },
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 38,
+    "case_id": "dev01-HPG-operations",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 39,
+    "case_id": "dev01-HPG-risk",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 40,
+    "case_id": "dev01-HPG-outlook",
+    "mode": "exploratory_current",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 41,
+    "case_id": "dev01-VCB-income",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "profit"
+    ],
+    "admitted_pages": [
+      67
+    ],
+    "cells_considered": 48,
+    "aspects": [
+      {
+        "aspect": "profit",
+        "status": "resolved",
+        "concept": "profit_after_tax",
+        "reasons": [],
+        "label": "LỢI NHUẬN SAU THUẾ",
+        "value": "33.853.117",
+        "unit": "triệu VND",
+        "page": 67,
+        "line_code": null,
+        "match_basis": "label_only",
+        "statement_basis": "own_panel_caption",
+        "identity_support": []
+      }
+    ],
+    "identity_checks": {
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "same_as_resolved_line"
+  },
+  {
+    "row_id": 42,
+    "case_id": "dev01-VCB-revenue",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "revenue"
+    ],
+    "admitted_pages": [
+      67
+    ],
+    "cells_considered": 48,
+    "aspects": [
+      {
+        "aspect": "revenue",
+        "status": "resolved",
+        "concept": "total_operating_income",
+        "reasons": [],
+        "label": "TỔNG THU NHẬP HOẠT ĐỘNG",
+        "value": "68.578.496",
+        "unit": "triệu VND",
+        "page": 67,
+        "line_code": null,
+        "match_basis": "label_only",
+        "statement_basis": "own_panel_caption",
+        "identity_support": []
+      }
+    ],
+    "identity_checks": {
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "same_as_resolved_line"
+  },
+  {
+    "row_id": 43,
+    "case_id": "dev01-VCB-growth",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 44,
+    "case_id": "dev01-VCB-assets",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "total_assets",
+      "total_liabilities"
+    ],
+    "admitted_pages": [
+      66
+    ],
+    "cells_considered": 120,
+    "aspects": [
+      {
+        "aspect": "total_assets",
+        "status": "resolved",
+        "concept": "total_assets",
+        "reasons": [],
+        "label": "TỔNG TÀI SẢN CÓ",
+        "value": "2.085.873.522",
+        "unit": "triệu VND",
+        "page": 66,
+        "line_code": null,
+        "match_basis": "label_only",
+        "statement_basis": "same_page_spread_continuation",
+        "identity_support": [
+          "balance_sheet_assets_equal_resources"
+        ]
+      },
+      {
+        "aspect": "total_liabilities",
+        "status": "resolved",
+        "concept": "total_liabilities",
+        "reasons": [],
+        "label": "TỔNG NỢ PHẢI TRẢ",
+        "value": "1.889.664.354",
+        "unit": "triệu VND",
+        "page": 66,
+        "line_code": null,
+        "match_basis": "label_only",
+        "statement_basis": "same_page_spread_continuation",
+        "identity_support": [
+          "balance_sheet_resources_split"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "different_cell"
+  },
+  {
+    "row_id": 45,
+    "case_id": "dev01-VCB-cash",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "resolved_needs_review",
+    "requested_aspects": [
+      "operating_cash_flow",
+      "cash_balance"
+    ],
+    "admitted_pages": [
+      68
+    ],
+    "cells_considered": 74,
+    "aspects": [
+      {
+        "aspect": "operating_cash_flow",
+        "status": "resolved",
+        "concept": "operating_cash_flow",
+        "reasons": [],
+        "label": "Lưu chuyển tiền thuần từ/(cho) hoạt động kinh doanh",
+        "value": "59.122.831",
+        "unit": "triệu VND",
+        "page": 68,
+        "line_code": null,
+        "match_basis": "label_only",
+        "statement_basis": "own_panel_caption",
+        "identity_support": [
+          "cash_flow_net_change"
+        ]
+      },
+      {
+        "aspect": "cash_balance",
+        "status": "resolved",
+        "concept": "cash_end",
+        "reasons": [],
+        "label": "Tiền và các khoản tương đương tiền tại thời điểm cuối năm (Thuyết minh 35)",
+        "value": "430.614.185",
+        "unit": "triệu VND",
+        "page": 68,
+        "line_code": null,
+        "match_basis": "label_only",
+        "statement_basis": "same_page_spread_continuation",
+        "identity_support": [
+          "cash_flow_ending_cash"
+        ]
+      }
+    ],
+    "identity_checks": {
+      "cash_flow_net_change": "passed",
+      "cash_flow_ending_cash": "passed"
+    },
+    "baseline_status": "blocked_candidate_checks",
+    "baseline_relation": "different_cell"
+  },
+  {
+    "row_id": 46,
+    "case_id": "dev01-VCB-operations",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 47,
+    "case_id": "dev01-VCB-risk",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 48,
+    "case_id": "dev01-VCB-outlook",
+    "mode": "exploratory_current",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 73,
+    "case_id": "dev01-FPT-income",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "profit"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 74,
+    "case_id": "dev01-FPT-revenue",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "revenue"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 75,
+    "case_id": "dev01-FPT-growth",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 76,
+    "case_id": "dev01-FPT-assets",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "total_assets",
+      "total_liabilities"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 77,
+    "case_id": "dev01-FPT-cash",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "operating_cash_flow",
+      "cash_balance"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 78,
+    "case_id": "dev01-FPT-operations",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 79,
+    "case_id": "dev01-FPT-risk",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 80,
+    "case_id": "dev01-FPT-outlook",
+    "mode": "strict_point_in_time",
+    "ticker": "FPT",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 81,
+    "case_id": "dev01-HPG-income",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "profit"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 82,
+    "case_id": "dev01-HPG-revenue",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "revenue"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 83,
+    "case_id": "dev01-HPG-growth",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 84,
+    "case_id": "dev01-HPG-assets",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "total_assets",
+      "total_liabilities"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 85,
+    "case_id": "dev01-HPG-cash",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "operating_cash_flow",
+      "cash_balance"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 86,
+    "case_id": "dev01-HPG-operations",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 87,
+    "case_id": "dev01-HPG-risk",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 88,
+    "case_id": "dev01-HPG-outlook",
+    "mode": "strict_point_in_time",
+    "ticker": "HPG",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 89,
+    "case_id": "dev01-VCB-income",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "profit"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 90,
+    "case_id": "dev01-VCB-revenue",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "revenue"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 91,
+    "case_id": "dev01-VCB-growth",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 92,
+    "case_id": "dev01-VCB-assets",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "total_assets",
+      "total_liabilities"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 93,
+    "case_id": "dev01-VCB-cash",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "no_gateway_source_or_selected_document",
+    "requested_aspects": [
+      "operating_cash_flow",
+      "cash_balance"
+    ],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 94,
+    "case_id": "dev01-VCB-operations",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 95,
+    "case_id": "dev01-VCB-risk",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  },
+  {
+    "row_id": 96,
+    "case_id": "dev01-VCB-outlook",
+    "mode": "strict_point_in_time",
+    "ticker": "VCB",
+    "status": "outside_cell_resolution_scope",
+    "requested_aspects": [],
+    "admitted_pages": [],
+    "cells_considered": 0,
+    "aspects": [],
+    "identity_checks": {},
+    "baseline_status": "no_prepared_candidates",
+    "baseline_relation": "no_baseline_cell"
+  }
+]

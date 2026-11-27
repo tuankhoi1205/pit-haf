@@ -189,7 +189,41 @@ của từ khóa khỏi vai trò của chỉ tiêu. Tuy nhiên, tiêu đề báo
 các ý mà câu hỏi yêu cầu. Vì vậy, verified facts vẫn rỗng và đầu
 ra dự báo vẫn ABSTAIN ở mọi trạng thái của nhánh này.
 
-## 4.7. Tái lập và kiểm thử phần mềm
+## 4.7. Định vị bộ BCTC và giải chỉ tiêu tất định
+
+Chốt kiểm tra ở mục 4.6 hạn chế quyền dùng lựa chọn nhưng không sửa
+nguyên nhân. Đọc lại các archive cho thấy phần lớn lỗi nằm trước bước
+chọn ô: trang bảng cân đối có cột tiêu đề “Tài sản/Nguồn vốn” hoặc hai
+cột ngày cùng năm bị loại; báo cáo in hai trang trên một trang PDF làm
+mất nửa phải; nhãn ngắt dòng đặt giá trị ở dòng cuối; ký hiệu
+`từ/(cho)` bị hiểu là tỷ lệ; và câu hỏi có nhiều ô cùng hợp lệ khiến
+việc chọn một mã ô phụ thuộc thứ tự.
+
+Nhánh `concept-cell-review` thay việc chọn bằng model bằng một hợp đồng
+nguồn chung. Parser v0.12 đọc header theo vùng bảng, cột ngày và cột
+“Mã số”; bộ định vị chỉ nhận trang có tiêu đề riêng phía trên header
+và chọn khối liên tục đầu tiên có đủ ba báo cáo hợp nhất. Danh mục
+24 chỉ tiêu theo mẫu biểu của Thông tư 200/2014/TT-BTC và tên chỉ tiêu
+tổ chức tín dụng theo Thông tư 49/2014/TT-NHNN yêu cầu mã số và nhãn
+cùng khớp khi mẫu có mã số. Các đẳng thức kế toán, chẳng hạn tổng tài
+sản bằng tổng nguồn vốn, được kiểm trên cùng cột và đơn vị. Bộ giải
+được chạy trên ba thứ tự đầu vào; kết quả khác nhau là lỗi.
+
+Trên cùng 48 hàng, nhánh này không gọi model. Mười hai câu dạng bảng ở
+chế độ hiện tại có ứng viên cho cả 18 khía cạnh được hỏi; 19 lượt kiểm
+đẳng thức đạt, 4 không áp dụng cho mẫu không có mã số, 1 chưa kiểm được
+vì PDF in mã số không khớp công thức trên nhãn. Mười hai câu về tăng
+trưởng, kế hoạch, rủi ro và phân khúc được ghi là ngoài phạm vi một
+dòng BCTC. Strict vẫn không có nguồn qua gateway.
+
+Các con số này là độ phủ trên tập phát triển, được đạt bằng quy tắc
+viết khi đã quan sát chính các case và ba PDF. Nhánh dùng nhiều trang
+bảng hơn baseline (tối đa năm trang mỗi câu), nên không phải ablation
+cùng chi phí. Ứng viên vẫn cần đối chiếu nguồn độc lập; verified facts
+rỗng và dự báo vẫn ABSTAIN. Thiết kế, kết quả và giới hạn được ghi tại
+[tài liệu 58](../research/58-concept-statement-resolution.md).
+
+## 4.8. Tái lập và kiểm thử phần mềm
 
 Các archive lưu cấu hình, code hash, nguồn, context, payload và kết
 quả phù hợp từng nhánh. Replay tính lại xử lý trên PDF và response
@@ -214,7 +248,7 @@ tác này có phạm vi bảo đảm khác nhau và được phân biệt trong 
 hồi. Giao diện giúp người đọc xem từng câu và lý do chặn; nó chưa
 thay bước xác nhận nguồn độc lập.
 
-## 4.8. Các giới hạn đối với kết luận nghiên cứu
+## 4.9. Các giới hạn đối với kết luận nghiên cứu
 
 Thứ nhất, bộ case nhỏ và đã dùng để phát triển chính phương pháp.
 Chưa có holdout, cấu hình khóa và nhãn độc lập để ước lượng độ đúng
@@ -241,7 +275,8 @@ Các cơ sở đối chiếu chính là
 [batch ngữ cảnh cố định](../../data/development/evaluation-v0.1/validation.json),
 [chuẩn bị theo panel](../../data/development/panel-captions-v0.1/validation.json),
 [chọn ô Qwen](../../data/development/prepared-selection-v0.1/validation.json),
-[chẩn đoán thứ tự](../../data/development/cell-order-v0.1/validation.json) và
-[thiết kế chốt kiểm tra](../research/57-guarded-cell-review.md).
+[chẩn đoán thứ tự](../../data/development/cell-order-v0.1/validation.json),
+[thiết kế chốt kiểm tra](../research/57-guarded-cell-review.md) và
+[giải chỉ tiêu VAS](../../data/development/concept-review-v0.1/validation.json).
 Các artifact này cho phép đánh giá những kết quả phát triển đã ghi
 nhận, đồng thời xác định rõ phạm vi chưa thể kết luận về toàn bộ đề tài.

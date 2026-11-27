@@ -1,0 +1,328 @@
+{
+  "protocol": "financial_statement_concepts_v0.1",
+  "status": "development_not_frozen",
+  "sources": [
+    "Thông tư 200/2014/TT-BTC: mẫu B01-DN, B02-DN, B03-DN (mã số chỉ tiêu doanh nghiệp)",
+    "Thông tư 49/2014/TT-NHNN: mẫu B02/TCTD, B03/TCTD, B04/TCTD (tên chỉ tiêu tổ chức tín dụng)"
+  ],
+  "default_statement_scope": "consolidated",
+  "label_match": "exact_normalized_alias_after_formula_note_and_index_removal",
+  "prefix_join_requires_line_code": true,
+  "concepts": {
+    "total_assets": {
+      "statement": "balance_sheet",
+      "role": "total",
+      "line_codes": ["270"],
+      "aliases": ["tong cong tai san", "tong tai san", "tong tai san co"]
+    },
+    "total_liabilities": {
+      "statement": "balance_sheet",
+      "role": "total",
+      "line_codes": ["300"],
+      "aliases": ["no phai tra", "tong no phai tra", "tong cong no phai tra"]
+    },
+    "total_equity": {
+      "statement": "balance_sheet",
+      "role": "total",
+      "line_codes": ["400"],
+      "aliases": ["von chu so huu", "tong von chu so huu", "tong cong von chu so huu"]
+    },
+    "total_resources": {
+      "statement": "balance_sheet",
+      "role": "total",
+      "line_codes": ["440"],
+      "aliases": [
+        "tong cong nguon von",
+        "tong nguon von",
+        "tong no phai tra va von chu so huu",
+        "tong cong no phai tra va von chu so huu"
+      ]
+    },
+    "cash_and_equivalents": {
+      "statement": "balance_sheet",
+      "role": "ending_balance",
+      "line_codes": ["110"],
+      "aliases": ["tien va cac khoan tuong duong tien"]
+    },
+    "gross_revenue": {
+      "statement": "income_statement",
+      "role": "component",
+      "line_codes": ["01"],
+      "aliases": ["doanh thu ban hang va cung cap dich vu"]
+    },
+    "revenue_deductions": {
+      "statement": "income_statement",
+      "role": "component",
+      "line_codes": ["02"],
+      "aliases": ["cac khoan giam tru doanh thu"]
+    },
+    "net_revenue": {
+      "statement": "income_statement",
+      "role": "headline",
+      "line_codes": ["10"],
+      "aliases": ["doanh thu thuan ve ban hang va cung cap dich vu", "doanh thu thuan"]
+    },
+    "total_operating_income": {
+      "statement": "income_statement",
+      "role": "headline",
+      "line_codes": [],
+      "aliases": ["tong thu nhap hoat dong"]
+    },
+    "net_interest_income": {
+      "statement": "income_statement",
+      "role": "component",
+      "line_codes": [],
+      "aliases": ["thu nhap lai thuan"]
+    },
+    "gross_profit": {
+      "statement": "income_statement",
+      "role": "subtotal",
+      "line_codes": ["20"],
+      "aliases": ["loi nhuan gop ve ban hang va cung cap dich vu", "loi nhuan gop"]
+    },
+    "operating_profit": {
+      "statement": "income_statement",
+      "role": "subtotal",
+      "line_codes": ["30"],
+      "aliases": ["loi nhuan thuan tu hoat dong kinh doanh"]
+    },
+    "profit_before_tax": {
+      "statement": "income_statement",
+      "role": "subtotal",
+      "line_codes": ["50"],
+      "aliases": [
+        "tong loi nhuan ke toan truoc thue",
+        "loi nhuan ke toan truoc thue",
+        "tong loi nhuan truoc thue",
+        "loi nhuan truoc thue"
+      ]
+    },
+    "current_income_tax": {
+      "statement": "income_statement",
+      "role": "component",
+      "line_codes": ["51"],
+      "aliases": [
+        "chi phi thue thu nhap doanh nghiep hien hanh",
+        "chi phi thue tndn hien hanh"
+      ]
+    },
+    "deferred_income_tax": {
+      "statement": "income_statement",
+      "role": "component",
+      "line_codes": ["52"],
+      "aliases": [
+        "chi phi thue thu nhap doanh nghiep hoan lai",
+        "chi phi thue tndn hoan lai",
+        "loi ich thue thu nhap doanh nghiep hoan lai",
+        "loi ich thue tndn hoan lai"
+      ]
+    },
+    "profit_after_tax": {
+      "statement": "income_statement",
+      "role": "headline",
+      "line_codes": ["60"],
+      "aliases": [
+        "loi nhuan sau thue thu nhap doanh nghiep",
+        "loi nhuan sau thue tndn",
+        "loi nhuan sau thue"
+      ]
+    },
+    "profit_after_tax_parent": {
+      "statement": "income_statement",
+      "role": "component",
+      "line_codes": ["61"],
+      "aliases": [
+        "loi nhuan sau thue cua co dong cua cong ty me",
+        "loi nhuan sau thue cua co dong cong ty me",
+        "loi nhuan sau thue cua cong ty me",
+        "loi nhuan sau thue thuoc ve co dong cua cong ty me",
+        "co dong cua cong ty me",
+        "loi nhuan thuan cua co dong ngan hang"
+      ]
+    },
+    "operating_cash_flow": {
+      "statement": "cash_flow",
+      "role": "flow_total",
+      "line_codes": ["20"],
+      "aliases": [
+        "luu chuyen tien thuan tu hoat dong kinh doanh",
+        "luu chuyen tien thuan tu cho hoat dong kinh doanh",
+        "luu chuyen tien thuan su dung vao hoat dong kinh doanh",
+        "luu chuyen tien thuan tu su dung vao hoat dong kinh doanh"
+      ]
+    },
+    "investing_cash_flow": {
+      "statement": "cash_flow",
+      "role": "flow_total",
+      "line_codes": ["30"],
+      "aliases": [
+        "luu chuyen tien thuan tu hoat dong dau tu",
+        "luu chuyen tien thuan dung vao hoat dong dau tu",
+        "luu chuyen tien thuan su dung vao hoat dong dau tu",
+        "luu chuyen tien thuan cho hoat dong dau tu",
+        "luu chuyen tien thuan tu cho hoat dong dau tu"
+      ]
+    },
+    "financing_cash_flow": {
+      "statement": "cash_flow",
+      "role": "flow_total",
+      "line_codes": ["40"],
+      "aliases": [
+        "luu chuyen tien thuan tu hoat dong tai chinh",
+        "luu chuyen tien thuan dung vao hoat dong tai chinh",
+        "luu chuyen tien thuan su dung vao hoat dong tai chinh",
+        "luu chuyen tien thuan cho hoat dong tai chinh",
+        "luu chuyen tien thuan tu cho hoat dong tai chinh"
+      ]
+    },
+    "net_cash_flow": {
+      "statement": "cash_flow",
+      "role": "flow_total",
+      "line_codes": ["50"],
+      "aliases": ["luu chuyen tien thuan trong nam", "luu chuyen tien thuan trong ky"]
+    },
+    "cash_begin": {
+      "statement": "cash_flow",
+      "role": "opening_balance",
+      "line_codes": ["60"],
+      "aliases": [
+        "tien va tuong duong tien dau nam",
+        "tien va cac khoan tuong duong tien dau nam",
+        "tien va cac khoan tuong duong tien tai thoi diem dau nam",
+        "tien va tuong duong tien dau ky",
+        "tien va cac khoan tuong duong tien dau ky"
+      ]
+    },
+    "fx_effect_on_cash": {
+      "statement": "cash_flow",
+      "role": "component",
+      "line_codes": ["61"],
+      "aliases": [
+        "anh huong cua thay doi ty gia hoi doai quy doi ngoai te",
+        "anh huong cua thay doi ty gia quy doi ngoai te",
+        "anh huong cua thay doi ty gia"
+      ]
+    },
+    "cash_end": {
+      "statement": "cash_flow",
+      "role": "ending_balance",
+      "line_codes": ["70"],
+      "aliases": [
+        "tien va tuong duong tien cuoi nam",
+        "tien va cac khoan tuong duong tien cuoi nam",
+        "tien va cac khoan tuong duong tien tai thoi diem cuoi nam",
+        "tien va tuong duong tien cuoi ky",
+        "tien va cac khoan tuong duong tien cuoi ky"
+      ]
+    }
+  },
+  "question_aspects": [
+    {
+      "aspect": "revenue",
+      "query_phrases": ["doanh thu", "thu nhap"],
+      "concepts": ["net_revenue", "total_operating_income"],
+      "supporting": ["gross_revenue", "revenue_deductions", "net_interest_income"]
+    },
+    {
+      "aspect": "profit",
+      "query_phrases": ["loi nhuan", "lnst", "lntt"],
+      "concepts": ["profit_after_tax"],
+      "supporting": ["profit_before_tax", "profit_after_tax_parent"]
+    },
+    {
+      "aspect": "total_assets",
+      "query_phrases": ["tai san"],
+      "concepts": ["total_assets"],
+      "supporting": ["total_resources"]
+    },
+    {
+      "aspect": "total_liabilities",
+      "query_phrases": ["no phai tra", "nghia vu no"],
+      "concepts": ["total_liabilities"],
+      "supporting": ["total_equity", "total_resources"]
+    },
+    {
+      "aspect": "operating_cash_flow",
+      "query_phrases": [
+        "dong tien hoat dong",
+        "dong tien tu hoat dong kinh doanh",
+        "luu chuyen tien tu hoat dong kinh doanh",
+        "luu chuyen tien thuan tu hoat dong kinh doanh"
+      ],
+      "concepts": ["operating_cash_flow"],
+      "supporting": ["investing_cash_flow", "financing_cash_flow", "net_cash_flow"]
+    },
+    {
+      "aspect": "cash_balance",
+      "query_phrases": ["tien va tuong duong tien", "so du tien"],
+      "standalone_query_token": "tien",
+      "standalone_excluded_prefixes": ["dong", "luu chuyen"],
+      "concepts": ["cash_end"],
+      "supporting": ["cash_begin", "net_cash_flow", "fx_effect_on_cash"]
+    }
+  ],
+  "outside_scope_query_phrases": [
+    "tang truong",
+    "ky so sanh",
+    "ke hoach",
+    "muc tieu",
+    "rui ro",
+    "kho khan",
+    "phan khuc",
+    "hoat dong kinh doanh chinh"
+  ],
+  "identities": [
+    {
+      "identity": "balance_sheet_assets_equal_resources",
+      "left": "total_assets",
+      "terms": [["+", "total_resources", "required"]]
+    },
+    {
+      "identity": "balance_sheet_resources_split",
+      "left": "total_resources",
+      "terms": [["+", "total_liabilities", "required"], ["+", "total_equity", "required"]]
+    },
+    {
+      "identity": "income_net_revenue",
+      "left": "net_revenue",
+      "requires_line_codes": true,
+      "terms": [["+", "gross_revenue", "required"], ["-", "revenue_deductions", "required"]]
+    },
+    {
+      "identity": "income_profit_after_tax",
+      "left": "profit_after_tax",
+      "requires_line_codes": true,
+      "terms": [
+        ["+", "profit_before_tax", "required"],
+        ["-", "current_income_tax", "required"],
+        ["-", "deferred_income_tax", "required"]
+      ]
+    },
+    {
+      "identity": "cash_flow_net_change",
+      "left": "net_cash_flow",
+      "terms": [
+        ["+", "operating_cash_flow", "required"],
+        ["+", "investing_cash_flow", "required"],
+        ["+", "financing_cash_flow", "required"]
+      ]
+    },
+    {
+      "identity": "cash_flow_ending_cash",
+      "left": "cash_end",
+      "terms": [
+        ["+", "net_cash_flow", "required"],
+        ["+", "cash_begin", "required"],
+        ["+", "fx_effect_on_cash", "optional"]
+      ]
+    }
+  ],
+  "blocking_parser_reasons": [
+    "dash_is_not_zero",
+    "row_specific_unit_or_ratio_requires_review",
+    "ambiguous_line_code",
+    "period_column_not_fiscal_year_end"
+  ],
+  "verified_facts_created": false,
+  "allow_numeric_rescaling": false
+}

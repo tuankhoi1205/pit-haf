@@ -1,0 +1,167 @@
+{
+  "date": "2026-11-27",
+  "new_tests": 35,
+  "targeted_local_tests_passed": 114,
+  "targeted_local_modules": [
+    "tests/test_statement_lines.py",
+    "tests/test_concept_cell_review.py",
+    "tests/test_pdf_tables_v05.py",
+    "tests/test_header_local_units.py",
+    "tests/test_panel_caption_pages.py",
+    "tests/test_cell_reliability.py",
+    "tests/test_table_evidence.py"
+  ],
+  "full_suite": "run by GitHub Actions on the release commit; not recorded here before it finishes",
+  "ruff": "passed",
+  "build_and_replay": "passed",
+  "rows": 48,
+  "groups": [
+    {
+      "mode": "exploratory_current",
+      "cases": 24,
+      "statuses": {
+        "outside_cell_resolution_scope": 12,
+        "resolved_needs_review": 12
+      },
+      "requested_aspects": 18,
+      "aspect_statuses": {
+        "resolved": 18
+      },
+      "resolved_by_basis": {
+        "label_only": 6,
+        "line_code_and_label": 9,
+        "line_code_and_reconstructed_label": 3
+      },
+      "identity_checks": {
+        "not_applicable_without_line_codes": 4,
+        "not_checkable": 1,
+        "passed": 19
+      },
+      "baseline_transitions": {
+        "blocked_candidate_checks -> resolved_needs_review": 9,
+        "candidate_checks_passed_needs_review -> resolved_needs_review": 1,
+        "no_prepared_candidates -> outside_cell_resolution_scope": 12,
+        "no_prepared_candidates -> resolved_needs_review": 2
+      },
+      "baseline_cell_relation": {
+        "different_cell": 3,
+        "no_baseline_cell": 14,
+        "same_as_resolved_line": 5,
+        "same_as_supporting_line": 2
+      },
+      "review_candidates": 18
+    },
+    {
+      "mode": "strict_point_in_time",
+      "cases": 24,
+      "statuses": {
+        "no_gateway_source_or_selected_document": 12,
+        "outside_cell_resolution_scope": 12
+      },
+      "requested_aspects": 18,
+      "aspect_statuses": {},
+      "resolved_by_basis": {},
+      "identity_checks": {},
+      "baseline_transitions": {
+        "no_prepared_candidates -> no_gateway_source_or_selected_document": 12,
+        "no_prepared_candidates -> outside_cell_resolution_scope": 12
+      },
+      "baseline_cell_relation": {
+        "no_baseline_cell": 24
+      },
+      "review_candidates": 0
+    }
+  ],
+  "budget": {
+    "max_admitted_pages_per_case": 5,
+    "admitted_pages_total": 26,
+    "max_cells_considered_per_case": 166,
+    "geometry_pages_checked_total": 36,
+    "catalog_text_pages_scanned_total": 475,
+    "generation_calls": 0,
+    "baseline_reference": "guarded review: <=3 table pages and <=8 context cells per case, model selection plus three recorded order arms"
+  },
+  "documents": [
+    {
+      "content_hash": "041c5a2ac49f0e8f4a29f2b1fdb82aea00608579ad33c0606adf9ad06dd8da40",
+      "year": "2024",
+      "document_pages": 213,
+      "text_candidates": 25,
+      "geometry_pages_checked": 12,
+      "stop_reason": "complete_block_closed",
+      "selected_block": {
+        "pages": [
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154
+        ],
+        "types": [
+          "balance_sheet",
+          "cash_flow",
+          "income_statement"
+        ]
+      }
+    },
+    {
+      "content_hash": "4f203765a2c39a14aa8c78838d3b21db5b03f663b2c4490b801d17427830446d",
+      "year": "2024",
+      "document_pages": 156,
+      "text_candidates": 66,
+      "geometry_pages_checked": 18,
+      "stop_reason": "complete_block_closed",
+      "selected_block": {
+        "pages": [
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ],
+        "types": [
+          "balance_sheet",
+          "cash_flow",
+          "income_statement"
+        ]
+      }
+    },
+    {
+      "content_hash": "9deccc3518e23302d00353b4d371a9dd251b67b12f9fe58a4da4ad3c727e99f8",
+      "year": "2024",
+      "document_pages": 106,
+      "text_candidates": 18,
+      "geometry_pages_checked": 6,
+      "stop_reason": "complete_block_closed",
+      "selected_block": {
+        "pages": [
+          66,
+          67,
+          68
+        ],
+        "types": [
+          "balance_sheet",
+          "cash_flow",
+          "income_statement"
+        ]
+      }
+    }
+  ],
+  "generation_calls": 0,
+  "verified_facts": 0,
+  "semantic_accuracy": null,
+  "independent_gold": false,
+  "strict_PiT_cohort": 0,
+  "historical_availability_validated": false,
+  "research_result": false,
+  "real_review_databases_written": false,
+  "rules_written_while_inspecting_these_cases": true
+}

@@ -9,6 +9,7 @@ sẵn, không huấn luyện một LLM mới.
 **Backend:** FastAPI · **Frontend:** React + Vite · **LLM local:** Ollama/Qwen3:4b.
 
 [Luồng bằng chứng theo vai trò](docs/research/46-bounded-evidence-workflow.md) ·
+[Định vị BCTC và giải chỉ tiêu VAS](docs/research/58-concept-statement-resolution.md) ·
 [Chốt kiểm tra và màn hình từng câu](docs/research/57-guarded-cell-review.md) ·
 [Chẩn đoán thứ tự ô](docs/research/56-cell-order-diagnostic.md) ·
 [Bản thảo Chương 1](docs/thesis/chapter-1-introduction.md) ·
@@ -280,6 +281,8 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 cell-order-diagnostic --replay outputs/cell-order-diagnostics/<run-id>` | Tính lại mapping, prompt và lựa chọn theo cell/version gốc từ response đã lưu |
 | `.\run.ps1 guarded-cell-review --build` | Replay nguồn và kiểm độ ổn định, loại báo cáo, nhãn chỉ tiêu; không gọi model hoặc tạo fact |
 | `.\run.ps1 guarded-cell-review --replay outputs/guarded-cell-reviews/<run-id>` | Tái tính toàn bộ chốt kiểm tra và nguồn PDF từ bản lưu; không inference mới |
+| `.\run.ps1 concept-cell-review --build` | Định vị bộ BCTC hợp nhất bằng tiêu đề vùng bảng, parser v0.12 và giải chỉ tiêu VAS chung có kiểm đẳng thức; không gọi model |
+| `.\run.ps1 concept-cell-review --replay outputs/concept-cell-reviews/<run-id>` | Tính lại trang, ô, chỉ tiêu và đẳng thức từ PDF gốc/catalog đã ghim; so khớp toàn bộ archive |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |
@@ -470,6 +473,14 @@ tiêu đề vùng bảng và lý do chặn. Màn hình đọc báo cáo được
 `data/development/guarded-review-v0.1/manifest.json`; cần khôi phục archive
 local tương ứng từ bản dữ liệu để xem chi tiết trên máy khác. Xem
 [quy tắc, replay và giới hạn](docs/research/57-guarded-cell-review.md).
+
+Nhánh `concept-cell-review` xử lý nguyên nhân thiếu nguồn và chọn sai chỉ
+tiêu ở tầng nguồn: parser v0.12 đọc header theo từng vùng bảng, cột ngày,
+cột “Mã số” và nhãn ngắt dòng; bộ định vị chỉ nhận trang có tiêu đề riêng
+của vùng bảng; danh mục chỉ tiêu VAS chung chọn dòng tổng bằng mã số và nhãn,
+rồi kiểm đẳng thức như tổng tài sản bằng tổng nguồn vốn. Không gọi model,
+không tạo fact đã duyệt; strict vẫn 0 vì gateway chưa giao tài liệu. Xem
+[thiết kế, kết quả development và giới hạn](docs/research/58-concept-statement-resolution.md).
 
 ### Backtest giả lập
 
