@@ -1,0 +1,125 @@
+{
+  "protocol": "pit_haf_final_protocol_v1.0",
+  "status": "locked_before_test_runs",
+  "supersedes_development_drafts": ["docs/research/01-task-protocol.md", "docs/research/04-experiments-metrics.md"],
+  "task": "Company analysis at decision_at from evidence available by then: cited report plus UP/DOWN/ABSTAIN direction of the 5-session price return",
+  "universe": {
+    "tickers": ["ACB", "BID", "DPM", "FPT", "GAS", "HPG", "MWG", "PNJ", "REE", "SSI", "TCB", "VCB", "VNM"],
+    "sectors": {
+      "banking": ["ACB", "BID", "TCB", "VCB"],
+      "securities": ["SSI"],
+      "technology": ["FPT"],
+      "steel": ["HPG"],
+      "consumer_retail": ["MWG", "PNJ", "VNM"],
+      "energy_chemicals": ["DPM", "GAS"],
+      "utilities_industrial": ["REE"]
+    },
+    "selection_rule": "listed issuers that already have a text-layer annual report in corpus v0.5; chosen by corpus availability before any label or return was computed",
+    "survivorship_note": "all 13 issuers are listed today; delisted issuers are absent, so results do not represent the whole market"
+  },
+  "decision_schedule": {
+    "frequency": "monthly",
+    "session_rule": "last observed trading session of each calendar month in the pinned price panel",
+    "local_time": "16:00",
+    "utc_offset": "+07:00",
+    "first_month": "2023-07",
+    "last_month": "2025-12"
+  },
+  "splits": [
+    {"name": "development", "first_month": "2023-07", "last_month": "2024-06", "use": "prompt, retrieval, model and rule development; classifier fitting"},
+    {"name": "validation", "first_month": "2024-07", "last_month": "2024-12", "use": "abstention threshold, logistic threshold and calibration choices only"},
+    {"name": "test", "first_month": "2025-01", "last_month": "2025-12", "use": "one locked run per arm after the protocol hash and all arm configs are frozen"}
+  ],
+  "purge_rule": "drop a sample whose label window reaches the first decision session of a later split",
+  "label": {
+    "horizon_sessions": 5,
+    "entry": "open of the first observed session after the decision session (s0)",
+    "exit": "close of the fifth observed session counting s0 (s4)",
+    "formula": "close(s4) / open(s0) - 1",
+    "up_if_greater_than": 0,
+    "zero_or_negative": "DOWN",
+    "price_basis": "raw unadjusted VND from a single pinned vendor panel",
+    "unavailable_when": [
+      "missing_or_quarantined_bar_in_window",
+      "fewer_than_five_sessions_after_decision",
+      "corporate_action_ex_date_in_window",
+      "non_positive_entry_price"
+    ],
+    "robustness_horizons_sessions": [1, 20]
+  },
+  "availability": {
+    "reports": "publication date captured from issuer or exchange listing with raw snapshot; available_at = next calendar day 00:00 +07:00; without evidence the version stays quarantined",
+    "news": "provider timestamp kept as unverified; available_at = next calendar day 00:00 +07:00 after the provider date; included in main runs as conservative evidence",
+    "strict_only_robustness": "rerun selected arms with report evidence only, excluding news",
+    "price_features": "bars up to and including the decision session close",
+    "model_weights": "pretraining knowledge is not controlled by the gate; the 2025 test period is chosen to reduce, not remove, this risk"
+  },
+  "model": {
+    "runtime": "ollama",
+    "name": "qwen3:4b",
+    "digest_policy": "pin the digest observed at the first validation run; any change stops the run",
+    "temperature": 0,
+    "seed": 42,
+    "think": false,
+    "context_tokens": 4096,
+    "max_output_tokens": 512,
+    "retries": 0
+  },
+  "arms": [
+    {"id": "Q0_equal_weight_buy_hold", "kind": "portfolio", "prediction": false},
+    {"id": "Q2_vnindex_price_return", "kind": "benchmark", "prediction": false},
+    {"id": "Q3_momentum_20", "kind": "rule", "prediction": true, "rule": "UP if the 20-session return to the decision close is positive"},
+    {"id": "Q4_logistic_price", "kind": "classifier", "prediction": true, "features": ["return_5", "return_20", "return_60", "volatility_20"], "fit": "development", "threshold": "validation"},
+    {"id": "L0_llm_no_retrieval", "kind": "llm", "prediction": true, "max_calls": 1},
+    {"id": "L1_naive_lexical_rag", "kind": "llm", "prediction": true, "max_calls": 1, "evidence": "gated lexical passages only"},
+    {"id": "L2_pit_single_agent", "kind": "llm", "prediction": true, "max_calls": 2, "evidence": "gated passages, statement-line tool and price summary"},
+    {"id": "HAF_pit_hierarchical", "kind": "llm", "prediction": true, "max_calls": 6, "evidence": "same access as L2 split into fundamental, news and technical specialists, then verifier, risk and synthesis"}
+  ],
+  "ablations": [
+    {"id": "A4_single_agent", "same_as": "L2_pit_single_agent", "changes": "hierarchy removed"},
+    {"id": "A5_no_verifier", "base": "HAF_pit_hierarchical", "changes": "verifier removed", "max_calls": 5},
+    {"id": "A7_no_statement_tool", "base": "HAF_pit_hierarchical", "changes": "statement-line tool removed, passages only", "max_calls": 6}
+  ],
+  "diagnostics": [
+    {"id": "D2_ungated_rag", "base": "L1_naive_lexical_rag", "changes": "temporal gate removed over the full corpus", "valid_forecast": false, "measures": ["future_exposure_rate", "metric_inflation"]}
+  ],
+  "deferred_with_reason": {
+    "A1_A3_graph_and_peer": "temporal graph and peer context are not implemented end to end within the remaining time",
+    "A6_memory": "time-gated memory is not implemented end to end",
+    "D3_entity_masking": "optional extra after primary results",
+    "D4_counterfactual": "optional extra after primary results",
+    "external_baselines": "MASTER/CARAG/TradingAgents not reproduced on Vietnamese data"
+  },
+  "abstention": {
+    "allowed": true,
+    "reasons": ["missing_evidence", "unresolved_conflict", "verification_failure", "model_failure", "low_confidence"],
+    "threshold_fit_on": "validation",
+    "counts_as_class": false
+  },
+  "primary_endpoints": [
+    {"rq": "RQ1", "contrast": "D2_ungated_rag vs L1_naive_lexical_rag", "metric": "future_exposure_rate", "split": "test"},
+    {"rq": "RQ2", "contrast": "HAF_pit_hierarchical vs L2_pit_single_agent", "metric": "macro_f1_on_common_answered", "split": "test"},
+    {"rq": "RQ3", "contrast": "HAF_pit_hierarchical vs A5_no_verifier", "metric": "unsupported_claim_rate_human_labelled_subset", "split": "test"}
+  ],
+  "secondary_metrics": ["coverage", "mcc", "balanced_accuracy", "brier_if_probability", "citation_validity", "numeric_error_rate", "net_return", "sharpe", "max_drawdown", "turnover", "latency_p50_p95", "calls", "failures"],
+  "statistics": {
+    "confidence_interval": "95% percentile bootstrap",
+    "resampling_unit": "decision month block containing every ticker and every arm",
+    "resamples": 2000,
+    "seed": 20261127,
+    "multiple_comparisons": "Holm over the three primary endpoints",
+    "inconclusive_rule": "an interval containing zero is reported as inconclusive, not as equivalence"
+  },
+  "human_labels": {
+    "rater": "project owner, single rater",
+    "subset": "claims from a fixed random sample of test reports per compared arm, sampled before reading outputs",
+    "rubric": "docs/research/04-experiments-metrics.md#rubric-goldhuman",
+    "reliability": "re-label a fixed 20% subset after a break; report raw agreement, not inter-rater agreement"
+  },
+  "portfolio_policy": "long-only cash; UP opens a 1/N slot at s0 open, exit at s4 close; DOWN and ABSTAIN open nothing; same costs and engine for every predicting arm",
+  "test_lock": {
+    "single_run_per_arm": true,
+    "rerun_rule": "a rerun is a new recorded run with its reason; earlier runs and failures are kept",
+    "forbidden": ["changing prompts, rules, thresholds or samples after viewing test outputs", "selecting the best of several test runs"]
+  }
+}

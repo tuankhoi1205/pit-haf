@@ -9,6 +9,7 @@ sẵn, không huấn luyện một LLM mới.
 **Backend:** FastAPI · **Frontend:** React + Vite · **LLM local:** Ollama/Qwen3:4b.
 
 [Luồng bằng chứng theo vai trò](docs/research/46-bounded-evidence-workflow.md) ·
+[Protocol thực nghiệm cuối v1.0](docs/research/61-final-experiment-protocol.md) ·
 [Bộ giải BCTC v0.2 và nhóm giữ lại](docs/research/60-statement-resolver-v02.md) ·
 [Probe nhất quán kế toán trên 75 PDF](docs/research/59-statement-identity-probe.md) ·
 [Định vị BCTC và giải chỉ tiêu VAS](docs/research/58-concept-statement-resolution.md) ·

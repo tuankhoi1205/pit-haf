@@ -68,6 +68,7 @@ không phải tuyên bố hệ thống đã hoàn thành hoặc đã có kết q
 | [58 — Định vị BCTC và giải chỉ tiêu VAS](58-concept-statement-resolution.md) | Parser v0.12, trang có tiêu đề riêng, mã số/nhãn chỉ tiêu chung và đẳng thức kế toán; bất biến thứ tự, không gọi model |
 | [59 — Probe nhất quán kế toán](59-statement-identity-probe.md) | Quy tắc v0.1 đã khóa trên 75 PDF chưa dùng để viết quy tắc; độ phủ, đẳng thức kế toán và phân tích lỗi |
 | [60 — Bộ giải BCTC v0.2](60-statement-resolver-v02.md) | Parser v0.13, công thức in mở rộng mẫu; nhóm phát triển 8→23/43, nhóm mã giữ lại 6→9/32, 0 đẳng thức sai |
+| [61 — Protocol thực nghiệm cuối v1.0](61-final-experiment-protocol.md) | Mẫu hằng tháng, test 2025, 13 mã, ngày công bố có bằng chứng; ma trận cuối, endpoint và khóa test |
 
 Tài liệu trong thư mục này là protocol đang phát triển. Ghi chú đọc paper
 03/09/2026 và bản dịch trong `docs/translations/` là tài liệu tham khảo; dữ liệu,

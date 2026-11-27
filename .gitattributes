@@ -200,3 +200,6 @@ src/pit_haf/research/statement_probe_v02.py text eol=lf
 tests/test_statement_lines_v13.py text eol=lf
 tests/test_statement_probe_v02.py text eol=lf
 data/development/statement-probe-v0.2/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/final_protocol_v1_0.json text eol=lf
+src/pit_haf/research/final_protocol.py text eol=lf
+tests/test_final_protocol.py text eol=lf
