@@ -188,3 +188,7 @@ src/pit_haf/research/concept_cell_review.py text eol=lf
 tests/test_statement_lines.py text eol=lf
 tests/test_concept_cell_review.py text eol=lf
 data/development/concept-review-v0.1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/statement_probe_v0_1.json text eol=lf
+src/pit_haf/research/statement_probe.py text eol=lf
+tests/test_statement_probe.py text eol=lf
+data/development/statement-probe-v0.1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

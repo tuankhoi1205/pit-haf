@@ -1,0 +1,67 @@
+{
+  "protocol": "statement_identity_probe_v0.1",
+  "run": {
+    "path": "outputs/statement-probes/20261127T050655Z-dad2d5e2",
+    "integrity_sha256": "d03832107e032eb9b041e5c7e9891906650305bf03c201eb508cbb0d0371be08"
+  },
+  "interrupted_runs": [
+    {
+      "path": "outputs/statement-probes/20261127T043530Z-6e202c20",
+      "integrity_sha256": "b28a112b424126fa385a20f58210472e5cfbdaf30da772e238cd88a43483b42d",
+      "note": "stopped to add per-page statement decisions and locate diagnosis to the outputs; rules, policies and sample unchanged"
+    },
+    {
+      "path": "outputs/statement-probes/20261127T044857Z-eb23857b",
+      "integrity_sha256": "d4c971d0c98272f79781ebfb6eea89e83d8087363734a3a6d607d6b4688ac592",
+      "note": "performance: catalog.page re-read and hashed the whole PDF for every text page (~141 GB for the sample); replaced by one verified read per document; rules, policies and sample unchanged"
+    }
+  ],
+  "registration": {
+    "config_sha256": "12f92584cad76e2ffa7aec2fe9201d718675a13f6fbb64de29a57673f3c9afab",
+    "registered_at": "2026-11-27T04:34:30.728899+00:00",
+    "policies_frozen": {
+      "configs/table_cells_v0_12.json": "128812ca563da8b17dc3f6ed9ade6b531aefc701fc7ed089bc43c14016446e58",
+      "configs/statement_pages_v0_1.json": "8d13c6e68af022841da1d9174efb1ed7b132b1ff75eb05eeb74e4d1c7d5fecf1",
+      "configs/financial_concepts_v0_1.json": "3559edf35272a600c42a439a3669d817b1a2b50b4149dd879777588697030112"
+    },
+    "record": "local outputs/statement-probe-registration-v0.1.json"
+  },
+  "replay": "local replay recomputed every archived file from raw PDFs and the pinned catalogue",
+  "frozen_policy_sha256": {
+    "parser": "128812ca563da8b17dc3f6ed9ade6b531aefc701fc7ed089bc43c14016446e58",
+    "statement_pages": "8d13c6e68af022841da1d9174efb1ed7b132b1ff75eb05eeb74e4d1c7d5fecf1",
+    "concepts": "3559edf35272a600c42a439a3669d817b1a2b50b4149dd879777588697030112"
+  },
+  "code_hashes": {
+    "concept_review.py": "44789b2eab23541cae4087ef112886a3642767a850eaad08a46b58f6b45ac201",
+    "metric_resolution.py": "c26e6fa455da8cf1da20c31972c894c24460b037740ed33a90a25dbbf9654c4f",
+    "financial_concepts.py": "9d4cd442c42f37d4b29b40dcfe766326a8315e564180dde3d06a10975c478638",
+    "statement_pages.py": "98a657cb1f199adab90734145c86adb06f523db45fdba5c097584bb5399c20da",
+    "tables_v12.py": "0631c5b1becf880ea279ae09a905d7b2fbfe80895152d8cf94a95b8df135c438",
+    "tables_v11.py": "e3fa481b556d00022272fe9e7bbab7d2d745c72b66ad39ab0315fadb10304d0d",
+    "tables_v10.py": "1d662ca0a0cca52f78421fcc4933f37732fe137bfc27f88f3af001361f3220b3",
+    "tables_v09.py": "7bc0ca0528ec9cfa703ea6df4d1ae1c15d4294380536db2a25547f54df053216",
+    "tables_v05.py": "a2ccfcb8b64cfe0f6c153eb07ab220992598981f1c2e14a5905f5b8bebf8d12e",
+    "tables_v04.py": "7175be30de942011d036a44c98c7e0ee5df13785ef4a7d7caa5347d867b1e382",
+    "panel_captions.py": "8a0ee2307a5137bceb3bdcbd3e1193ba832ee34cd5edc987448dd7b2e15d11d5",
+    "financial_sections.py": "b916b842ffed8050fcc9cdec416250fa592c8da98c29e0e22a2a19334817dd27",
+    "workspace.py": "54e4a6647ec3e060e9163546fc86ef56ad7d57ca92092fc0802c3890795d08fd",
+    "catalog.py": "d3e8f35bfad3cb7ce6639a89625e4a86b3db070e141cf19a5c99183a2785033b",
+    "snapshots.py": "b4449cd89df3ad22ebe2a0b06c72d7ae0ba3384f3de74c1dfc27e084240cbe56",
+    "retrieval_scope.py": "06ecf7f7542a2b19ffc62dc7a0cf99bb161e6cc5b478637fc9f67ee502273ad0",
+    "reports.py": "6cd4ec7261b9317a742a3df94174c8f8899a8c2625f406bf52002be9e462d9be",
+    "statement_probe.py": "076c53f71a0867e902c901c7e188f87c65b4d78fa63c84b1d56c926c29d2cf73"
+  },
+  "sources": {
+    "configs/statement_probe_v0_1.json": "12f92584cad76e2ffa7aec2fe9201d718675a13f6fbb64de29a57673f3c9afab",
+    "src/pit_haf/research/statement_probe.py": "076c53f71a0867e902c901c7e188f87c65b4d78fa63c84b1d56c926c29d2cf73",
+    "tests/test_statement_probe.py": "b731db487d897df90ae3f9640091966a81f328eb42e0889238c88080176fb772",
+    "run.ps1": "e50862864a475fce96bfc8b3471709c004611b9dbe0f2df1c506fc3b5e7d5cde"
+  },
+  "manuscript_drafts": {
+    "docs/thesis/chapter-4-development-validation.md": "4706fd5d9f5289ced9d795dfcf60230a42cea55f018357da3f2331c74febc331"
+  },
+  "generation_calls": 0,
+  "research_result": false,
+  "independent_gold": false
+}

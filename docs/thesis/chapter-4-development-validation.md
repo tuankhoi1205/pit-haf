@@ -223,6 +223,16 @@ cùng chi phí. Ứng viên vẫn cần đối chiếu nguồn độc lập; ver
 rỗng và dự báo vẫn ABSTAIN. Thiết kế, kết quả và giới hạn được ghi tại
 [tài liệu 58](../research/58-concept-statement-resolution.md).
 
+Để kiểm tra ngoài tập đã dùng viết quy tắc, cùng quy tắc v0.1 đã khóa được chạy
+trên 75 PDF có lớp chữ của 12 mã theo tiêu chí chọn mẫu đăng ký trước. Chỉ 14
+tài liệu tìm được đủ bộ ba báo cáo hợp nhất; trong đó 30 đẳng thức kế toán đạt
+và không đẳng thức nào sai, còn nhiều dòng (nhất là doanh thu) chưa giải được.
+Phân tích lỗi chỉ ra ba hướng cần một phiên bản mới: bộ nhận đơn vị nhầm “động”
+với “đồng”, header “Số cuối năm/Năm nay” không có năm, và dòng tổng phụ có nhãn
+lệch dòng số liệu. Kết quả này cho thấy độ phủ trên tập phát triển ở trên không
+chuyển nguyên vẹn sang tài liệu khác; xem
+[tài liệu 59](../research/59-statement-identity-probe.md).
+
 ## 4.8. Tái lập và kiểm thử phần mềm
 
 Các archive lưu cấu hình, code hash, nguồn, context, payload và kết
@@ -276,7 +286,8 @@ Các cơ sở đối chiếu chính là
 [chuẩn bị theo panel](../../data/development/panel-captions-v0.1/validation.json),
 [chọn ô Qwen](../../data/development/prepared-selection-v0.1/validation.json),
 [chẩn đoán thứ tự](../../data/development/cell-order-v0.1/validation.json),
-[thiết kế chốt kiểm tra](../research/57-guarded-cell-review.md) và
-[giải chỉ tiêu VAS](../../data/development/concept-review-v0.1/validation.json).
+[thiết kế chốt kiểm tra](../research/57-guarded-cell-review.md),
+[giải chỉ tiêu VAS](../../data/development/concept-review-v0.1/validation.json) và
+[probe nhất quán kế toán](../../data/development/statement-probe-v0.1/validation.json).
 Các artifact này cho phép đánh giá những kết quả phát triển đã ghi
 nhận, đồng thời xác định rõ phạm vi chưa thể kết luận về toàn bộ đề tài.

@@ -9,6 +9,7 @@ sẵn, không huấn luyện một LLM mới.
 **Backend:** FastAPI · **Frontend:** React + Vite · **LLM local:** Ollama/Qwen3:4b.
 
 [Luồng bằng chứng theo vai trò](docs/research/46-bounded-evidence-workflow.md) ·
+[Probe nhất quán kế toán trên 75 PDF](docs/research/59-statement-identity-probe.md) ·
 [Định vị BCTC và giải chỉ tiêu VAS](docs/research/58-concept-statement-resolution.md) ·
 [Chốt kiểm tra và màn hình từng câu](docs/research/57-guarded-cell-review.md) ·
 [Chẩn đoán thứ tự ô](docs/research/56-cell-order-diagnostic.md) ·
@@ -283,6 +284,8 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 guarded-cell-review --replay outputs/guarded-cell-reviews/<run-id>` | Tái tính toàn bộ chốt kiểm tra và nguồn PDF từ bản lưu; không inference mới |
 | `.\run.ps1 concept-cell-review --build` | Định vị bộ BCTC hợp nhất bằng tiêu đề vùng bảng, parser v0.12 và giải chỉ tiêu VAS chung có kiểm đẳng thức; không gọi model |
 | `.\run.ps1 concept-cell-review --replay outputs/concept-cell-reviews/<run-id>` | Tính lại trang, ô, chỉ tiêu và đẳng thức từ PDF gốc/catalog đã ghim; so khớp toàn bộ archive |
+| `.\run.ps1 statement-probe --build` | Chạy quy tắc v0.1 đã khóa trên mẫu PDF đăng ký trước (không dùng để viết quy tắc), đo độ phủ và đẳng thức kế toán; không cần nhãn, không gọi model |
+| `.\run.ps1 statement-probe --replay outputs/statement-probes/<run-id>` | Tính lại mẫu, trang, dòng và đẳng thức từ PDF gốc/catalog đã ghim |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |
@@ -481,6 +484,11 @@ của vùng bảng; danh mục chỉ tiêu VAS chung chọn dòng tổng bằng 
 rồi kiểm đẳng thức như tổng tài sản bằng tổng nguồn vốn. Không gọi model,
 không tạo fact đã duyệt; strict vẫn 0 vì gateway chưa giao tài liệu. Xem
 [thiết kế, kết quả development và giới hạn](docs/research/58-concept-statement-resolution.md).
+
+Nhánh `statement-probe` kiểm cùng quy tắc trên 75 PDF của 12 mã chưa dùng để
+viết quy tắc: 14 tài liệu tìm được đủ bộ BCTC hợp nhất, 30 đẳng thức kế toán
+đạt và 0 sai, nhưng độ phủ còn thấp. Phân tích lỗi và giới hạn ở
+[tài liệu 59](docs/research/59-statement-identity-probe.md).
 
 ### Backtest giả lập
 

@@ -1,0 +1,2026 @@
+[
+  {
+    "document": "doc-001-ACB-2024",
+    "ticker": "ACB",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-002-BID-2024",
+    "ticker": "BID",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-003-DPM-2017",
+    "ticker": "DPM",
+    "year": "2017",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-004-DPM-2018",
+    "ticker": "DPM",
+    "year": "2018",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-005-DPM-2019",
+    "ticker": "DPM",
+    "year": "2019",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-006-DPM-2020",
+    "ticker": "DPM",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-007-DPM-2021",
+    "ticker": "DPM",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-008-DPM-2022",
+    "ticker": "DPM",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-009-DPM-2023",
+    "ticker": "DPM",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-010-DPM-2024",
+    "ticker": "DPM",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-011-DPM-2025",
+    "ticker": "DPM",
+    "year": "2025",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-012-FPT-2016",
+    "ticker": "FPT",
+    "year": "2016",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-013-FPT-2017",
+    "ticker": "FPT",
+    "year": "2017",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-014-FPT-2018",
+    "ticker": "FPT",
+    "year": "2018",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-015-FPT-2019",
+    "ticker": "FPT",
+    "year": "2019",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-016-FPT-2020",
+    "ticker": "FPT",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_text_layer_caption_candidates",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-017-FPT-2021",
+    "ticker": "FPT",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        72,
+        73,
+        74
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "53.697.940.895.875",
+        "unit": "VND",
+        "page": 72
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "32.279.955.665.838",
+        "unit": "VND",
+        "page": 73
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "21.417.985.230.037",
+        "unit": "VND",
+        "page": 73
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "53.697.940.895.875",
+        "unit": "VND",
+        "page": 73
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "5.839.693.554.727",
+        "unit": "VND",
+        "page": 74
+      },
+      "net_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_checkable",
+      "income_profit_after_tax": "not_checkable",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-018-FPT-2022",
+    "ticker": "FPT",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "51.650.403.735.130",
+        "unit": "VND",
+        "page": 71
+      },
+      "total_liabilities": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "25.356.124.687.812",
+        "unit": "VND",
+        "page": 72
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "51.650.403.735.130",
+        "unit": "VND",
+        "page": 72
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_cash_flow": {
+        "status": "resolved",
+        "value": "1.037.755.477.702",
+        "unit": "VND",
+        "page": 74
+      },
+      "cash_end": {
+        "status": "resolved",
+        "value": "6.440.177.174.322",
+        "unit": "VND",
+        "page": 74
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "not_checkable",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable_optional_term_absent"
+    }
+  },
+  {
+    "document": "doc-019-FPT-2023",
+    "ticker": "FPT",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-020-FPT-2025",
+    "ticker": "FPT",
+    "year": "2025",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_text_layer_caption_candidates",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-021-GAS-2019",
+    "ticker": "GAS",
+    "year": "2019",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-022-GAS-2020",
+    "ticker": "GAS",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-023-GAS-2021",
+    "ticker": "GAS",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-024-GAS-2022",
+    "ticker": "GAS",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-025-GAS-2023",
+    "ticker": "GAS",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-026-HPG-2017",
+    "ticker": "HPG",
+    "year": "2017",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-027-HPG-2018",
+    "ticker": "HPG",
+    "year": "2018",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-028-HPG-2019",
+    "ticker": "HPG",
+    "year": "2019",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-029-HPG-2020",
+    "ticker": "HPG",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-030-HPG-2021",
+    "ticker": "HPG",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-031-HPG-2022",
+    "ticker": "HPG",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-032-HPG-2023",
+    "ticker": "HPG",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "headers_without_own_statement_caption",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-033-HPG-2025",
+    "ticker": "HPG",
+    "year": "2025",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "period_headers_without_currency_unit",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-034-MWG-2023",
+    "ticker": "MWG",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-035-PNJ-2019",
+    "ticker": "PNJ",
+    "year": "2019",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "headers_without_own_statement_caption",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-036-PNJ-2020",
+    "ticker": "PNJ",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "period_headers_without_currency_unit",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-037-PNJ-2021",
+    "ticker": "PNJ",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "period_headers_without_currency_unit",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-038-PNJ-2023",
+    "ticker": "PNJ",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "headers_without_own_statement_caption",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-039-PNJ-2024",
+    "ticker": "PNJ",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-040-PNJ-2025",
+    "ticker": "PNJ",
+    "year": "2025",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "period_headers_without_currency_unit",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-041-REE-2020",
+    "ticker": "REE",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_text_layer_caption_candidates",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-042-REE-2021",
+    "ticker": "REE",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-043-REE-2022",
+    "ticker": "REE",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-044-REE-2023",
+    "ticker": "REE",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-045-REE-2024",
+    "ticker": "REE",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-046-REE-2025",
+    "ticker": "REE",
+    "year": "2025",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-047-SSI-2020",
+    "ticker": "SSI",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "period_headers_without_currency_unit",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-048-SSI-2021",
+    "ticker": "SSI",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "period_headers_without_currency_unit",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-049-SSI-2022",
+    "ticker": "SSI",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-050-SSI-2023",
+    "ticker": "SSI",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "period_headers_without_currency_unit",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-051-SSI-2024",
+    "ticker": "SSI",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "no_period_header_on_candidate_pages",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-052-TCB-2016",
+    "ticker": "TCB",
+    "year": "2016",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "headers_without_own_statement_caption",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-053-TCB-2017",
+    "ticker": "TCB",
+    "year": "2017",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-054-TCB-2018",
+    "ticker": "TCB",
+    "year": "2018",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-055-TCB-2019",
+    "ticker": "TCB",
+    "year": "2019",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        66,
+        67,
+        68
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "383.699.461",
+        "unit": "triệu đồng",
+        "page": 66
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "321.626.694",
+        "unit": "triệu đồng",
+        "page": 66
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "62.072.767",
+        "unit": "triệu đồng",
+        "page": 66
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "383.699.461",
+        "unit": "triệu đồng",
+        "page": 66
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "resolved",
+        "value": "21.068.145",
+        "unit": "triệu đồng",
+        "page": 67
+      },
+      "profit_after_tax": {
+        "status": "resolved",
+        "value": "10.226.209",
+        "unit": "triệu đồng",
+        "page": 67
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "12.631.802",
+        "unit": "triệu đồng",
+        "page": 68
+      },
+      "net_cash_flow": {
+        "status": "resolved",
+        "value": "9.315.324",
+        "unit": "triệu đồng",
+        "page": 68
+      },
+      "cash_end": {
+        "status": "resolved",
+        "value": "46.514.303",
+        "unit": "triệu đồng",
+        "page": 68
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "passed"
+    }
+  },
+  {
+    "document": "doc-056-TCB-2020",
+    "ticker": "TCB",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        79,
+        80,
+        81
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "439.602.933",
+        "unit": "triệu đồng",
+        "page": 79
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "364.988.147",
+        "unit": "triệu đồng",
+        "page": 79
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "74.614.786",
+        "unit": "triệu đồng",
+        "page": 79
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "439.602.933",
+        "unit": "triệu đồng",
+        "page": 79
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "resolved",
+        "value": "12.582.467",
+        "unit": "triệu đồng",
+        "page": 80
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "(10.088.467)",
+        "unit": "triệu đồng",
+        "page": 81
+      },
+      "net_cash_flow": {
+        "status": "resolved",
+        "value": "(10.918.404)",
+        "unit": "triệu đồng",
+        "page": 81
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "passed",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-057-TCB-2021",
+    "ticker": "TCB",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-058-TCB-2022",
+    "ticker": "TCB",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "statement_types_not_in_one_contiguous_block",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-059-TCB-2022",
+    "ticker": "TCB",
+    "year": "2022",
+    "kind": "financial_statement",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-060-TCB-2023",
+    "ticker": "TCB",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        69,
+        70,
+        71
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "849.482.012",
+        "unit": "triệu đồng",
+        "page": 69
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "717.865.947",
+        "unit": "triệu đồng",
+        "page": 69
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "131.616.065",
+        "unit": "triệu đồng",
+        "page": 69
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "849.482.012",
+        "unit": "triệu đồng",
+        "page": 69
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "resolved",
+        "value": "40.061.092",
+        "unit": "triệu đồng",
+        "page": 70
+      },
+      "profit_after_tax": {
+        "status": "resolved",
+        "value": "18.190.866",
+        "unit": "triệu đồng",
+        "page": 70
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "12.053.287",
+        "unit": "triệu đồng",
+        "page": 71
+      },
+      "net_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-061-TCB-2023",
+    "ticker": "TCB",
+    "year": "2023",
+    "kind": "financial_statement",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "849.482.012",
+        "unit": "triệu đồng",
+        "page": 8
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "717.865.947",
+        "unit": "triệu đồng",
+        "page": 9
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "131.616.065",
+        "unit": "triệu đồng",
+        "page": 9
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "849.482.012",
+        "unit": "triệu đồng",
+        "page": 9
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "resolved",
+        "value": "40.061.092",
+        "unit": "triệu đồng",
+        "page": 11
+      },
+      "profit_after_tax": {
+        "status": "resolved",
+        "value": "18.190.866",
+        "unit": "triệu đồng",
+        "page": 11
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "12.053.287",
+        "unit": "triệu đồng",
+        "page": 12
+      },
+      "net_cash_flow": {
+        "status": "resolved",
+        "value": "9.194.339",
+        "unit": "triệu đồng",
+        "page": 13
+      },
+      "cash_end": {
+        "status": "resolved",
+        "value": "110.500.219",
+        "unit": "triệu đồng",
+        "page": 13
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "passed"
+    }
+  },
+  {
+    "document": "doc-062-TCB-2024",
+    "ticker": "TCB",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        99,
+        100,
+        101
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "978.798.549",
+        "unit": "triệu đồng",
+        "page": 99
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "830.858.928",
+        "unit": "triệu đồng",
+        "page": 99
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "147.939.621",
+        "unit": "triệu đồng",
+        "page": 99
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "978.798.549",
+        "unit": "triệu đồng",
+        "page": 99
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "resolved",
+        "value": "46.990.397",
+        "unit": "triệu đồng",
+        "page": 100
+      },
+      "profit_after_tax": {
+        "status": "resolved",
+        "value": "21.760.104",
+        "unit": "triệu đồng",
+        "page": 100
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "42.376.555",
+        "unit": "triệu đồng",
+        "page": 101
+      },
+      "net_cash_flow": {
+        "status": "resolved",
+        "value": "36.984.196",
+        "unit": "triệu đồng",
+        "page": 101
+      },
+      "cash_end": {
+        "status": "resolved",
+        "value": "147.484.415",
+        "unit": "triệu đồng",
+        "page": 101
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "passed"
+    }
+  },
+  {
+    "document": "doc-063-TCB-2024",
+    "ticker": "TCB",
+    "year": "2024",
+    "kind": "financial_statement",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+cash_flow",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-064-TCB-2025",
+    "ticker": "TCB",
+    "year": "2025",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        149,
+        150,
+        151
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "1.192.344.137",
+        "unit": "triệu đồng",
+        "page": 149
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "1.012.842.695",
+        "unit": "triệu đồng",
+        "page": 150
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "179.501.442",
+        "unit": "triệu đồng",
+        "page": 150
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "1.192.344.137",
+        "unit": "triệu đồng",
+        "page": 150
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "resolved",
+        "value": "53.391.125",
+        "unit": "triệu đồng",
+        "page": 151
+      },
+      "profit_after_tax": {
+        "status": "resolved",
+        "value": "25.954.472",
+        "unit": "triệu đồng",
+        "page": 151
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "39.923.618",
+        "unit": "triệu đồng",
+        "page": 151
+      },
+      "net_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-065-TCB-2025",
+    "ticker": "TCB",
+    "year": "2025",
+    "kind": "financial_statement",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "statement_types_not_in_one_contiguous_block",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-066-VNM-2016",
+    "ticker": "VNM",
+    "year": "2016",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-067-VNM-2017",
+    "ticker": "VNM",
+    "year": "2017",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "34.667.318.837.497",
+        "unit": "VND",
+        "page": 66
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "10.794.261.023.636",
+        "unit": "VND",
+        "page": 67
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "23.873.057.813.861",
+        "unit": "VND",
+        "page": 67
+      },
+      "total_resources": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "passed",
+      "income_profit_after_tax": "passed",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-068-VNM-2018",
+    "ticker": "VNM",
+    "year": "2018",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        102,
+        103,
+        104
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "37.070.872",
+        "unit": "triệu VND",
+        "page": 102
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "10.793.838",
+        "unit": "triệu VND",
+        "page": 102
+      },
+      "total_equity": {
+        "status": "conflicting_values",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "37.070.872",
+        "unit": "triệu VND",
+        "page": 102
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "resolved",
+        "value": "8.174.393",
+        "unit": "triệu VND",
+        "page": 104
+      },
+      "net_cash_flow": {
+        "status": "resolved",
+        "value": "559.987",
+        "unit": "triệu VND",
+        "page": 104
+      },
+      "cash_end": {
+        "status": "resolved",
+        "value": "1.522.610",
+        "unit": "triệu VND",
+        "page": 104
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "not_checkable",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "passed",
+      "cash_flow_ending_cash": "not_checkable_optional_term_absent"
+    }
+  },
+  {
+    "document": "doc-069-VNM-2019",
+    "ticker": "VNM",
+    "year": "2019",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "44.699.873.386.034",
+        "unit": "VND",
+        "page": 71
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "14.968.618.181.670",
+        "unit": "VND",
+        "page": 72
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "29.731.255.204.364",
+        "unit": "VND",
+        "page": 72
+      },
+      "total_resources": {
+        "status": "blocked_candidates_only",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "not_checkable",
+      "balance_sheet_resources_split": "not_checkable",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-070-VNM-2020",
+    "ticker": "VNM",
+    "year": "2020",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-071-VNM-2021",
+    "ticker": "VNM",
+    "year": "2021",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-072-VNM-2022",
+    "ticker": "VNM",
+    "year": "2022",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "48.482.664.236.220",
+        "unit": "VND",
+        "page": 106
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "15.666.145.881.135",
+        "unit": "VND",
+        "page": 107
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "32.816.518.355.085",
+        "unit": "VND",
+        "page": 107
+      },
+      "total_resources": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "not_checkable",
+      "balance_sheet_resources_split": "not_checkable",
+      "income_net_revenue": "passed",
+      "income_profit_after_tax": "not_checkable",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-073-VNM-2023",
+    "ticker": "VNM",
+    "year": "2023",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "52.673.371.104.460",
+        "unit": "VND",
+        "page": 112
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "17.647.627.338.990",
+        "unit": "VND",
+        "page": 113
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "35.025.743.765.470",
+        "unit": "VND",
+        "page": 113
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "52.673.371.104.460",
+        "unit": "VND",
+        "page": 114
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "cash_end": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable"
+    }
+  },
+  {
+    "document": "doc-074-VNM-2024",
+    "ticker": "VNM",
+    "year": "2024",
+    "kind": "annual_report",
+    "status": "no_complete_consolidated_statement_set",
+    "locate_diagnosis": "incomplete_statement_types:balance_sheet+income_statement",
+    "error": null,
+    "selected_block": null,
+    "lines": {},
+    "identity_checks": {}
+  },
+  {
+    "document": "doc-075-VNM-2025",
+    "ticker": "VNM",
+    "year": "2025",
+    "kind": "annual_report",
+    "status": "statement_set_located",
+    "locate_diagnosis": null,
+    "error": null,
+    "selected_block": {
+      "pages": [
+        108,
+        109,
+        110
+      ],
+      "types": [
+        "balance_sheet",
+        "cash_flow",
+        "income_statement"
+      ]
+    },
+    "lines": {
+      "total_assets": {
+        "status": "resolved",
+        "value": "56.091.826",
+        "unit": "triệu VND",
+        "page": 108
+      },
+      "total_liabilities": {
+        "status": "resolved",
+        "value": "20.522.174",
+        "unit": "triệu VND",
+        "page": 108
+      },
+      "total_equity": {
+        "status": "resolved",
+        "value": "35.569.652",
+        "unit": "triệu VND",
+        "page": 108
+      },
+      "total_resources": {
+        "status": "resolved",
+        "value": "56.091.826",
+        "unit": "triệu VND",
+        "page": 108
+      },
+      "net_revenue": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "total_operating_income": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "profit_after_tax": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "operating_cash_flow": {
+        "status": "missing",
+        "value": null,
+        "unit": null,
+        "page": null
+      },
+      "net_cash_flow": {
+        "status": "resolved",
+        "value": "(437.313)",
+        "unit": "triệu VND",
+        "page": 110
+      },
+      "cash_end": {
+        "status": "resolved",
+        "value": "1.794.880",
+        "unit": "triệu VND",
+        "page": 110
+      }
+    },
+    "identity_checks": {
+      "balance_sheet_assets_equal_resources": "passed",
+      "balance_sheet_resources_split": "passed",
+      "income_net_revenue": "not_applicable_without_line_codes",
+      "income_profit_after_tax": "not_applicable_without_line_codes",
+      "cash_flow_net_change": "not_checkable",
+      "cash_flow_ending_cash": "not_checkable_optional_term_absent"
+    }
+  }
+]

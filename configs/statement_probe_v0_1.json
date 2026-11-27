@@ -1,0 +1,54 @@
+{
+  "protocol": "statement_identity_probe_v0.1",
+  "status": "label_free_probe_policies_frozen_at_v0.1",
+  "catalog_snapshot": "outputs/milestone-1/data-pilot/20261018-corpus-v0.5-scale-curated/summary.json",
+  "catalog_summary_sha256": "e67bf94ffba4dcf0588898d949c3065826252ab1e6a899c2aed4d51a4212ba8c",
+  "catalog_sha256": "c241cac5be754270d2f11737cbaf421a961d53f5b47d67075caacc1d82349c4a",
+  "registry_sha256": "9c581830c9745ac53c349dccf335f9f8363236f3e3a0c79ce8ce544905bcba78",
+  "parser_policy_sha256": "128812ca563da8b17dc3f6ed9ade6b531aefc701fc7ed089bc43c14016446e58",
+  "statement_policy_sha256": "8d13c6e68af022841da1d9174efb1ed7b132b1ff75eb05eeb74e4d1c7d5fecf1",
+  "concept_policy_sha256": "3559edf35272a600c42a439a3669d817b1a2b50b4149dd879777588697030112",
+  "sample": {
+    "media_type": "application/pdf",
+    "data_kind": "real_document",
+    "kinds": [
+      "annual_report",
+      "financial_statement"
+    ],
+    "reporting_period_pattern": "^(?:19|20)[0-9]{2}$",
+    "require_text_layer": true,
+    "exclude_parent_scope": true,
+    "excluded_development_issuer_years": [
+      [
+        "FPT",
+        "2024"
+      ],
+      [
+        "HPG",
+        "2024"
+      ],
+      [
+        "VCB",
+        "2024"
+      ]
+    ],
+    "order": "ticker, reporting_period, version_id",
+    "max_documents": 120
+  },
+  "year_rule": "document reporting_period",
+  "mode": "exploratory_current",
+  "concepts": [
+    "total_assets",
+    "total_liabilities",
+    "total_equity",
+    "total_resources",
+    "net_revenue",
+    "total_operating_income",
+    "profit_after_tax",
+    "operating_cash_flow",
+    "net_cash_flow",
+    "cash_end"
+  ],
+  "rule_changes_after_results_create_new_version": true,
+  "max_generation_calls": 0
+}

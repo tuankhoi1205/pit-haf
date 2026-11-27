@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-27",
+  "new_tests": 4,
+  "targeted_local_tests_passed": 118,
+  "full_suite": "run by GitHub Actions on the release commit; not recorded here before it finishes",
+  "ruff": "passed",
+  "build_and_replay": "passed",
+  "result": {
+    "protocol": "statement_identity_probe_v0.1",
+    "documents_selected": 75,
+    "issuers": 12,
+    "documents_by_issuer": {
+      "ACB": 1,
+      "BID": 1,
+      "DPM": 9,
+      "FPT": 9,
+      "GAS": 5,
+      "HPG": 8,
+      "MWG": 1,
+      "PNJ": 6,
+      "REE": 6,
+      "SSI": 5,
+      "TCB": 14,
+      "VNM": 10
+    },
+    "exclusions": {
+      "development_issuer_year": 4,
+      "document_kind_outside_sample": 10,
+      "no_text_layer_ocr_not_performed": 123,
+      "not_full_fiscal_year_period": 48,
+      "parent_only_scope": 4
+    },
+    "statuses": {
+      "no_complete_consolidated_statement_set": 61,
+      "statement_set_located": 14
+    },
+    "locate_diagnoses": {
+      "headers_without_own_statement_caption": 4,
+      "incomplete_statement_types:balance_sheet": 2,
+      "incomplete_statement_types:balance_sheet+cash_flow": 1,
+      "incomplete_statement_types:balance_sheet+income_statement": 16,
+      "incomplete_statement_types:income_statement": 2,
+      "no_period_header_on_candidate_pages": 24,
+      "no_text_layer_caption_candidates": 3,
+      "period_headers_without_currency_unit": 7,
+      "statement_types_not_in_one_contiguous_block": 2
+    },
+    "failures": {},
+    "located_by_issuer": {
+      "FPT": 2,
+      "TCB": 6,
+      "VNM": 6
+    },
+    "line_statuses": {
+      "total_assets": {
+        "resolved": 14
+      },
+      "total_liabilities": {
+        "missing": 1,
+        "resolved": 13
+      },
+      "total_equity": {
+        "conflicting_values": 1,
+        "resolved": 13
+      },
+      "total_resources": {
+        "blocked_candidates_only": 1,
+        "missing": 2,
+        "resolved": 11
+      },
+      "net_revenue": {
+        "missing": 14
+      },
+      "total_operating_income": {
+        "missing": 9,
+        "resolved": 5
+      },
+      "profit_after_tax": {
+        "missing": 8,
+        "resolved": 6
+      },
+      "operating_cash_flow": {
+        "missing": 6,
+        "resolved": 8
+      },
+      "net_cash_flow": {
+        "missing": 7,
+        "resolved": 7
+      },
+      "cash_end": {
+        "missing": 8,
+        "resolved": 6
+      }
+    },
+    "identity_statuses": {
+      "not_applicable_without_line_codes": 22,
+      "not_checkable": 29,
+      "not_checkable_optional_term_absent": 3,
+      "passed": 30
+    },
+    "identity_statuses_by_identity": {
+      "balance_sheet_assets_equal_resources": {
+        "not_checkable": 2,
+        "passed": 12
+      },
+      "balance_sheet_resources_split": {
+        "not_checkable": 4,
+        "passed": 10
+      },
+      "cash_flow_ending_cash": {
+        "not_checkable": 8,
+        "not_checkable_optional_term_absent": 3,
+        "passed": 3
+      },
+      "cash_flow_net_change": {
+        "not_checkable": 12,
+        "passed": 2
+      },
+      "income_net_revenue": {
+        "not_applicable_without_line_codes": 11,
+        "not_checkable": 1,
+        "passed": 2
+      },
+      "income_profit_after_tax": {
+        "not_applicable_without_line_codes": 11,
+        "not_checkable": 2,
+        "passed": 1
+      }
+    },
+    "documents_with_a_checkable_identity": 13,
+    "documents_without_failed_identity": 13,
+    "geometry_pages_checked_total": 1063,
+    "generation_calls": 0,
+    "verified_facts": [],
+    "independent_gold": false,
+    "semantic_accuracy": null,
+    "research_result": false,
+    "historical_availability_validated": false,
+    "interpretation": "label-free internal-consistency probe of frozen v0.1 rules on documents not used to write them; a passed identity is not a reviewed fact or a question answer"
+  },
+  "error_analysis_counts": {
+    "incomplete_set_other": 7,
+    "incomplete_set_with_unit_failure_on_next_pages": 14,
+    "no_statement_like_text_pages": 4,
+    "statement_like_pages_with_year_free_headers": 20
+  },
+  "error_analysis_basis": "assistant_error_analysis_not_independent_labels",
+  "generation_calls": 0,
+  "verified_facts": 0,
+  "semantic_accuracy": null,
+  "independent_gold": false,
+  "strict_PiT_cohort": 0,
+  "historical_availability_validated": false,
+  "research_result": false
+}
