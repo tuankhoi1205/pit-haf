@@ -1,0 +1,76 @@
+{
+  "protocol": "statement_line_cells_v0.13",
+  "status": "development_not_frozen",
+  "unit_policy": "header_local_scaled_units_v0.11",
+  "header_segment_gap_page_fraction": 0.2,
+  "column_title_words": [
+    "tai",
+    "san",
+    "nguon",
+    "von",
+    "no",
+    "phai",
+    "tra",
+    "va",
+    "chu",
+    "huu"
+  ],
+  "fiscal_year_end_day_month": [
+    31,
+    12
+  ],
+  "line_code_header": [
+    "ma",
+    "so"
+  ],
+  "line_code_pattern": "^[0-9]{2,3}[a-z]?$",
+  "line_code_header_band_font_heights": [
+    1.5,
+    2.5
+  ],
+  "line_code_tolerance_font_heights": 1,
+  "max_following_lines": 2,
+  "max_prefix_lines": 2,
+  "continuation_gap_font_heights": 1.7,
+  "continuation_indent_font_heights": 3,
+  "sign_direction_word_pattern": "^\\(?(từ|cho|lãi|lỗ|thu|chi|phí|tăng|giảm)\\)?/\\(?(từ|cho|lãi|lỗ|thu|chi|tăng|giảm|sử)\\)?[,;:]?$",
+  "prefix_lines_are_candidates_only": true,
+  "allow_numeric_rescaling": false,
+  "base_protocol": "statement_line_cells_v0.12",
+  "plain_currency_normalized_tokens": [
+    "vnd",
+    "dong"
+  ],
+  "currency_spellings": [
+    "vnd",
+    "vnđ",
+    "đồng",
+    "dong",
+    "đ"
+  ],
+  "relative_period_phrases": {
+    "current": [
+      "so cuoi nam",
+      "so cuoi ky",
+      "nam nay",
+      "ky nay"
+    ],
+    "opening": [
+      "so dau nam",
+      "so dau ky"
+    ],
+    "prior": [
+      "nam truoc",
+      "ky truoc"
+    ]
+  },
+  "period_anchor_cues": [
+    "tai ngay",
+    "ket thuc ngay",
+    "ket thuc vao ngay",
+    "den ngay"
+  ],
+  "period_anchor_scope": "rows_above_own_header_within_panel_then_same_page_panel",
+  "label_block_offset_font_heights": 1.0,
+  "note_reference_pattern": "^(?:[IVX]{1,4}[.]){1,2}[0-9]{0,2}(?:[.][0-9]{1,2})*(?:[(][a-z][)])?$"
+}

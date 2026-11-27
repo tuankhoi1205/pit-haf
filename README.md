@@ -9,6 +9,7 @@ sẵn, không huấn luyện một LLM mới.
 **Backend:** FastAPI · **Frontend:** React + Vite · **LLM local:** Ollama/Qwen3:4b.
 
 [Luồng bằng chứng theo vai trò](docs/research/46-bounded-evidence-workflow.md) ·
+[Bộ giải BCTC v0.2 và nhóm giữ lại](docs/research/60-statement-resolver-v02.md) ·
 [Probe nhất quán kế toán trên 75 PDF](docs/research/59-statement-identity-probe.md) ·
 [Định vị BCTC và giải chỉ tiêu VAS](docs/research/58-concept-statement-resolution.md) ·
 [Chốt kiểm tra và màn hình từng câu](docs/research/57-guarded-cell-review.md) ·
@@ -286,6 +287,8 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 concept-cell-review --replay outputs/concept-cell-reviews/<run-id>` | Tính lại trang, ô, chỉ tiêu và đẳng thức từ PDF gốc/catalog đã ghim; so khớp toàn bộ archive |
 | `.\run.ps1 statement-probe --build` | Chạy quy tắc v0.1 đã khóa trên mẫu PDF đăng ký trước (không dùng để viết quy tắc), đo độ phủ và đẳng thức kế toán; không cần nhãn, không gọi model |
 | `.\run.ps1 statement-probe --replay outputs/statement-probes/<run-id>` | Tính lại mẫu, trang, dòng và đẳng thức từ PDF gốc/catalog đã ghim |
+| `.\run.ps1 statement-probe-v02 --build` | Quy tắc v0.2 đã khóa trên cùng mẫu, báo cáo riêng nhóm phát triển, nhóm mã giữ lại và hồi quy 2024; không gọi model |
+| `.\run.ps1 statement-probe-v02 --replay outputs/statement-probes-v02/<run-id>` | Tính lại toàn bộ từ PDF gốc/catalog và so với run v0.1 đã niêm phong |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |
@@ -489,6 +492,11 @@ Nhánh `statement-probe` kiểm cùng quy tắc trên 75 PDF của 12 mã chưa 
 viết quy tắc: 14 tài liệu tìm được đủ bộ BCTC hợp nhất, 30 đẳng thức kế toán
 đạt và 0 sai, nhưng độ phủ còn thấp. Phân tích lỗi và giới hạn ở
 [tài liệu 59](docs/research/59-statement-identity-probe.md).
+
+Bản v0.2 (`statement-probe-v02`) sửa lỗi đơn vị “động/đồng”, header “Số cuối năm/
+Năm nay”, nhãn tổng phụ lệch dòng và công thức in mở rộng mẫu. Nhóm phát triển
+tăng từ 8 lên 23/43 tài liệu, nhóm mã giữ lại chỉ từ 6 lên 9/32; không đẳng thức
+nào sai. Xem [tài liệu 60](docs/research/60-statement-resolver-v02.md).
 
 ### Backtest giả lập
 

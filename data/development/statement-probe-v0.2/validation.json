@@ -1,0 +1,366 @@
+{
+  "date": "2026-11-27",
+  "new_tests": 17,
+  "targeted_local_tests_passed": 135,
+  "full_suite": "run by GitHub Actions on the release commit; not recorded here before it finishes",
+  "ruff": "passed",
+  "build_and_replay": "passed",
+  "result": {
+    "protocol": "statement_identity_probe_v0.2",
+    "documents_total": 78,
+    "exclusions": {
+      "development_issuer_year": 4,
+      "document_kind_outside_sample": 10,
+      "no_text_layer_ocr_not_performed": 123,
+      "not_full_fiscal_year_period": 48,
+      "parent_only_scope": 4
+    },
+    "groups": {
+      "development_issuers": {
+        "documents": 43,
+        "issuers": 7,
+        "statuses": {
+          "no_complete_consolidated_statement_set": 20,
+          "statement_set_located": 23
+        },
+        "v01_located": 8,
+        "transitions_from_v01": {
+          "no_complete_consolidated_statement_set -> no_complete_consolidated_statement_set": 20,
+          "no_complete_consolidated_statement_set -> statement_set_located": 15,
+          "statement_set_located -> statement_set_located": 8
+        },
+        "locate_diagnoses": {
+          "headers_without_own_statement_caption": 1,
+          "incomplete_statement_types:balance_sheet": 1,
+          "incomplete_statement_types:balance_sheet+cash_flow": 2,
+          "incomplete_statement_types:balance_sheet+income_statement": 8,
+          "incomplete_statement_types:cash_flow+income_statement": 1,
+          "no_period_header_on_candidate_pages": 4,
+          "no_text_layer_caption_candidates": 2,
+          "period_headers_without_currency_unit": 1
+        },
+        "failures": {},
+        "line_statuses": {
+          "total_assets": {
+            "missing": 6,
+            "resolved": 17
+          },
+          "total_liabilities": {
+            "missing": 2,
+            "resolved": 21
+          },
+          "total_equity": {
+            "conflicting_values": 1,
+            "missing": 2,
+            "resolved": 20
+          },
+          "total_resources": {
+            "blocked_candidates_only": 1,
+            "missing": 2,
+            "resolved": 20
+          },
+          "net_revenue": {
+            "missing": 5,
+            "resolved": 18
+          },
+          "total_operating_income": {
+            "missing": 23
+          },
+          "profit_after_tax": {
+            "missing": 14,
+            "resolved": 9
+          },
+          "operating_cash_flow": {
+            "missing": 5,
+            "resolved": 18
+          },
+          "net_cash_flow": {
+            "missing": 11,
+            "resolved": 12
+          },
+          "cash_end": {
+            "missing": 11,
+            "resolved": 12
+          }
+        },
+        "identity_statuses": {
+          "not_applicable_without_line_codes": 16,
+          "not_checkable": 45,
+          "not_checkable_optional_term_absent": 3,
+          "passed": 74
+        },
+        "identity_bases": {
+          "catalog_template": 89,
+          "printed_formula_extends_template": 1,
+          "printed_formula_matches_template": 48
+        },
+        "documents_with_a_checkable_identity": 22,
+        "documents_without_failed_identity": 22,
+        "v01_identity_statuses": {
+          "not_checkable": 21,
+          "passed": 14,
+          "not_applicable_without_line_codes": 10,
+          "not_checkable_optional_term_absent": 3
+        }
+      },
+      "held_out_issuers": {
+        "documents": 32,
+        "issuers": 5,
+        "statuses": {
+          "no_complete_consolidated_statement_set": 23,
+          "statement_set_located": 9
+        },
+        "v01_located": 6,
+        "transitions_from_v01": {
+          "no_complete_consolidated_statement_set -> no_complete_consolidated_statement_set": 23,
+          "no_complete_consolidated_statement_set -> statement_set_located": 3,
+          "statement_set_located -> statement_set_located": 6
+        },
+        "locate_diagnoses": {
+          "headers_without_own_statement_caption": 3,
+          "incomplete_statement_types:balance_sheet": 2,
+          "incomplete_statement_types:balance_sheet+cash_flow": 1,
+          "incomplete_statement_types:income_statement": 2,
+          "no_text_layer_caption_candidates": 1,
+          "period_headers_without_currency_unit": 12,
+          "statement_types_not_in_one_contiguous_block": 2
+        },
+        "failures": {},
+        "line_statuses": {
+          "total_assets": {
+            "resolved": 9
+          },
+          "total_liabilities": {
+            "resolved": 9
+          },
+          "total_equity": {
+            "resolved": 9
+          },
+          "total_resources": {
+            "resolved": 9
+          },
+          "net_revenue": {
+            "missing": 9
+          },
+          "total_operating_income": {
+            "missing": 1,
+            "resolved": 8
+          },
+          "profit_after_tax": {
+            "resolved": 9
+          },
+          "operating_cash_flow": {
+            "resolved": 9
+          },
+          "net_cash_flow": {
+            "missing": 2,
+            "resolved": 7
+          },
+          "cash_end": {
+            "missing": 2,
+            "resolved": 7
+          }
+        },
+        "identity_statuses": {
+          "not_applicable_without_line_codes": 18,
+          "not_checkable": 10,
+          "passed": 26
+        },
+        "identity_bases": {
+          "catalog_template": 54
+        },
+        "documents_with_a_checkable_identity": 9,
+        "documents_without_failed_identity": 9,
+        "v01_identity_statuses": {
+          "not_applicable_without_line_codes": 12,
+          "not_checkable": 8,
+          "passed": 16
+        }
+      },
+      "regression_2024": {
+        "documents": 3,
+        "issuers": 3,
+        "statuses": {
+          "statement_set_located": 3
+        },
+        "v01_located": 0,
+        "transitions_from_v01": {},
+        "locate_diagnoses": {},
+        "failures": {},
+        "line_statuses": {
+          "total_assets": {
+            "resolved": 3
+          },
+          "total_liabilities": {
+            "resolved": 3
+          },
+          "total_equity": {
+            "blocked_candidates_only": 1,
+            "resolved": 2
+          },
+          "total_resources": {
+            "resolved": 3
+          },
+          "net_revenue": {
+            "missing": 1,
+            "resolved": 2
+          },
+          "total_operating_income": {
+            "missing": 2,
+            "resolved": 1
+          },
+          "profit_after_tax": {
+            "resolved": 3
+          },
+          "operating_cash_flow": {
+            "resolved": 3
+          },
+          "net_cash_flow": {
+            "resolved": 3
+          },
+          "cash_end": {
+            "resolved": 3
+          }
+        },
+        "identity_statuses": {
+          "not_applicable_without_line_codes": 2,
+          "not_checkable": 1,
+          "passed": 15
+        },
+        "identity_bases": {
+          "catalog_template": 12,
+          "printed_formula_matches_template": 6
+        },
+        "documents_with_a_checkable_identity": 3,
+        "documents_without_failed_identity": 3,
+        "v01_identity_statuses": {}
+      }
+    },
+    "regression_2024_all_same_cells": true,
+    "regression_2024": [
+      {
+        "ticker": "FPT",
+        "lines": {
+          "cash_end": {
+            "v01_value": "9.315.440.438.884",
+            "v02_value": "9.315.440.438.884",
+            "same_physical_cell": true
+          },
+          "net_revenue": {
+            "v01_value": "62.848.794.351.367",
+            "v02_value": "62.848.794.351.367",
+            "same_physical_cell": true
+          },
+          "operating_cash_flow": {
+            "v01_value": "11.703.777.188.868",
+            "v02_value": "11.703.777.188.868",
+            "same_physical_cell": true
+          },
+          "profit_after_tax": {
+            "v01_value": "9.427.422.530.444",
+            "v02_value": "9.427.422.530.444",
+            "same_physical_cell": true
+          },
+          "total_assets": {
+            "v01_value": "71.999.995.678.620",
+            "v02_value": "71.999.995.678.620",
+            "same_physical_cell": true
+          },
+          "total_liabilities": {
+            "v01_value": "36.272.455.573.820",
+            "v02_value": "36.272.455.573.820",
+            "same_physical_cell": true
+          }
+        },
+        "all_same": true
+      },
+      {
+        "ticker": "HPG",
+        "lines": {
+          "cash_end": {
+            "v01_value": "6.887.646.139.852",
+            "v02_value": "6.887.646.139.852",
+            "same_physical_cell": true
+          },
+          "net_revenue": {
+            "v01_value": "138.855.112.131.387",
+            "v02_value": "138.855.112.131.387",
+            "same_physical_cell": true
+          },
+          "operating_cash_flow": {
+            "v01_value": "6.608.320.655.215",
+            "v02_value": "6.608.320.655.215",
+            "same_physical_cell": true
+          },
+          "profit_after_tax": {
+            "v01_value": "12.020.023.621.271",
+            "v02_value": "12.020.023.621.271",
+            "same_physical_cell": true
+          },
+          "total_assets": {
+            "v01_value": "224.489.707.553.981",
+            "v02_value": "224.489.707.553.981",
+            "same_physical_cell": true
+          },
+          "total_liabilities": {
+            "v01_value": "109.842.249.570.282",
+            "v02_value": "109.842.249.570.282",
+            "same_physical_cell": true
+          }
+        },
+        "all_same": true
+      },
+      {
+        "ticker": "VCB",
+        "lines": {
+          "cash_end": {
+            "v01_value": "430.614.185",
+            "v02_value": "430.614.185",
+            "same_physical_cell": true
+          },
+          "operating_cash_flow": {
+            "v01_value": "59.122.831",
+            "v02_value": "59.122.831",
+            "same_physical_cell": true
+          },
+          "profit_after_tax": {
+            "v01_value": "33.853.117",
+            "v02_value": "33.853.117",
+            "same_physical_cell": true
+          },
+          "total_assets": {
+            "v01_value": "2.085.873.522",
+            "v02_value": "2.085.873.522",
+            "same_physical_cell": true
+          },
+          "total_liabilities": {
+            "v01_value": "1.889.664.354",
+            "v02_value": "1.889.664.354",
+            "same_physical_cell": true
+          },
+          "total_operating_income": {
+            "v01_value": "68.578.496",
+            "v02_value": "68.578.496",
+            "same_physical_cell": true
+          }
+        },
+        "all_same": true
+      }
+    ],
+    "geometry_pages_checked_total": 895,
+    "generation_calls": 0,
+    "verified_facts": [],
+    "independent_gold": false,
+    "semantic_accuracy": null,
+    "research_result": false,
+    "historical_availability_validated": false,
+    "interpretation": "development issuers were used to write v0.2; held-out issuer pages were not opened while writing it but their v0.1 aggregate outcomes were visible; a passed identity is internal consistency, not a reviewed fact or answer"
+  },
+  "generation_calls": 0,
+  "verified_facts": 0,
+  "semantic_accuracy": null,
+  "independent_gold": false,
+  "strict_PiT_cohort": 0,
+  "historical_availability_validated": false,
+  "research_result": false
+}

@@ -1,0 +1,48 @@
+{
+  "protocol": "statement_pages_v0.2",
+  "status": "development_not_frozen",
+  "parser_protocol": "statement_line_cells_v0.13",
+  "statement_captions": {
+    "balance_sheet": [
+      "bang can doi ke toan",
+      "bao cao tinh hinh tai chinh"
+    ],
+    "income_statement": [
+      "bao cao ket qua hoat dong",
+      "bao cao ket qua kinh doanh"
+    ],
+    "cash_flow": [
+      "bao cao luu chuyen tien te"
+    ],
+    "notes": [
+      "thuyet minh bao cao tai chinh"
+    ]
+  },
+  "required_statement_set": [
+    "balance_sheet",
+    "income_statement",
+    "cash_flow"
+  ],
+  "statement_scope": "consolidated",
+  "text_prefilter": "statement_caption_phrase_and_year_in_catalog_text",
+  "max_document_pages": 400,
+  "max_geometry_pages_per_document": 60,
+  "max_statement_pages_per_type": 5,
+  "stop_after_complete_contiguous_block": true,
+  "max_caption_rows": 3,
+  "max_caption_words": 45,
+  "caption_alignment_font_heights": 3,
+  "caption_vertical_font_heights": 4,
+  "cluster_gap_font_heights": 3,
+  "cluster_gap_page_fraction": 0.015,
+  "caption_left_margin_page_fraction": 0.05,
+  "caption_left_margin_font_heights": 4,
+  "max_caption_left_margin_page_fraction": 0.15,
+  "allow_same_page_spread_continuation": true,
+  "continuation_direction": "left_to_right",
+  "continuation_requires_identical_period_texts": true,
+  "continuation_requires_identical_unit": true,
+  "allow_cross_page_inheritance": false,
+  "allow_scope_from_filename_or_metadata": false,
+  "base_protocol": "statement_pages_v0.1"
+}

@@ -233,6 +233,15 @@ lệch dòng số liệu. Kết quả này cho thấy độ phủ trên tập ph
 chuyển nguyên vẹn sang tài liệu khác; xem
 [tài liệu 59](../research/59-statement-identity-probe.md).
 
+Phiên bản v0.2 sửa các cơ chế trên và được khóa trước khi chạy nhóm mã giữ lại
+đã chia từ trước (BID, PNJ, REE, SSI, TCB). Trên nhóm phát triển, số tài liệu tìm
+được bộ BCTC tăng từ 8 lên 23/43; trên nhóm giữ lại chỉ từ 6 lên 9/32, cả ba tài
+liệu mới đều của TCB. Không đẳng thức nào sai ở cả hai nhóm, và ba tài liệu 2024
+giữ đúng các ô đã giải trước đó. Khoảng cách giữa hai nhóm cho thấy sửa lỗi theo
+tài liệu đã xem không tự chuyển sang tài liệu khác: lỗi chính còn lại của nhóm giữ
+lại là header không gán được đơn vị. Chi tiết ở
+[tài liệu 60](../research/60-statement-resolver-v02.md).
+
 ## 4.8. Tái lập và kiểm thử phần mềm
 
 Các archive lưu cấu hình, code hash, nguồn, context, payload và kết
@@ -287,7 +296,8 @@ Các cơ sở đối chiếu chính là
 [chọn ô Qwen](../../data/development/prepared-selection-v0.1/validation.json),
 [chẩn đoán thứ tự](../../data/development/cell-order-v0.1/validation.json),
 [thiết kế chốt kiểm tra](../research/57-guarded-cell-review.md),
-[giải chỉ tiêu VAS](../../data/development/concept-review-v0.1/validation.json) và
-[probe nhất quán kế toán](../../data/development/statement-probe-v0.1/validation.json).
+[giải chỉ tiêu VAS](../../data/development/concept-review-v0.1/validation.json),
+[probe nhất quán kế toán](../../data/development/statement-probe-v0.1/validation.json) và
+[bộ giải v0.2](../../data/development/statement-probe-v0.2/validation.json).
 Các artifact này cho phép đánh giá những kết quả phát triển đã ghi
 nhận, đồng thời xác định rõ phạm vi chưa thể kết luận về toàn bộ đề tài.
