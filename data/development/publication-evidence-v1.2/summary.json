@@ -1,0 +1,89 @@
+{
+  "protocol": "publication_evidence_v1.2",
+  "documents": 208,
+  "documents_by_registry": {
+    "data/corpus/final-supplement-v1.0/registry_index.jsonl.gz": 27,
+    "data/corpus/v0.5/registry_index.jsonl.gz": 181
+  },
+  "statuses": {
+    "evidenced": 205,
+    "quarantined_without_accepted_witness": 3
+  },
+  "statuses_supplement": {
+    "evidenced": 27
+  },
+  "witness_patterns": {
+    "broker_disclosure_feed": 32,
+    "broker_disclosure_feed+issuer_cms_record": 25,
+    "broker_disclosure_feed+issuer_listing_date": 18,
+    "issuer_listing_date": 130,
+    "none": 3
+  },
+  "byte_revision_warnings": 35,
+  "cms_revision_bounds": 23,
+  "rows_with_incomplete_feed_years": 0,
+  "by_ticker": {
+    "ACB": {
+      "annual_report:evidenced": 26
+    },
+    "BID": {
+      "annual_report:evidenced": 3
+    },
+    "DPM": {
+      "annual_report:evidenced": 4
+    },
+    "FPT": {
+      "annual_report:evidenced": 4,
+      "annual_report:quarantined_without_accepted_witness": 1,
+      "financial_statement:quarantined_without_accepted_witness": 1
+    },
+    "GAS": {
+      "annual_report:evidenced": 4
+    },
+    "HPG": {
+      "annual_report:evidenced": 4,
+      "financial_statement:evidenced": 43,
+      "financial_statement:quarantined_without_accepted_witness": 1
+    },
+    "MWG": {
+      "annual_report:evidenced": 3
+    },
+    "PNJ": {
+      "annual_report:evidenced": 4,
+      "financial_statement:evidenced": 46
+    },
+    "REE": {
+      "annual_report:evidenced": 4
+    },
+    "SSI": {
+      "annual_report:evidenced": 3
+    },
+    "TCB": {
+      "annual_report:evidenced": 4,
+      "financial_statement:evidenced": 48
+    },
+    "VCB": {
+      "annual_report:evidenced": 1
+    },
+    "VNM": {
+      "annual_report:evidenced": 4
+    }
+  },
+  "agreement": {
+    "documents_with_feed_and_issuer": 43,
+    "same_day": 5,
+    "within_one_day": 15,
+    "feed_later": 14,
+    "feed_earlier": 24,
+    "max_abs_gap_days": 21
+  },
+  "news_items": 6135,
+  "listing_rows_v10": 290,
+  "listing_rows_v12_tcb_trailing_date": 249,
+  "listing_rows_v11": {
+    "bidv": 16,
+    "acb": 25
+  },
+  "listing_pages_not_captured": [],
+  "research_result": false
+}

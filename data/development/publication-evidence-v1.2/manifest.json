@@ -1,0 +1,40 @@
+{
+  "release": "publication-evidence-v1.2",
+  "protocol": "publication_evidence_v1.2",
+  "registry_run": "20261128T064312Z-f4dd0d80",
+  "registry_seal_sha256": "7fa6d09c5c18b4d9d3d7bebece8ecb0a6721cd22f05b46e574eb756ba8b444b3",
+  "plan_sha256": "1a2da02357a1f531452c7ecc4bb15c2cf18a468c5143ff667ab189c81e2d27be",
+  "base_captures": [
+    {
+      "run": "20261128T020244Z-28aedef2",
+      "seal_sha256": "e39c9c7854590be93c561c3a4632898cefd94f00f7578365e4a1e9dad23fda89"
+    },
+    {
+      "run": "20261128T032549Z-0d5247ae",
+      "seal_sha256": "be55fa355b0b1333127c990753d8cbd9164e0f6a0cdbdccd14d7e28e89b41c6b"
+    }
+  ],
+  "v11_captures": [
+    {
+      "run": "20261128T040317Z-7c82a37b",
+      "seal_sha256": "e1853f679b29cb5caefaf2736370f2bd2ab44dfed99ecc0b2f1473aefd9de33e"
+    }
+  ],
+  "code_hashes": {
+    "code/publication_evidence_v11_data.py": "16f8b9b6ce5a312a95e7c103a8b9ddf1c8ef8b103edabb29a42697826ff78458",
+    "code/publication_evidence_v11.py": "594d5767b045c2ff9ce18b77cc9cfd267512ab0aec75867ee93a24189831a339",
+    "code/publication_evidence_data.py": "dfa556f2043ce2fbb919bb301a055dbe543aea7280be763557cfdf820c20c3e0",
+    "code/publication_evidence.py": "957f04d798c61fbfbc378fcfa541542a44a124c742dc397d06b631ae578499eb",
+    "code/publication_evidence_v12_data.py": "dab5e6a3e8695d08070475856d351e78fce8cd363dd5df010981d3bdc440921b",
+    "code/publication_evidence_v12.py": "b8f8995b2f06ccea621be2cd6abef6b6a661967c160f6c1ef0f57254452d4c2c"
+  },
+  "network_requests": 0,
+  "supersedes_for_use": "publication-evidence-v1.1 (20261128T040353Z-865e34d4), kept",
+  "registry_file_sha256": {
+    "evidence.json": "95ba6d0f05c5411f70e057ff9f5f4d78f924c52db50b2ba33152343712207e6c",
+    "added_tcb_rows.json": "b25bf04bd2e94842f93b0149e728899dbdf694fe057d8be70f9607b2727f8b40",
+    "source_provenance.json": "86a17c6dc5cf7ccd6948801a5588a6d27ec2949a1db703a5a261939db2e95600",
+    "summary.json": "0c22385c7a63be58e1b8af466e9bad110452d8430c7e2481072f1233bf346426"
+  },
+  "redistributed": false
+}

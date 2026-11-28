@@ -1,0 +1,12 @@
+{
+  "protocol": "publication_evidence_build_v1.2",
+  "final_protocol": "pit_haf_final_protocol_v1.0",
+  "base_plan": "configs/publication_evidence_v1_1.json",
+  "base_plan_sha256": "a137acaa430d992ed4ea39266d61824c5084a85b89900611c033549074e17ee0",
+  "base_v11_captures": ["20261128T040317Z-7c82a37b"],
+  "added_rules": {
+    "techcombank.com": "category_title_trailing_date"
+  },
+  "rule_note": "Techcombank list items often print the issue date at the end of the category title after a dash, without the words 'phát hành ngày' that the v1.0 rule requires; the date binds only to the exact document links of that item and must still fall 1-400 days after the period end",
+  "network_requests": 0
+}

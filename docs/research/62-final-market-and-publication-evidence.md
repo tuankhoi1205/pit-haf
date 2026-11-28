@@ -208,6 +208,30 @@ BIDV FY2022 khả dụng từ 21/04/2023, FY2023 từ 01/05/2024.
 Ở tập test chỉ còn thiếu VCB, ở các tháng trước khi có báo cáo FY2024 (18/04/2025). Ở tập
 phát triển còn thiếu ACB (07–12/2023, do chương FY2022 bị cập nhật 12/01/2024), REE và VCB.
 
+## Bằng chứng ngày công bố v1.2 (dùng cho run cuối)
+
+```powershell
+.\run.ps1 publication-evidence-v12 --build
+.\run.ps1 publication-evidence-v12 --replay outputs/publication-evidence-v12/<run-id>
+```
+
+Soát lại 29 phiên bản còn bị cách ly ở v1.1 thì thấy lỗi nằm ở quy tắc v1.0. Quy tắc đó chỉ đọc ngày của Techcombank
+khi có cụm "phát hành ngày", trong khi phần lớn mục trong danh sách TCB ghi ngày ở cuối tiêu đề sau dấu gạch
+("BCTC 9 tháng năm 2023 – 23/10/2023"). v1.2 thêm quy tắc đọc ngày cuối tiêu đề và dựng lại v1.1 từ
+đúng các run thu đã niêm phong, không gửi request nào. Ngày chỉ gắn vào link của chính mục đó. Cửa sổ
+1–400 ngày của v1.0 vẫn áp dụng, nên một file bị đặt nhầm vào mục của quý trước sẽ bị loại chứ
+không được khả dụng sớm.
+
+Kết quả registry `20261128T064312Z-f4dd0d80`: **205/208** phiên bản có bằng chứng. So với v1.1 chỉ
+26 BCTC của TCB thay đổi, ví dụ quý 3/2023 khả dụng từ 24/10/2023 và BCTC năm 2023 đã kiểm toán từ
+29/03/2024. Mọi dòng khác giữ nguyên. Ba phiên bản vẫn bị cách ly vì không có nguồn ngày hợp lệ:
+- Báo cáo thường niên tiếng Anh 2024 của FPT và BCTC quý 4/2024 tiếng Anh của FPT: luồng tin không
+  có tin tiếng Anh, trang IR tiếng Anh của FPT không ghi ngày.
+- BCTC riêng bán niên 2024 của HPG: không còn trên danh sách HPG, luồng tin không có tin nêu nó.
+
+Độ phủ báo cáo thường niên theo cổng thời gian không đổi so với v1.1 (phát triển 133/156, validation
+72/78, test 153/156). Phần tăng thêm là BCTC quý và bán niên của TCB.
+
 ## Giới hạn
 
 - Một vendor giá, không có nguồn sàn độc lập. Giá raw không điều chỉnh, nên cửa sổ có
@@ -217,5 +241,4 @@ phát triển còn thiếu ACB (07–12/2023, do chương FY2022 bị cập nh�
 - Luồng Vietcap là bên chuyển tiếp công bố thông tin. Ngày trên trang doanh nghiệp là
   khai báo của chính doanh nghiệp. Việc file bị thay chỉ suy được từ ngày trong đường
   dẫn, nên không loại trừ được khi đường dẫn không mang ngày.
-- Tài liệu thiếu bằng chứng (29/181, cùng 27 phiên bản ngân hàng bổ sung chưa gán ngày)
-  bị cách ly chứ không được đoán ngày.
+- Tài liệu thiếu bằng chứng (3/208 ở v1.2) bị cách ly chứ không được đoán ngày.

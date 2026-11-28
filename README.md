@@ -295,6 +295,7 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 publication-evidence --capture` | Thu tin công bố Vietcap và trang danh sách của HPG/PNJ/TCB làm bằng chứng ngày công bố |
 | `.\run.ps1 publication-evidence --build <capture-run-id>` | Ghép bằng chứng với từng phiên bản báo cáo trong corpus; khả dụng từ ngày kế tiếp hoặc cách ly |
 | `.\run.ps1 publication-evidence-v11 --build <capture-run-id>` | v1.1: thêm bản ghi CMS của ACB, danh sách BIDV và corpus bổ sung ngân hàng; đọc capture v1.0 qua code v1.0 |
+| `.\run.ps1 publication-evidence-v12 --build` | v1.2: đọc thêm ngày cuối tiêu đề danh sách TCB, dựng lại từ capture đã niêm phong, không gửi request; bản dùng cho run cuối |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |
@@ -507,7 +508,7 @@ nào sai. Xem [tài liệu 60](docs/research/60-statement-resolver-v02.md).
 Dữ liệu cho protocol cuối (`final-market`, `publication-evidence`): 768 phiên giá
 một vendor, 73 ngày GDKHQ, 379/390 mẫu có nhãn 5 phiên; 152/181 phiên bản báo cáo có
 bằng chứng ngày công bố; v1.1 bổ sung 27 báo cáo thường niên ACB/BIDV FY2022–FY2023 và
-nâng lên 179/208. Xem [tài liệu 62](docs/research/62-final-market-and-publication-evidence.md).
+nâng lên 179/208; v1.2 sửa quy tắc đọc ngày của TCB, còn 205/208. Xem [tài liệu 62](docs/research/62-final-market-and-publication-evidence.md).
 
 ### Backtest giả lập
 
