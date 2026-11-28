@@ -93,8 +93,8 @@ nguyên byte, niêm phong và dựng lại được (tài liệu nghiên cứu 6
   tham chiếu và hệ số điều chỉnh, tổng cộng 73 ngày.
 - **Nhãn 5 phiên:** 379/390 mẫu khung có nhãn; 11 mẫu bị bỏ vì có ngày GDKHQ trong cửa
   sổ.
-- **Ngày công bố có bằng chứng:** hiện có cho 133/181 phiên bản báo cáo trong universe;
-  phần còn lại bị cách ly vì luồng tin công bố chưa thu đủ.
+- **Ngày công bố có bằng chứng:** có cho 152/181 phiên bản báo cáo trong universe;
+  phần còn lại bị cách ly.
 - **Corpus bổ sung:** 27 phiên bản báo cáo thường niên FY2022–FY2023 của ACB và BIDV, tải
   từ trang doanh nghiệp. Vietcombank không còn đăng hai năm này.
 

@@ -1,63 +1,53 @@
 {
   "panel_run": "20261128T014348Z-3e4cfecd",
-  "registry_run": "20261128T024314Z-bdc5ba87",
+  "registry_run": "20261128T033146Z-0de718bd",
   "by_split": {
     "development": {
       "samples": 156,
-      "with_any_report": 66,
-      "with_annual_report": 57
+      "with_any_report": 115,
+      "with_annual_report": 115
     },
     "test": {
       "samples": 156,
-      "with_any_report": 123,
-      "with_annual_report": 123
+      "with_any_report": 148,
+      "with_annual_report": 148
     },
     "validation": {
       "samples": 78,
-      "with_any_report": 48,
-      "with_annual_report": 48
+      "with_any_report": 60,
+      "with_annual_report": 60
     }
   },
   "newest_annual_report_lag_years": {
     "development": {
-      "fy_lag_1": 40,
-      "fy_lag_2": 17
+      "fy_lag_1": 87,
+      "fy_lag_2": 28
     },
     "test": {
-      "fy_lag_1": 74,
-      "fy_lag_2": 43,
-      "fy_lag_3": 6
+      "fy_lag_1": 121,
+      "fy_lag_2": 24,
+      "fy_lag_3": 3
     },
     "validation": {
-      "fy_lag_1": 36,
-      "fy_lag_2": 12
+      "fy_lag_1": 54,
+      "fy_lag_2": 6
     }
   },
   "tickers_with_samples_lacking_annual_report": {
     "development": [
       "ACB",
       "BID",
-      "DPM",
-      "FPT",
-      "GAS",
-      "MWG",
       "REE",
-      "TCB",
-      "VCB",
-      "VNM"
+      "VCB"
     ],
     "test": [
       "ACB",
       "BID",
-      "FPT",
-      "MWG",
       "VCB"
     ],
     "validation": [
       "ACB",
       "BID",
-      "FPT",
-      "MWG",
       "VCB"
     ]
   }

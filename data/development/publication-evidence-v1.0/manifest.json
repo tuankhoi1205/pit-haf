@@ -1,12 +1,16 @@
 {
   "release": "publication-evidence-v1.0",
   "protocol": "publication_evidence_v1.0",
-  "registry_run": "20261128T024314Z-bdc5ba87",
-  "registry_seal_sha256": "d8efc53936a42f2a94a57cadee9ad82bd7bd75c4c181afbd2504d09094f200e7",
+  "registry_run": "20261128T033146Z-0de718bd",
+  "registry_seal_sha256": "69575114b1db0d6801991b9c6b5fc2e174be5eb598888b03cf35c047351aa9f9",
   "superseded_registry_runs": [
     {
       "run": "20261128T022612Z-07dab1c7",
-      "reason": "built before the capture module hashed its code at start; same evidence rows, kept unreplayable under current code"
+      "reason": "partial feed; built before the capture module hashed its code at start"
+    },
+    {
+      "run": "20261128T024314Z-bdc5ba87",
+      "reason": "partial feed (24 of 65 ticker-years complete); replaced once the paced capture completed the feed"
     }
   ],
   "plan_sha256": "b99df2061c4ee46446855296c5dcf3d495fa5a9ec4e75dfcd8635fbbece2653f",
@@ -15,7 +19,8 @@
     "code/publication_evidence.py": "957f04d798c61fbfbc378fcfa541542a44a124c742dc397d06b631ae578499eb"
   },
   "source_runs": [
-    "20261128T020244Z-28aedef2"
+    "20261128T020244Z-28aedef2",
+    "20261128T032549Z-0d5247ae"
   ],
   "captures": [
     {
@@ -25,7 +30,7 @@
       "used_by_registry": false,
       "records": 78,
       "captured": 13,
-      "not_captured": {
+      "not_captured_by_reason": {
         "The read operation timed out": 19,
         "HTTP Error 418": 0,
         "News item ticker differs": 46
@@ -822,7 +827,7 @@
       "used_by_registry": true,
       "records": 89,
       "captured": 48,
-      "not_captured": {
+      "not_captured_by_reason": {
         "The read operation timed out": 41,
         "HTTP Error 418": 0,
         "News item ticker differs": 0
@@ -1729,7 +1734,7 @@
       "used_by_registry": false,
       "records": 20,
       "captured": 16,
-      "not_captured": {
+      "not_captured_by_reason": {
         "The read operation timed out": 0,
         "HTTP Error 418": 4,
         "News item ticker differs": 0
@@ -1946,7 +1951,7 @@
       "used_by_registry": false,
       "records": 1,
       "captured": 0,
-      "not_captured": {
+      "not_captured_by_reason": {
         "The read operation timed out": 0,
         "HTTP Error 418": 1,
         "News item ticker differs": 0
@@ -1973,7 +1978,7 @@
       "used_by_registry": false,
       "records": 1,
       "captured": 0,
-      "not_captured": {
+      "not_captured_by_reason": {
         "The read operation timed out": 0,
         "HTTP Error 418": 1,
         "News item ticker differs": 0
@@ -1992,15 +1997,662 @@
           "automatic_retries": 0
         }
       ]
+    },
+    {
+      "run": "20261128T032549Z-0d5247ae",
+      "seal_sha256": "be55fa355b0b1333127c990753d8cbd9164e0f6a0cdbdccd14d7e28e89b41c6b",
+      "kind": "capture",
+      "used_by_registry": true,
+      "records": 63,
+      "captured": 63,
+      "not_captured_by_reason": {
+        "The read operation timed out": 0,
+        "HTTP Error 418": 0,
+        "News item ticker differs": 0
+      },
+      "stopped_after_throttle": null,
+      "capture_code_sha256": "957f04d798c61fbfbc378fcfa541542a44a124c742dc397d06b631ae578499eb",
+      "sources": [
+        {
+          "id": "news_ACB_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=ACB&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:25:49.320055+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 50941,
+          "sha256": "70ec4cb420f508f660ba8482bfe140bb1ad49ad971374d6f5b86f6113abf3d24",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_BID_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=BID&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:25:54.718786+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 64231,
+          "sha256": "ae6cfd8b74aaa3fe85aae06d3748b5d83ecf82f5ad9807025a8f6eb32abd93bf",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_BID_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=BID&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:00.099204+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 51278,
+          "sha256": "fcc9b43fed93beeb0481c6a91d348e80bdfceebf863b64a0aa67409db0a1c198",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_BID_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=BID&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:05.523401+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 77840,
+          "sha256": "6353b4cf61b7c64ba41dd0c172afdb41c843dec778204db4befb4ac86b731d62",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_BID_2025_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=BID&fromDate=20250101&toDate=20251231&page=1&size=100",
+          "captured_at": "2026-11-28T03:26:11.168451+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 13390,
+          "sha256": "ab34d0966189e1bb27a5526e4a19d3c1994655016301695eae69d267fd2f2596",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_BID_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=BID&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:16.460653+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 77745,
+          "sha256": "9b5777e68f8ec6901b206fbacec6e1acf8dc8d85fc72fb7cfe935220ff776d9d",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_BID_2026_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=BID&fromDate=20260101&toDate=20261231&page=1&size=100",
+          "captured_at": "2026-11-28T03:26:21.848579+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 28567,
+          "sha256": "d0f9d97a17c20131c3463124e49ee322fb6c250ca192ff681422117e2f678dce",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_DPM_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=DPM&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:27.166221+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 37433,
+          "sha256": "e03e91c3a53d6de52a6895b3f00f470e39120a3b0e16383d0dc572d303996c89",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_DPM_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=DPM&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:32.604668+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 39554,
+          "sha256": "f038db8b3101fe03b0115fc4677ba8012b56371f430ba117ef6196295e538735",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_DPM_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=DPM&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:38.002678+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 32117,
+          "sha256": "9114b33c7a787e287d66b74e520fbc1038863272040d20689dc6e4f01efeba19",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_FPT_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=FPT&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:43.342283+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 69848,
+          "sha256": "3bcd57908083f5ffe24c24a7209f8419f0b0a9f54d37254f8004a3118a384c3d",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_FPT_2022_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=FPT&fromDate=20220101&toDate=20221231&page=1&size=100",
+          "captured_at": "2026-11-28T03:26:48.835760+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 15369,
+          "sha256": "5ad71ec8317c1a7b2a88404e2a12178c5ab0aceebe752dc23dbc27edb14896ae",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_FPT_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=FPT&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:26:54.153874+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70149,
+          "sha256": "15d5ae9dc3ac8177e6ce493825433566b79400a699c40f55a105eb18fc8dae3b",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_FPT_2023_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=FPT&fromDate=20230101&toDate=20231231&page=1&size=100",
+          "captured_at": "2026-11-28T03:26:59.581071+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 27562,
+          "sha256": "4cafef728196db2fe217b26064b70525b8227818737b91dd150bf6a017a95512",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_FPT_2024_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=FPT&fromDate=20240101&toDate=20241231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:05.238910+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 49793,
+          "sha256": "60f990173dc038b6de476388de88efe556c9e4e06d68f6868b3bd94beab6e57f",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_FPT_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=FPT&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:10.602743+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 42153,
+          "sha256": "8441205ef62f4a4b4edf682122a1bc929e05f8b832ee1f3ba2e591bc6eca4f87",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_FPT_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=FPT&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:16.029558+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 53694,
+          "sha256": "3bfeeae459cc655976893e51135d2f9229fe6cefa7b1d2e811a7ac0533e96cfa",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_GAS_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=GAS&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:21.409323+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 17829,
+          "sha256": "1f9235d91647658fd5df46dd01ebd62b56f0acfc5563927ed6fd958ff7fbab47",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_GAS_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=GAS&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:26.721761+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 35316,
+          "sha256": "377da10e16e79e59524f35a8d374cec7002de28067f145cfb77fb9bc48469a97",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:32.212395+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 69652,
+          "sha256": "560affe718b0207f5a185ccc79218381ce5ba2a1088ee6c807014f28b2d91c4e",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2022_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20220101&toDate=20221231&page=1&size=100",
+          "captured_at": "2026-11-28T03:27:37.770202+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 54999,
+          "sha256": "24256d039dc5e5f97a2a0f2cf3bad6f7ce23ad0df82a66360ed7c0a717d0f6f3",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:43.294787+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70667,
+          "sha256": "1981cb9e431fc48f0080d53348e7fa95804dc5867565f8c477982b6d16c78518",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2023_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20230101&toDate=20231231&page=1&size=100",
+          "captured_at": "2026-11-28T03:27:48.712231+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70384,
+          "sha256": "37b8e0ceb0c2f7df2283aa026318bd2343b3bbb1980966ca57b57114d4b85126",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2023_p02",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20230101&toDate=20231231&page=2&size=100",
+          "captured_at": "2026-11-28T03:27:54.171198+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 11968,
+          "sha256": "85711c59ae85f4f3229795bdce8d101c9125ceac2b2c6efb343510b830faec92",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2024_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20240101&toDate=20241231&page=0&size=100",
+          "captured_at": "2026-11-28T03:27:59.444785+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 44846,
+          "sha256": "3024787cf991230bd21f5dddbe4b7f93fd88c7fb24812f9d111f3641b996eed2",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:05.001814+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 41709,
+          "sha256": "7d6eeaff185947775e478785ac82cc173af71bc1a0a42b5ab60e1fd6aca6702c",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_HPG_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=HPG&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:10.353032+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 46345,
+          "sha256": "aa3d85f2db09665490373e65447fb9be2a94f1a22a2f5f33ed1d5c4f996d5cd9",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_MWG_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=MWG&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:15.808210+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 69256,
+          "sha256": "5a0ed0b8e79d11f10caa6ca0717f36407d3e03dd151967b93befcf182ca40b52",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_MWG_2022_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=MWG&fromDate=20220101&toDate=20221231&page=1&size=100",
+          "captured_at": "2026-11-28T03:28:21.277074+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 40688,
+          "sha256": "7b4ca76ccf161d2696606a84259f03ed5f13e1093a5db533ebf022a273df250d",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_MWG_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=MWG&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:26.687246+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70676,
+          "sha256": "61aa2252ff10b4b923d5c8077af0d20052188ffb2aefbe3b2c226a4fc546044b",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_MWG_2023_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=MWG&fromDate=20230101&toDate=20231231&page=1&size=100",
+          "captured_at": "2026-11-28T03:28:32.131072+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 34237,
+          "sha256": "d68c0a0140e279d2f9db27b007bbc85c26546211025f4c372e662a3287ac4574",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_MWG_2024_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=MWG&fromDate=20240101&toDate=20241231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:37.490085+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 64661,
+          "sha256": "98b11d9e3dd69e6bb008f5df99b01d335093922623638fac199e87cac9fdb358",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_MWG_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=MWG&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:42.931090+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 59848,
+          "sha256": "737a70ca5b6dd260433913b0ba215a85212f0c6acb36b25f7708ed1510fbe80c",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_PNJ_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=PNJ&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:48.400725+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70800,
+          "sha256": "a08b4b813a73c19842d0f63e564ab1340352e050052d978ee2486028118cc40d",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_PNJ_2022_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=PNJ&fromDate=20220101&toDate=20221231&page=1&size=100",
+          "captured_at": "2026-11-28T03:28:53.845808+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 38864,
+          "sha256": "f0190cfcdc0f56c6ae20775eb7704f330003d6a15ce2380cf1a802a64c4f48e7",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_PNJ_2024_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=PNJ&fromDate=20240101&toDate=20241231&page=0&size=100",
+          "captured_at": "2026-11-28T03:28:59.176437+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70988,
+          "sha256": "5cbe4f193dce09df4f9deae1af20b7d50ec5aadf974449146fdd6bdd44bf20c4",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_PNJ_2024_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=PNJ&fromDate=20240101&toDate=20241231&page=1&size=100",
+          "captured_at": "2026-11-28T03:29:04.605197+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 3581,
+          "sha256": "ff53294af1986a899d6b3fd9e1f49ca12790e71df705abf83d19766e2616d9e9",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_PNJ_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=PNJ&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:29:09.870356+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 77024,
+          "sha256": "81320742b7e8c7dd9bf42888a2846cd2524d9b6f2796a398593084ac041907d1",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_PNJ_2025_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=PNJ&fromDate=20250101&toDate=20251231&page=1&size=100",
+          "captured_at": "2026-11-28T03:29:15.328752+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 10853,
+          "sha256": "cdc2edb71af5d4549b2870f914b8ab741a05a99a3ab824368355ad21596da6f9",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_REE_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=REE&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:29:20.638025+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 68642,
+          "sha256": "f4a76c0ec491fdf5c67225c9980678b93d014acf2425d76eabdc2396573ea49a",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_REE_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=REE&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:29:26.126761+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 77403,
+          "sha256": "dcfac053cab7fb4ecb10dd0fefe75308eab3bec818d7e76fb8d873db2c8b1eae",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_REE_2026_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=REE&fromDate=20260101&toDate=20261231&page=1&size=100",
+          "captured_at": "2026-11-28T03:29:31.573554+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 3904,
+          "sha256": "ebe2002e6e11aed88e7037174c1b15ed20f0bd36c746e8e27756ad7b7da26c2d",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_SSI_2024_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=SSI&fromDate=20240101&toDate=20241231&page=0&size=100",
+          "captured_at": "2026-11-28T03:29:37.091720+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 71825,
+          "sha256": "b8b9fccc5622d01ee4370b092e89b6113b350c6fb1b106d02cacb79cebc89eaf",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_SSI_2024_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=SSI&fromDate=20240101&toDate=20241231&page=1&size=100",
+          "captured_at": "2026-11-28T03:29:42.576336+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 4123,
+          "sha256": "7848705065fda06b0268e8721b6f73eeef549f93d36a9a50d6546a923441d058",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_SSI_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=SSI&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:29:48.131042+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 78327,
+          "sha256": "b4be176ad426137a6a069d74b7390f4003b5f96707f5fdfc4742cd9ef26bacf4",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_SSI_2025_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=SSI&fromDate=20250101&toDate=20251231&page=1&size=100",
+          "captured_at": "2026-11-28T03:29:53.562151+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 9967,
+          "sha256": "486a7a9b66099fd406a2aca06057fbfe71b031414c176a2dbb21340a2119b8e7",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:29:58.876941+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 69961,
+          "sha256": "12d899abea6962b4778f907d591f78469ab2113b00da60a7a0166373de986ffd",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2022_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20220101&toDate=20221231&page=1&size=100",
+          "captured_at": "2026-11-28T03:30:04.289998+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70026,
+          "sha256": "59549820d529b01d0aa617a6df48013f27a026d69be1a8322dd44d7e182815af",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2022_p02",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20220101&toDate=20221231&page=2&size=100",
+          "captured_at": "2026-11-28T03:30:09.690750+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 1480,
+          "sha256": "b4c0cc42d6f2fb8b0722f3b0404a8946fa52ee491c63ddd949b06b5dd4e44434",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:30:15.177672+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70163,
+          "sha256": "fd139f467bfea84d59e4d88da67eed98f26a7a9bc11b97f19bb4a0372adec262",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2023_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20230101&toDate=20231231&page=1&size=100",
+          "captured_at": "2026-11-28T03:30:20.615704+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 48669,
+          "sha256": "5fd4d6ec17cc670d5ec03b5fd59e0eb087778b603f1e328f8f9f4ca11db2e979",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2025_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20250101&toDate=20251231&page=0&size=100",
+          "captured_at": "2026-11-28T03:30:26.097982+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 77108,
+          "sha256": "6e4ff8602a585f4b7a0bfd562fd6a235d5f7cd1975c44f7baedc27c69d1ad9ae",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2025_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20250101&toDate=20251231&page=1&size=100",
+          "captured_at": "2026-11-28T03:30:31.651562+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 65626,
+          "sha256": "8d9a24a84f5bc4d1adeed2d686ad1ee6c46f64ea6257cbe237573f0d8f19b8a0",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:30:37.134825+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 77575,
+          "sha256": "567c4cbfd33bd1e0f2ea50fc9bb65eb6ae8f6080220210e576e3e3a9fc54dfe7",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_TCB_2026_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=TCB&fromDate=20260101&toDate=20261231&page=1&size=100",
+          "captured_at": "2026-11-28T03:30:42.821574+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 26960,
+          "sha256": "60892a3c9a23c5ea59d2f145e7d0503186a891b06d734de4a7312195ca00903d",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VCB_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VCB&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:30:48.288902+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 49008,
+          "sha256": "fba952ae50fdea3c2d41d14e271b57483f341c4c231ced9c7819d419e98d3dbc",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VCB_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VCB&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:30:53.731287+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 60756,
+          "sha256": "d8078efde2fae107b72bb8494e9c8609c25651bb84ddbd2866dcdc84fb0497eb",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VCB_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VCB&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:30:59.242549+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 42409,
+          "sha256": "cce55ca4ef4f626b1197973e26ed7daa60e5a2176c00e55b41de7212e0763926",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VNM_2022_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VNM&fromDate=20220101&toDate=20221231&page=0&size=100",
+          "captured_at": "2026-11-28T03:31:04.648988+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70456,
+          "sha256": "37d9e5016e774ce202c1c2ec5770cb8519d1622e7292c36325a86ee1896bf038",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VNM_2022_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VNM&fromDate=20220101&toDate=20221231&page=1&size=100",
+          "captured_at": "2026-11-28T03:31:10.119135+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 18201,
+          "sha256": "fb4eea8b459ab47fb212941aa52e28b6b8a9470f265371c510e9b81183339566",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VNM_2023_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VNM&fromDate=20230101&toDate=20231231&page=0&size=100",
+          "captured_at": "2026-11-28T03:31:15.486414+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 70646,
+          "sha256": "a5a8a3e23dbaa196dc7d7499e8b4ebf5d5050f26863ffb9a71555920f03eb862",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VNM_2023_p01",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VNM&fromDate=20230101&toDate=20231231&page=1&size=100",
+          "captured_at": "2026-11-28T03:31:20.974363+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 29146,
+          "sha256": "0f7325ab4308eaef71eb90acfc5d1ad06c3323cc64434f52b91d390eaa293ed8",
+          "automatic_retries": 0
+        },
+        {
+          "id": "news_VNM_2026_p00",
+          "url": "https://iq.vietcap.com.vn/api/iq-insight-service/v1/news?ticker=VNM&fromDate=20260101&toDate=20261231&page=0&size=100",
+          "captured_at": "2026-11-28T03:31:26.373871+00:00",
+          "status": "captured",
+          "http_status": 200,
+          "bytes": 35840,
+          "sha256": "c7edc1bdcf3be17cbe55ebaabf8424e118defc2e3a9829567721412e9f9d09f6",
+          "automatic_retries": 0
+        }
+      ]
     }
   ],
   "registry_file_sha256": {
     "targets.json": "5b683cc673d0b460a664ecf442cc7dddbde09000e9d8d93bbc60dd85872fef01",
-    "news_items.json": "f16481915b09364c0fb02b4173ebde05c71d6ff72fc3aa982fc3e87712225980",
+    "news_items.json": "aec756d8bb887d80162b14ac978b0784e83ed4e85228837de2e1e9771d007ac9",
     "listing_dates.json": "b807f88274c7d7bd22fed50d389d025f519a89cc79d32ddfebd9a9bc954fe1c4",
-    "source_provenance.json": "9144e580d2e2005ce894565ebda048175ca69788602906ddc9e1cd5b85fa4b09",
-    "evidence.json": "1f36843c59923fb071d9357c38bdb0a07e08ab9ef4bdc916a1ac3078ab8ad1cd",
-    "summary.json": "7cd0446cf42349d56fc1b2aa3cf1811a0b4f6e2c1ad5bd9d34e11f2e6e4bcadb"
+    "source_provenance.json": "9863c3545ba07537ab2ea69d33d216d1f3cc4b30670e7a34bf241a9c46aa6a1c",
+    "evidence.json": "05e3f9ce914d8c244c87146a3d999919de24abeba51c32cc6b49440f16da17d1",
+    "summary.json": "f4cd5aa815b1630ffbf62a02061703d260515a878bbcf1f8a28ab9d8c097ef45"
   },
   "redistributed": false,
   "note": "news pages, listing pages and evidence rows stay in outputs/; this file pins them by hash"

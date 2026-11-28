@@ -101,46 +101,53 @@ Một nhóm tin thiếu trang không gây rò rỉ: trang bị thiếu chỉ có
 tin muộn đi hoặc mất hẳn, không làm tài liệu khả dụng sớm hơn. Mỗi dòng ghi
 `news_feed_complete` để báo năm tin liên quan đã đủ hay chưa.
 
-### Kết quả hiện tại (registry `20261128T024314Z-bdc5ba87`)
+### Kết quả (registry `20261128T033146Z-0de718bd`)
+
+Hai run được ghép theo thứ tự. Run `020244Z` thu được 48/89 nguồn vì timeout 25 giây.
+Run bổ sung `032549Z` có giãn cách 5 giây và timeout 90 giây, thu được 63/63 nguồn. Luồng
+tin đủ cả 65/65 nhóm mã-năm.
 
 | Chỉ số | Giá trị |
 |---|---:|
-| Phiên bản có bằng chứng / tổng | 133 / 181 |
-| Chỉ có ngày trên trang doanh nghiệp | 115 |
-| Chỉ có tin Vietcap | 14 |
-| Có cả hai lớp (Vietcap muộn hơn 1 ngày ở cả 4) | 4 |
-| Cảnh báo file đã thay | 10 |
-| Nhóm mã-năm tin: đủ / thiếu trang / chưa có | 24 / 7 / 34 |
+| Phiên bản có bằng chứng / tổng | 152 / 181 |
+| Chỉ có ngày trên trang doanh nghiệp | 103 |
+| Chỉ có tin Vietcap | 33 |
+| Có cả hai lớp | 16 |
+| Cảnh báo file đã thay | 12 |
 
-Kiểm tra chéo với ngày trong tên file: ngày trên trang doanh nghiệp trùng tên file ở 48
-trường hợp, lệch đúng 1 ngày ở 6 trường hợp. BCTC quý của HPG, PNJ và TCB có nhiều
-bằng chứng nhất. BCTC năm và bán niên của TCB không ghi "phát hành ngày" nên còn bị
-cách ly. Đã có bằng chứng cho báo cáo thường niên của BID 2024, DPM 2023, GAS 2023–2025,
-HPG 2022–2025, MWG 2024, PNJ 2022–2025, REE 2022–2023, SSI 2022 và 2024, TCB 2023, VCB
-2024, VNM 2023–2024. ACB và FPT chưa có báo cáo thường niên nào được chứng minh, vì
-các năm tin tương ứng chưa thu được.
+Ở 16 tài liệu có cả hai lớp, 4 trùng ngày và 13 lệch không quá 1 ngày. Tin Vietcap muộn
+hơn ở 12 trường hợp, không lần nào sớm hơn. Lệch lớn nhất là 5 ngày, ở BCTC bán niên 2025
+của HPG: tin khớp là bản giải trình nộp sau BCTC, và quy tắc chọn ngày muộn nhất nên mốc
+chỉ bị đẩy về sau. Ngày trên trang doanh nghiệp trùng ngày trong tên file ở 48 trường
+hợp và lệch 1 ngày ở 6 trường hợp.
+
+29 phiên bản còn bị cách ly:
+- 26 BCTC năm và bán niên của TCB không in "phát hành ngày".
+- Báo cáo thường niên tiếng Anh 2024 của FPT.
+- BCTC quý 4/2024 của FPT.
+- BCTC riêng bán niên 2024 của HPG.
+
+Báo cáo thường niên có bằng chứng: ACB 2024; BID 2024; DPM, FPT, GAS, HPG, PNJ, REE, TCB và
+VNM 2022–2025; MWG và SSI 2022–2024; VCB 2024.
 
 Áp vào 390 mẫu khung (chỉ dùng ngày khả dụng, không dùng nhãn):
 
-| Tập | Mẫu | Có ít nhất một báo cáo qua cổng | Có báo cáo thường niên qua cổng |
-|---|---:|---:|---:|
-| Phát triển | 156 | 66 | 57 |
-| Validation | 78 | 48 | 48 |
-| Test | 156 | 123 | 123 |
+| Tập | Mẫu | Có báo cáo thường niên qua cổng |
+|---|---:|---:|
+| Phát triển | 156 | 115 |
+| Validation | 78 | 60 |
+| Test | 156 | 148 |
 
-Ở tập test, các mẫu còn thiếu báo cáo thường niên thuộc ACB, BID, FPT, MWG và VCB.
-Registry này an toàn để dùng nhưng chưa đủ. Cần một lần thu bổ sung khi Vietcap mở
-lại. Các báo cáo thường niên ngân hàng tải bổ sung (mục dưới) chưa có trong 181 phiên bản
-này.
+Các mẫu còn thiếu thuộc ACB, BID và VCB, cộng REE ở tập phát triển (vì file báo cáo
+thường niên 2022 đã bị thay). Báo cáo thường niên ngân hàng tải bổ sung (mục dưới) chưa có
+trong 181 phiên bản này.
 
 Lịch sử run được giữ đủ:
 - `015356Z`: bộ đọc từ chối các tin gắn mã khác.
-- `020244Z`: 48/89 nguồn, timeout ở mức 25 giây.
 - `022048Z`: dừng tay sau khi gặp 418.
 - `022352Z`, `024213Z`: có giãn cách nhưng bị 418 ngay từ request đầu.
 
-Registry `022612Z` dựng trước khi code capture hash chính nó từ đầu run; nó có cùng
-các dòng bằng chứng và được giữ như bản bị thay thế.
+Hai registry thiếu tin là `022612Z` và `024314Z`; chúng được giữ như bản bị thay thế.
 
 ## Bổ sung báo cáo thường niên ngân hàng
 
@@ -175,5 +182,5 @@ v1.0 đã ghim.
 - Luồng Vietcap là bên chuyển tiếp công bố thông tin. Ngày trên trang doanh nghiệp là
   khai báo của chính doanh nghiệp. Việc file bị thay chỉ suy được từ ngày trong đường
   dẫn, nên không loại trừ được khi đường dẫn không mang ngày.
-- Độ phủ ngày công bố còn thiếu (34 nhóm tin chưa có). Tài liệu thiếu bằng chứng bị cách
-  ly chứ không được đoán ngày.
+- Tài liệu thiếu bằng chứng (29/181, cùng 27 phiên bản ngân hàng bổ sung chưa gán ngày)
+  bị cách ly chứ không được đoán ngày.

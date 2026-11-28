@@ -504,8 +504,8 @@ tăng từ 8 lên 23/43 tài liệu, nhóm mã giữ lại chỉ từ 6 lên 9/3
 nào sai. Xem [tài liệu 60](docs/research/60-statement-resolver-v02.md).
 
 Dữ liệu cho protocol cuối (`final-market`, `publication-evidence`): 768 phiên giá
-một vendor, 73 ngày GDKHQ, 379/390 mẫu có nhãn 5 phiên; 133/181 phiên bản báo cáo có
-bằng chứng ngày công bố, phần còn lại bị cách ly vì luồng tin chưa thu đủ; 27 phiên bản
+một vendor, 73 ngày GDKHQ, 379/390 mẫu có nhãn 5 phiên; 152/181 phiên bản báo cáo có
+bằng chứng ngày công bố, phần còn lại bị cách ly; 27 phiên bản
 báo cáo thường niên FY2022–FY2023 của ACB/BIDV đã được bổ sung vào corpus. Xem [tài liệu 62](docs/research/62-final-market-and-publication-evidence.md).
 
 ### Backtest giả lập
