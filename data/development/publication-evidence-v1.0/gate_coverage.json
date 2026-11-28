@@ -1,0 +1,64 @@
+{
+  "panel_run": "20261128T014348Z-3e4cfecd",
+  "registry_run": "20261128T024314Z-bdc5ba87",
+  "by_split": {
+    "development": {
+      "samples": 156,
+      "with_any_report": 66,
+      "with_annual_report": 57
+    },
+    "test": {
+      "samples": 156,
+      "with_any_report": 123,
+      "with_annual_report": 123
+    },
+    "validation": {
+      "samples": 78,
+      "with_any_report": 48,
+      "with_annual_report": 48
+    }
+  },
+  "newest_annual_report_lag_years": {
+    "development": {
+      "fy_lag_1": 40,
+      "fy_lag_2": 17
+    },
+    "test": {
+      "fy_lag_1": 74,
+      "fy_lag_2": 43,
+      "fy_lag_3": 6
+    },
+    "validation": {
+      "fy_lag_1": 36,
+      "fy_lag_2": 12
+    }
+  },
+  "tickers_with_samples_lacking_annual_report": {
+    "development": [
+      "ACB",
+      "BID",
+      "DPM",
+      "FPT",
+      "GAS",
+      "MWG",
+      "REE",
+      "TCB",
+      "VCB",
+      "VNM"
+    ],
+    "test": [
+      "ACB",
+      "BID",
+      "FPT",
+      "MWG",
+      "VCB"
+    ],
+    "validation": [
+      "ACB",
+      "BID",
+      "FPT",
+      "MWG",
+      "VCB"
+    ]
+  }
+}

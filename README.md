@@ -290,6 +290,10 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 statement-probe --replay outputs/statement-probes/<run-id>` | Tính lại mẫu, trang, dòng và đẳng thức từ PDF gốc/catalog đã ghim |
 | `.\run.ps1 statement-probe-v02 --build` | Quy tắc v0.2 đã khóa trên cùng mẫu, báo cáo riêng nhóm phát triển, nhóm mã giữ lại và hồi quy 2024; không gọi model |
 | `.\run.ps1 statement-probe-v02 --replay outputs/statement-probes-v02/<run-id>` | Tính lại toàn bộ từ PDF gốc/catalog và so với run v0.1 đã niêm phong |
+| `.\run.ps1 final-market --capture` | Thu nguyên byte giá VNDIRECT 13 mã + VNINDEX và sự kiện quyền Vietcap cho protocol v1.0; một GET/nguồn, không retry |
+| `.\run.ps1 final-market --build <capture-run-id>` | Dựng lịch phiên, ngày GDKHQ (hợp ba nhân chứng) và nhãn 5 phiên cho 390 mẫu khung từ capture đã niêm phong |
+| `.\run.ps1 publication-evidence --capture` | Thu tin công bố Vietcap và trang danh sách của HPG/PNJ/TCB làm bằng chứng ngày công bố |
+| `.\run.ps1 publication-evidence --build <capture-run-id>` | Ghép bằng chứng với từng phiên bản báo cáo trong corpus; khả dụng từ ngày kế tiếp hoặc cách ly |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |
@@ -498,6 +502,10 @@ Bản v0.2 (`statement-probe-v02`) sửa lỗi đơn vị “động/đồng”,
 Năm nay”, nhãn tổng phụ lệch dòng và công thức in mở rộng mẫu. Nhóm phát triển
 tăng từ 8 lên 23/43 tài liệu, nhóm mã giữ lại chỉ từ 6 lên 9/32; không đẳng thức
 nào sai. Xem [tài liệu 60](docs/research/60-statement-resolver-v02.md).
+
+Dữ liệu cho protocol cuối (`final-market`, `publication-evidence`): 768 phiên giá
+một vendor, 73 ngày GDKHQ, 379/390 mẫu có nhãn 5 phiên; 133/181 phiên bản báo cáo có
+bằng chứng ngày công bố, phần còn lại bị cách ly vì luồng tin chưa thu đủ. Xem [tài liệu 62](docs/research/62-final-market-and-publication-evidence.md).
 
 ### Backtest giả lập
 

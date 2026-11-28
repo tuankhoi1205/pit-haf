@@ -1,0 +1,151 @@
+{
+  "protocol": "final_market_panel_v1.0",
+  "calendar_sessions": 768,
+  "calendar_first": "2023-01-03",
+  "calendar_last": "2026-01-30",
+  "months_without_sessions": [],
+  "coverage": {
+    "ACB": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "BID": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "DPM": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "FPT": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "GAS": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "HPG": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "MWG": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "PNJ": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "REE": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "SSI": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "TCB": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "VCB": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": []
+    },
+    "VNM": {
+      "sessions": 768,
+      "missing_index_sessions": [],
+      "outside_index_calendar": [],
+      "quarantined": [
+        "2025-05-13"
+      ]
+    }
+  },
+  "events": {
+    "ACB": 6,
+    "BID": 5,
+    "DPM": 5,
+    "FPT": 15,
+    "GAS": 7,
+    "HPG": 2,
+    "MWG": 4,
+    "PNJ": 11,
+    "REE": 6,
+    "SSI": 10,
+    "TCB": 6,
+    "VCB": 3,
+    "VNM": 10
+  },
+  "ex_dates": {
+    "ACB": 3,
+    "BID": 4,
+    "DPM": 5,
+    "FPT": 10,
+    "GAS": 4,
+    "HPG": 2,
+    "MWG": 4,
+    "PNJ": 11,
+    "REE": 6,
+    "SSI": 8,
+    "TCB": 6,
+    "VCB": 3,
+    "VNM": 7
+  },
+  "ex_date_witness_patterns": {
+    "reference_price_differs_from_previous_close+vendor_adjustment_factor_change+vietcap_exright_date": 56,
+    "vendor_adjustment_factor_change+vietcap_exright_date": 2,
+    "vietcap_exright_date": 15
+  },
+  "samples": 390,
+  "label_status_by_split": {
+    "development": {
+      "available": 154,
+      "corporate_action_ex_date_in_window": 2
+    },
+    "test": {
+      "available": 149,
+      "corporate_action_ex_date_in_window": 7
+    },
+    "validation": {
+      "available": 76,
+      "corporate_action_ex_date_in_window": 2
+    }
+  },
+  "direction_counts_non_test": {
+    "development": {
+      "available": 154,
+      "up": 102
+    },
+    "validation": {
+      "available": 76,
+      "up": 17
+    }
+  },
+  "test_direction_counts": "not computed in the summary; test outcomes are read only by the locked evaluator",
+  "research_result": false
+}

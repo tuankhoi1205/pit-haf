@@ -82,6 +82,26 @@ và tồn kho. Kịch bản tự tạo có giá trị kiểm chứng phần mề
 đo chất lượng dự báo tài chính. Bản thảo này không báo lợi nhuận thực
 nghiệm thị trường hoặc tuyên bố năm baseline đã hoàn thành.
 
+### 3.2.4. Dữ liệu cho thực nghiệm cuối
+
+Protocol v1.0 cần bốn đầu vào, và cả bốn được thu bằng một GET cho mỗi nguồn, lưu
+nguyên byte, niêm phong và dựng lại được (tài liệu nghiên cứu 62):
+
+- **Giá:** bảng giá một vendor (VNDIRECT) cho 13 mã và VNINDEX, 768 phiên từ 01/2023
+  đến 01/2026, đủ phiên cho cả 13 mã.
+- **Ngày giao dịch không hưởng quyền:** hợp của ba nhân chứng là sự kiện Vietcap, giá
+  tham chiếu và hệ số điều chỉnh, tổng cộng 73 ngày.
+- **Nhãn 5 phiên:** 379/390 mẫu khung có nhãn; 11 mẫu bị bỏ vì có ngày GDKHQ trong cửa
+  sổ.
+- **Ngày công bố có bằng chứng:** hiện có cho 133/181 phiên bản báo cáo trong universe;
+  phần còn lại bị cách ly vì luồng tin công bố chưa thu đủ.
+
+Mốc khả dụng của một báo cáo lấy ngày muộn nhất trong các nhân chứng (luồng công bố
+thông tin của công ty chứng khoán, ngày trên trang danh sách của doanh nghiệp), cộng
+một ngày. Nếu đường dẫn file cho thấy bản đang giữ được tải lên sau đó, mốc lùi tiếp
+tới ngày tải lên. Tài liệu không có nhân chứng vẫn bị cách ly. Nhãn hướng của tập test
+không được tóm tắt trước khi các nhánh được khóa.
+
 ## 3.3. Phiên bản, thời điểm và quyền dùng bằng chứng
 
 ### 3.3.1. Định danh tài liệu
@@ -106,7 +126,9 @@ tải về và HTTP Last-Modified cần được phân biệt trong provenance.
 
 Chế độ hiện tại phục vụ khảo sát các nguồn đang có. Chế độ strict yêu
 cầu điều kiện thời gian/phiên bản chặt hơn và chặn nguồn thiếu proof.
-Với corpus đang khảo sát, cohort PiT strict vẫn bằng 0; kết quả rỗng
+Với corpus đang khảo sát trước protocol cuối, cohort PiT strict vẫn bằng 0. Registry
+ngày công bố v1.0 (mục 3.2.4) là đầu vào để mở cohort này, nhưng gateway chưa được nối
+với registry đó. Kết quả rỗng
 được giữ trong mẫu số và có lý do, không tự đổi sang chế độ hiện tại
 để tạo một câu trả lời trông đầy đủ.
 

@@ -1,0 +1,41 @@
+{
+  "protocol": "publication_evidence_capture_v1.0",
+  "final_protocol": "pit_haf_final_protocol_v1.0",
+  "corpus_registry": "data/corpus/v0.5/registry_index.jsonl.gz",
+  "corpus_registry_sha256": "fb2816ad0d6d5eabd4c59d49bfcfce7949db76eba247c3e050003cde57ffffd1",
+  "tickers": ["ACB", "BID", "DPM", "FPT", "GAS", "HPG", "MWG", "PNJ", "REE", "SSI", "TCB", "VCB", "VNM"],
+  "document_types": ["annual_report", "financial_statement"],
+  "first_period_year": 2022,
+  "last_period_year": 2025,
+  "news_years": [2022, 2023, 2024, 2025, 2026],
+  "news_page_size": 100,
+  "max_news_pages": 10,
+  "listing_pages": [
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh?page=2",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh?page=3",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh?page=4",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh?page=5",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh?page=6",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh?page=7",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh?page=8",
+    "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-thuong-nien",
+    "https://www.pnj.com.vn/quan-he-co-dong/bao-cao-tai-chinh/",
+    "https://www.pnj.com.vn/quan-he-co-dong/bao-cao-thuong-nien/",
+    "https://techcombank.com/graphql/execute.json/techcombank/viewDocumentList%3BcfPath%3D/content/dam/techcombank/master-data/vi/list-view-document/bao-cao-tai-chinh-vas/",
+    "https://techcombank.com/graphql/execute.json/techcombank/viewDocumentList%3BcfPath%3D/content/dam/techcombank/master-data/vi/list-view-document/bao-cao-thuong-nien/"
+  ],
+  "listing_rules": {
+    "www.hoaphat.com.vn": "item_link_then_time_cell",
+    "www.pnj.com.vn": "inline_parenthesized_date_before_link",
+    "techcombank.com": "category_title_issue_date"
+  },
+  "plausible_days_after_period_end": [1, 400],
+  "combination": "latest_accepted_witness_date",
+  "available_at": "00:00 +07:00 on the calendar day after the combined date",
+  "evidence_classes": {
+    "broker_disclosure_feed": "Vietcap IQ company news item whose title names the document; provider timestamp kept as a claim",
+    "issuer_listing_date": "date printed next to the exact document link on the issuer listing captured now"
+  },
+  "protocol_note": "final protocol v1.0 names issuer or exchange listings; the broker feed relays exchange disclosures and is reported as its own evidence class, never merged silently"
+}

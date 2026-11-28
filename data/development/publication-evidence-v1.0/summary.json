@@ -1,0 +1,179 @@
+{
+  "protocol": "publication_evidence_v1.0",
+  "documents": 181,
+  "statuses": {
+    "evidenced": 133,
+    "quarantined_without_accepted_witness": 48
+  },
+  "witness_patterns": {
+    "broker_disclosure_feed": 14,
+    "broker_disclosure_feed+issuer_listing_date": 4,
+    "issuer_listing_date": 115,
+    "none": 48
+  },
+  "byte_revision_warnings": 10,
+  "rows_with_incomplete_feed_years": 174,
+  "news_coverage": {
+    "complete": 24,
+    "missing": 34,
+    "partial": 7
+  },
+  "news_groups_not_complete": [
+    "news_ACB_2025",
+    "news_BID_2022",
+    "news_BID_2023",
+    "news_BID_2025",
+    "news_BID_2026",
+    "news_DPM_2023",
+    "news_DPM_2025",
+    "news_DPM_2026",
+    "news_FPT_2022",
+    "news_FPT_2023",
+    "news_FPT_2024",
+    "news_FPT_2025",
+    "news_FPT_2026",
+    "news_GAS_2022",
+    "news_GAS_2023",
+    "news_HPG_2022",
+    "news_HPG_2023",
+    "news_HPG_2024",
+    "news_HPG_2025",
+    "news_HPG_2026",
+    "news_MWG_2022",
+    "news_MWG_2023",
+    "news_MWG_2024",
+    "news_MWG_2026",
+    "news_PNJ_2022",
+    "news_PNJ_2024",
+    "news_PNJ_2025",
+    "news_REE_2025",
+    "news_REE_2026",
+    "news_SSI_2024",
+    "news_SSI_2025",
+    "news_TCB_2022",
+    "news_TCB_2023",
+    "news_TCB_2025",
+    "news_TCB_2026",
+    "news_VCB_2022",
+    "news_VCB_2023",
+    "news_VCB_2026",
+    "news_VNM_2022",
+    "news_VNM_2023",
+    "news_VNM_2026"
+  ],
+  "by_ticker": {
+    "ACB": {
+      "annual_report:quarantined_without_accepted_witness": 1
+    },
+    "BID": {
+      "annual_report:evidenced": 1
+    },
+    "DPM": {
+      "annual_report:evidenced": 1,
+      "annual_report:quarantined_without_accepted_witness": 3
+    },
+    "FPT": {
+      "annual_report:quarantined_without_accepted_witness": 5,
+      "financial_statement:quarantined_without_accepted_witness": 1
+    },
+    "GAS": {
+      "annual_report:evidenced": 3,
+      "annual_report:quarantined_without_accepted_witness": 1
+    },
+    "HPG": {
+      "annual_report:evidenced": 4,
+      "financial_statement:evidenced": 43,
+      "financial_statement:quarantined_without_accepted_witness": 1
+    },
+    "MWG": {
+      "annual_report:evidenced": 1,
+      "annual_report:quarantined_without_accepted_witness": 2
+    },
+    "PNJ": {
+      "annual_report:evidenced": 4,
+      "financial_statement:evidenced": 46
+    },
+    "REE": {
+      "annual_report:evidenced": 2,
+      "annual_report:quarantined_without_accepted_witness": 2
+    },
+    "SSI": {
+      "annual_report:evidenced": 2,
+      "annual_report:quarantined_without_accepted_witness": 1
+    },
+    "TCB": {
+      "annual_report:evidenced": 1,
+      "annual_report:quarantined_without_accepted_witness": 3,
+      "financial_statement:evidenced": 22,
+      "financial_statement:quarantined_without_accepted_witness": 26
+    },
+    "VCB": {
+      "annual_report:evidenced": 1
+    },
+    "VNM": {
+      "annual_report:evidenced": 2,
+      "annual_report:quarantined_without_accepted_witness": 2
+    }
+  },
+  "annual_reports": {
+    "ACB": [],
+    "BID": [
+      "2024"
+    ],
+    "DPM": [
+      "2023"
+    ],
+    "FPT": [],
+    "GAS": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "HPG": [
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "MWG": [
+      "2024"
+    ],
+    "PNJ": [
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "REE": [
+      "2022",
+      "2023"
+    ],
+    "SSI": [
+      "2022",
+      "2024"
+    ],
+    "TCB": [
+      "2023"
+    ],
+    "VCB": [
+      "2024"
+    ],
+    "VNM": [
+      "2023",
+      "2024"
+    ]
+  },
+  "agreement": {
+    "documents_with_both": 4,
+    "same_day": 0,
+    "within_one_day": 4,
+    "feed_later": 4,
+    "feed_earlier": 0,
+    "max_abs_gap_days": 1
+  },
+  "news_items": 2639,
+  "listing_rows": 290,
+  "listing_pages_not_captured": [],
+  "rejected_witnesses": 0,
+  "research_result": false
+}

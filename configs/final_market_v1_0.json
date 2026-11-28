@@ -1,0 +1,16 @@
+{
+  "protocol": "final_market_capture_v1.0",
+  "final_protocol": "pit_haf_final_protocol_v1.0",
+  "start": "2023-01-01",
+  "end": "2026-01-31",
+  "window_note": "starts before 2023-06 so the first July 2023 decisions have 60 prior sessions for price features; ends after the last December 2025 label window",
+  "tickers": ["ACB", "BID", "DPM", "FPT", "GAS", "HPG", "MWG", "PNJ", "REE", "SSI", "TCB", "VCB", "VNM"],
+  "index": "VNINDEX",
+  "price_vendor": "VNDIRECT",
+  "event_vendor": "Vietcap",
+  "page_size": 1000,
+  "adjustment_factor_tolerance": "0.001",
+  "quarantine_when": ["ohlc_order_invalid", "non_positive_price", "zero_matched_volume"],
+  "ex_date_witnesses": ["vietcap_exright_date", "reference_price_differs_from_previous_close", "vendor_adjustment_factor_change"],
+  "ex_date_rule": "a session named by any witness counts as an ex-date; disagreements are kept and reported, never resolved by choosing one source"
+}
