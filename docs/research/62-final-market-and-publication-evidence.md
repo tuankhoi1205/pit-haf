@@ -168,10 +168,45 @@ API của ACB trả về `created_at` và `updated_at` cho từng file. Các ch�
 ngày 20/04/2023 nhưng cập nhật ngày 12/01/2024. Bản FY2023 đã ký được tạo và chưa sửa từ
 27/03/2024. Các chương FY2023 được cập nhật từ 04/04/2024 tới 26/02/2025. Theo quy tắc cảnh
 báo file đã thay, mốc khả dụng phải chờ tới ngày cập nhật. Vietcombank không còn đăng hai
-năm này trên trang IR, và không lấy từ trang bên thứ ba. Mốc khả dụng của 27 phiên bản sẽ
-được gán ở lần dựng bằng chứng ngày công bố tiếp theo. Lần đó cần quy tắc cho ngày CMS của
-ACB và trang danh sách của BIDV, nên phải là module có phiên bản mới, không sửa module
-v1.0 đã ghim.
+năm này trên trang IR, và không lấy từ trang bên thứ ba. Mốc khả dụng của 27 phiên bản được gán ở
+v1.1 (mục dưới).
+
+## Bằng chứng ngày công bố v1.1
+
+```powershell
+.\run.ps1 publication-evidence-v11 --capture
+.\run.ps1 publication-evidence-v11 --build <capture-run-id>
+.\run.ps1 publication-evidence-v11 --replay outputs/publication-evidence-v11/<run-id>
+```
+
+v1.1 là module có phiên bản mới; v1.0 giữ nguyên hash. v1.1 đọc hai run thu v1.0 qua code
+v1.0, cùng một run thu mới gồm 4 trang API bài viết của ACB và trang danh sách báo cáo của
+BIDV. Danh sách đích lấy từ hai registry đã ghim: v0.5 và corpus bổ sung, tổng 208 phiên bản.
+
+| Lớp bằng chứng mới | Quy tắc |
+|---|---|
+| Bản ghi CMS của ACB | Bản ghi API của đúng file: `created_at` (UTC, quy về ngày +07:00) là nhân chứng công bố; `updated_at` muộn hơn là cận file đã thay |
+| Ngày trên danh sách BIDV | `publishdate` của mục nhúng trong trang báo cáo, gắn vào đúng file hoặc trang chi tiết chứa tài liệu |
+
+Kết quả registry `20261128T040353Z-865e34d4`: **179/208** phiên bản có bằng chứng, gồm cả
+27/27 phiên bản bổ sung. 181 dòng v0.5 giống hệt v1.0. Riêng BIDV 2024 có thêm ngày trên
+danh sách (18/04/2025), nhưng mốc khả dụng không đổi vì tin Vietcap ra muộn hơn (21/04).
+23 file ACB có bản ghi CMS được cập nhật sau khi tạo, nên mốc khả dụng chờ tới ngày cập
+nhật:
+- Các chương FY2022: từ 13/01/2024.
+- Phần lớn các chương FY2023: từ 25/05/2024.
+- Bản FY2023 đầy đủ đã ký (scan): từ 29/03/2024.
+
+BIDV FY2022 khả dụng từ 21/04/2023, FY2023 từ 01/05/2024.
+
+| Tập | Mẫu | Có báo cáo thường niên qua cổng (v1.0 → v1.1) |
+|---|---:|---:|
+| Phát triển | 156 | 115 → 133 |
+| Validation | 78 | 60 → 72 |
+| Test | 156 | 148 → 153 |
+
+Ở tập test chỉ còn thiếu VCB, ở các tháng trước khi có báo cáo FY2024 (18/04/2025). Ở tập
+phát triển còn thiếu ACB (07–12/2023, do chương FY2022 bị cập nhật 12/01/2024), REE và VCB.
 
 ## Giới hạn
 

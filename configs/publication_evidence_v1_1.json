@@ -1,0 +1,28 @@
+{
+  "protocol": "publication_evidence_capture_v1.1",
+  "final_protocol": "pit_haf_final_protocol_v1.0",
+  "base_plan": "configs/publication_evidence_v1_0.json",
+  "base_plan_sha256": "b99df2061c4ee46446855296c5dcf3d495fa5a9ec4e75dfcd8635fbbece2653f",
+  "base_captures": ["20261128T020244Z-28aedef2", "20261128T032549Z-0d5247ae"],
+  "registries": [
+    {"path": "data/corpus/v0.5/registry_index.jsonl.gz", "sha256": "fb2816ad0d6d5eabd4c59d49bfcfce7949db76eba247c3e050003cde57ffffd1"},
+    {"path": "data/corpus/final-supplement-v1.0/registry_index.jsonl.gz", "sha256": "ea920d8ec7febeea25ae7bd812211d0b4eb46092d4660317715c4f6c971c746d"}
+  ],
+  "listing_pages": [
+    "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1100&limit=9&page=1",
+    "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1100&limit=9&page=2",
+    "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1378&limit=9&page=1",
+    "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1378&limit=9&page=2",
+    "https://bidv.com.vn/vn/quan-he-nha-dau-tu/bao-cao-va-tai-lieu/"
+  ],
+  "listing_rules": {
+    "acb.com.vn": "cms_post_created_updated",
+    "bidv.com.vn": "embedded_item_publishdate"
+  },
+  "cms_utc_offset": "+07:00",
+  "evidence_classes": {
+    "issuer_cms_record": "ACB posts API record of the exact file: created_at is a publication witness, a later updated_at is a byte-revision bound",
+    "issuer_listing_date": "BIDV listing item publishdate bound to the exact file link or to the detail page that holds the document"
+  },
+  "inherits": "news feed, HPG/PNJ/TCB listings, rules, plausibility window and combination of v1.0 unchanged; v1.0 captures are read through the v1.0 code"
+}

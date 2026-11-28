@@ -294,6 +294,7 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 final-market --build <capture-run-id>` | Dựng lịch phiên, ngày GDKHQ (hợp ba nhân chứng) và nhãn 5 phiên cho 390 mẫu khung từ capture đã niêm phong |
 | `.\run.ps1 publication-evidence --capture` | Thu tin công bố Vietcap và trang danh sách của HPG/PNJ/TCB làm bằng chứng ngày công bố |
 | `.\run.ps1 publication-evidence --build <capture-run-id>` | Ghép bằng chứng với từng phiên bản báo cáo trong corpus; khả dụng từ ngày kế tiếp hoặc cách ly |
+| `.\run.ps1 publication-evidence-v11 --build <capture-run-id>` | v1.1: thêm bản ghi CMS của ACB, danh sách BIDV và corpus bổ sung ngân hàng; đọc capture v1.0 qua code v1.0 |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |
@@ -505,8 +506,8 @@ nào sai. Xem [tài liệu 60](docs/research/60-statement-resolver-v02.md).
 
 Dữ liệu cho protocol cuối (`final-market`, `publication-evidence`): 768 phiên giá
 một vendor, 73 ngày GDKHQ, 379/390 mẫu có nhãn 5 phiên; 152/181 phiên bản báo cáo có
-bằng chứng ngày công bố, phần còn lại bị cách ly; 27 phiên bản
-báo cáo thường niên FY2022–FY2023 của ACB/BIDV đã được bổ sung vào corpus. Xem [tài liệu 62](docs/research/62-final-market-and-publication-evidence.md).
+bằng chứng ngày công bố; v1.1 bổ sung 27 báo cáo thường niên ACB/BIDV FY2022–FY2023 và
+nâng lên 179/208. Xem [tài liệu 62](docs/research/62-final-market-and-publication-evidence.md).
 
 ### Backtest giả lập
 

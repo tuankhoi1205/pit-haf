@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('test','lint','app','streamlit','frontend-install','frontend-build','frontend-dev','data','pit-demo','doctor','pilot-data','corpus-merge','corpus-coverage','llm-pilot','quote-audit','company-report','development-cases','development-evaluate','retrieval-study','table-evidence','ocr-preview','ocr-numeric-audit','ocr-cell-links','backtest-synthetic','backtest-timed','backtest-corporate','market-snapshot','index-crosscheck','calendar-audit','corporate-actions','event-catalog','price-witness','trade-prices','price-conflicts','price-panel','execution-costs','agent-workflow','scoped-agent-workflow','qualified-agent-workflow','structured-worker','structured-coverage','readable-coverage','qualified-table-coverage','panel-caption-coverage','prepared-cell-selection','cell-order-diagnostic','guarded-cell-review','concept-cell-review','statement-probe','statement-probe-v02','final-market','publication-evidence')]
+  [ValidateSet('test','lint','app','streamlit','frontend-install','frontend-build','frontend-dev','data','pit-demo','doctor','pilot-data','corpus-merge','corpus-coverage','llm-pilot','quote-audit','company-report','development-cases','development-evaluate','retrieval-study','table-evidence','ocr-preview','ocr-numeric-audit','ocr-cell-links','backtest-synthetic','backtest-timed','backtest-corporate','market-snapshot','index-crosscheck','calendar-audit','corporate-actions','event-catalog','price-witness','trade-prices','price-conflicts','price-panel','execution-costs','agent-workflow','scoped-agent-workflow','qualified-agent-workflow','structured-worker','structured-coverage','readable-coverage','qualified-table-coverage','panel-caption-coverage','prepared-cell-selection','cell-order-diagnostic','guarded-cell-review','concept-cell-review','statement-probe','statement-probe-v02','final-market','publication-evidence','publication-evidence-v11')]
   [string]$Task = 'app',
   [Parameter(ValueFromRemainingArguments = $true)]
   [string[]]$TaskArgs
@@ -74,6 +74,7 @@ switch ($Task) {
   'statement-probe-v02' { & $pythonExe -X utf8 -m pit_haf.research.statement_probe_v02 @TaskArgs }
   'final-market' { & $pythonExe -X utf8 -m pit_haf.research.final_market @TaskArgs }
   'publication-evidence' { & $pythonExe -X utf8 -m pit_haf.research.publication_evidence @TaskArgs }
+  'publication-evidence-v11' { & $pythonExe -X utf8 -m pit_haf.research.publication_evidence_v11 @TaskArgs }
   'cell-order-diagnostic' { & $pythonExe -X utf8 -m pit_haf.research.cell_order_diagnostic @TaskArgs }
   'prepared-cell-selection' { & $pythonExe -X utf8 -m pit_haf.research.prepared_cell_selection @TaskArgs }
   'panel-caption-coverage' { & $pythonExe -X utf8 -m pit_haf.research.panel_caption_coverage @TaskArgs }

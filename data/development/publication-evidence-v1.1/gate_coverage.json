@@ -1,0 +1,49 @@
+{
+  "panel_run": "20261128T014348Z-3e4cfecd",
+  "registry_run": "20261128T040353Z-865e34d4",
+  "by_split": {
+    "development": {
+      "samples": 156,
+      "with_any_report": 133,
+      "with_annual_report": 133
+    },
+    "test": {
+      "samples": 156,
+      "with_any_report": 153,
+      "with_annual_report": 153
+    },
+    "validation": {
+      "samples": 78,
+      "with_any_report": 72,
+      "with_annual_report": 72
+    }
+  },
+  "newest_annual_report_lag_years": {
+    "development": {
+      "fy_lag_1": 99,
+      "fy_lag_2": 34
+    },
+    "test": {
+      "fy_lag_1": 121,
+      "fy_lag_2": 29,
+      "fy_lag_3": 3
+    },
+    "validation": {
+      "fy_lag_1": 66,
+      "fy_lag_2": 6
+    }
+  },
+  "tickers_with_samples_lacking_annual_report": {
+    "development": [
+      "ACB",
+      "REE",
+      "VCB"
+    ],
+    "test": [
+      "VCB"
+    ],
+    "validation": [
+      "VCB"
+    ]
+  }
+}

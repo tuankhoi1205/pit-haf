@@ -97,6 +97,8 @@ nguyên byte, niêm phong và dựng lại được (tài liệu nghiên cứu 6
   phần còn lại bị cách ly.
 - **Corpus bổ sung:** 27 phiên bản báo cáo thường niên FY2022–FY2023 của ACB và BIDV, tải
   từ trang doanh nghiệp. Vietcombank không còn đăng hai năm này.
+  Bản v1.1 của bằng chứng ngày công bố dùng thêm bản ghi CMS của ACB và danh sách của BIDV;
+  có 179/208 phiên bản được chứng minh, và 153/156 mẫu test có báo cáo thường niên qua cổng.
 
 Mốc khả dụng của một báo cáo lấy ngày muộn nhất trong các nhân chứng (luồng công bố
 thông tin của công ty chứng khoán, ngày trên trang danh sách của doanh nghiệp), cộng

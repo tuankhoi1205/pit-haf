@@ -1,0 +1,93 @@
+{
+  "release": "publication-evidence-v1.1",
+  "protocol": "publication_evidence_v1.1",
+  "registry_run": "20261128T040353Z-865e34d4",
+  "registry_seal_sha256": "afad324ba33fb582ba9a74bdc88963eabf0778d7ec2bd8d6d691ecf33fd54b52",
+  "plan_sha256": "a137acaa430d992ed4ea39266d61824c5084a85b89900611c033549074e17ee0",
+  "base_captures": [
+    {
+      "run": "20261128T020244Z-28aedef2",
+      "seal_sha256": "e39c9c7854590be93c561c3a4632898cefd94f00f7578365e4a1e9dad23fda89"
+    },
+    {
+      "run": "20261128T032549Z-0d5247ae",
+      "seal_sha256": "be55fa355b0b1333127c990753d8cbd9164e0f6a0cdbdccd14d7e28e89b41c6b"
+    }
+  ],
+  "source_runs": [
+    "20261128T040317Z-7c82a37b"
+  ],
+  "source_seal_sha256": [
+    "e1853f679b29cb5caefaf2736370f2bd2ab44dfed99ecc0b2f1473aefd9de33e"
+  ],
+  "code_hashes": {
+    "code/publication_evidence_v11_data.py": "16f8b9b6ce5a312a95e7c103a8b9ddf1c8ef8b103edabb29a42697826ff78458",
+    "code/publication_evidence_v11.py": "594d5767b045c2ff9ce18b77cc9cfd267512ab0aec75867ee93a24189831a339",
+    "code/publication_evidence_data.py": "dfa556f2043ce2fbb919bb301a055dbe543aea7280be763557cfdf820c20c3e0",
+    "code/publication_evidence.py": "957f04d798c61fbfbc378fcfa541542a44a124c742dc397d06b631ae578499eb"
+  },
+  "capture": {
+    "run": "20261128T040317Z-7c82a37b",
+    "seal_sha256": "e1853f679b29cb5caefaf2736370f2bd2ab44dfed99ecc0b2f1473aefd9de33e",
+    "sources": [
+      {
+        "id": "listing_00",
+        "url": "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1100&limit=9&page=1",
+        "captured_at": "2026-11-28T04:03:17.863796+00:00",
+        "status": "captured",
+        "http_status": 200,
+        "bytes": 12906,
+        "sha256": "cb03f5eace9c202425d2422adbbc3cf236997560c499c7a14ae0007fb8f3dd41",
+        "automatic_retries": 0
+      },
+      {
+        "id": "listing_01",
+        "url": "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1100&limit=9&page=2",
+        "captured_at": "2026-11-28T04:03:23.844403+00:00",
+        "status": "captured",
+        "http_status": 200,
+        "bytes": 4609,
+        "sha256": "7d447cf3e36c36ac5e2a50cf7dfc3043e964165cac45152164fae071b4db7cfb",
+        "automatic_retries": 0
+      },
+      {
+        "id": "listing_02",
+        "url": "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1378&limit=9&page=1",
+        "captured_at": "2026-11-28T04:03:29.598523+00:00",
+        "status": "captured",
+        "http_status": 200,
+        "bytes": 12281,
+        "sha256": "e6e6e0395d2e5f74a84b42bc872e9da86d8cec5d87367951617f5cd29fcd73a8",
+        "automatic_retries": 0
+      },
+      {
+        "id": "listing_03",
+        "url": "https://acb.com.vn/api/front/v1/posts?search[categories.category_id:is]=1378&limit=9&page=2",
+        "captured_at": "2026-11-28T04:03:35.440489+00:00",
+        "status": "captured",
+        "http_status": 200,
+        "bytes": 5478,
+        "sha256": "839360afa45cbe4cbfd591ed692e209b4a6a6d2610957bc9e150e80ee806975b",
+        "automatic_retries": 0
+      },
+      {
+        "id": "listing_04",
+        "url": "https://bidv.com.vn/vn/quan-he-nha-dau-tu/bao-cao-va-tai-lieu/",
+        "captured_at": "2026-11-28T04:03:41.199731+00:00",
+        "status": "captured",
+        "http_status": 200,
+        "bytes": 532559,
+        "sha256": "fea1fe6fdc240aee84dbf91f840ba868fc909cfe70de3d596f74374c714fb02c",
+        "automatic_retries": 0
+      }
+    ]
+  },
+  "registry_file_sha256": {
+    "evidence.json": "8c1eaabb99fc9af1c75b8d27a4e7a85cf710281d4fa7128d643a4b3a734b425e",
+    "new_listing_rows.json": "3eb8ee970aa266f556f72bbfa397b2ab165754f8bc8ea8623f1699166316717d",
+    "source_provenance.json": "86a17c6dc5cf7ccd6948801a5588a6d27ec2949a1db703a5a261939db2e95600",
+    "summary.json": "a7483b625bafad427361dc54a858d0cbc18cb0bca2516a51d1635f12693bf3cd"
+  },
+  "redistributed": false,
+  "note": "listings and evidence rows stay in outputs/; this file pins them by hash"
+}
