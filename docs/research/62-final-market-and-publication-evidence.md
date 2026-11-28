@@ -130,7 +130,8 @@ các năm tin tương ứng chưa thu được.
 
 Ở tập test, các mẫu còn thiếu báo cáo thường niên thuộc ACB, BID, FPT, MWG và VCB.
 Registry này an toàn để dùng nhưng chưa đủ. Cần một lần thu bổ sung khi Vietcap mở
-lại, cộng báo cáo thường niên 2022–2023 của ACB, BID và VCB còn thiếu trong corpus.
+lại. Các báo cáo thường niên ngân hàng tải bổ sung (mục dưới) chưa có trong 181 phiên bản
+này.
 
 Lịch sử run được giữ đủ:
 - `015356Z`: bộ đọc từ chối các tin gắn mã khác.
@@ -140,6 +141,30 @@ Lịch sử run được giữ đủ:
 
 Registry `022612Z` dựng trước khi code capture hash chính nó từ đầu run; nó có cùng
 các dòng bằng chứng và được giữ như bản bị thay thế.
+
+## Bổ sung báo cáo thường niên ngân hàng
+
+Corpus v0.5 thiếu báo cáo thường niên FY2022–FY2023 của ACB, BIDV và Vietcombank. Ngày
+28/11/2026 bổ sung được từ trang của chính doanh nghiệp bằng công cụ thu sẵn có của
+corpus: đọc robots.txt, chỉ tải từ host trong allowlist, ghi cả lỗi, lưu blob theo hash. Có
+27 phiên bản, 891 trang, 776 trang có lớp chữ. Metadata nằm ở
+`data/corpus/final-supplement-v1.0/`, cùng schema với registry v0.5; file PDF không được đưa
+lên repo.
+
+| Doanh nghiệp | FY | Phiên bản |
+|---|---|---|
+| ACB | 2022 | 12 file theo chương (gồm BCTC hợp nhất và riêng) |
+| ACB | 2023 | 1 bản đầy đủ đã ký (scan, không có lớp chữ) và 12 file theo chương |
+| BIDV | 2022, 2023 | Mỗi năm 1 bản đầy đủ |
+
+API của ACB trả về `created_at` và `updated_at` cho từng file. Các chương FY2022 được tạo
+ngày 20/04/2023 nhưng cập nhật ngày 12/01/2024. Bản FY2023 đã ký được tạo và chưa sửa từ
+27/03/2024. Các chương FY2023 được cập nhật từ 04/04/2024 tới 26/02/2025. Theo quy tắc cảnh
+báo file đã thay, mốc khả dụng phải chờ tới ngày cập nhật. Vietcombank không còn đăng hai
+năm này trên trang IR, và không lấy từ trang bên thứ ba. Mốc khả dụng của 27 phiên bản sẽ
+được gán ở lần dựng bằng chứng ngày công bố tiếp theo. Lần đó cần quy tắc cho ngày CMS của
+ACB và trang danh sách của BIDV, nên phải là module có phiên bản mới, không sửa module
+v1.0 đã ghim.
 
 ## Giới hạn
 

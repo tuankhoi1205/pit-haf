@@ -213,3 +213,5 @@ src/pit_haf/research/publication_evidence.py text eol=lf
 tests/test_publication_evidence.py text eol=lf
 data/development/final-market-v1.0/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 data/development/publication-evidence-v1.0/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/release_corpus_supplement.py text eol=lf
+data/corpus/final-supplement-v1.0/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

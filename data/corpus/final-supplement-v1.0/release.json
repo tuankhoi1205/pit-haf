@@ -1,0 +1,17 @@
+{
+  "release_id": "final-protocol-bank-supplement-20261128",
+  "kind": "corpus_supplement_metadata_only",
+  "acquisition_run": "final-banks-20261128b",
+  "acquisition_summary_sha256": "0495604ca042801f33526139421ce6f75fc006903cd76a87205cce65daf2cf32",
+  "acquisition_manifest_hash": "28d422e3e5573ae0d226aecd278f523cd8385d181c1555d6dccfa8c97300ac31",
+  "pages_sha256": "8f8ce721c93f31f83012716d74c2372d761b39ec4b0a07ab2f56ea96bfd3202f",
+  "registry_index_sha256": "ea920d8ec7febeea25ae7bd812211d0b4eb46092d4660317715c4f6c971c746d",
+  "configured_documents": 27,
+  "extracted_versions": 27,
+  "failed": [],
+  "pages": 891,
+  "text_pages": 776,
+  "historical_availability_inferred": false,
+  "raw_redistributed": false,
+  "research_prediction_results": false
+}
