@@ -296,6 +296,10 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 publication-evidence --build <capture-run-id>` | Ghép bằng chứng với từng phiên bản báo cáo trong corpus; khả dụng từ ngày kế tiếp hoặc cách ly |
 | `.\run.ps1 publication-evidence-v11 --build <capture-run-id>` | v1.1: thêm bản ghi CMS của ACB, danh sách BIDV và corpus bổ sung ngân hàng; đọc capture v1.0 qua code v1.0 |
 | `.\run.ps1 publication-evidence-v12 --build` | v1.2: đọc thêm ngày cuối tiêu đề danh sách TCB, dựng lại từ capture đã niêm phong, không gửi request; bản dùng cho run cuối |
+| `.\run.ps1 final-statement-tool --build` | Chạy bộ giải dòng BCTC v0.2 đã đóng băng trên 75 báo cáo năm của universe; không gọi model |
+| `.\run.ps1 final-pipeline --split development --months 2023-07` | Chạy các nhánh Q3/L0/L1/D2/L2/HAF/A5/A7 qua cổng thời gian; lưu nguyên văn mọi phản hồi; tập test bị khóa |
+| `.\run.ps1 final-pipeline --replay outputs/final-runs/<run-id>` | Dựng lại từng mẫu từ dữ liệu đã niêm phong và phản hồi đã lưu, không gọi model |
+| `.\run.ps1 final-evaluation --runs <run-id>[,<run-id>]` | Đọc nhãn, tính chỉ số từng nhánh, Q4 logistic (fit phát triển, ngưỡng validation), bootstrap theo khối tháng và Holm; test cần khóa |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |
@@ -509,6 +513,9 @@ Dữ liệu cho protocol cuối (`final-market`, `publication-evidence`): 768 ph
 một vendor, 73 ngày GDKHQ, 379/390 mẫu có nhãn 5 phiên; 152/181 phiên bản báo cáo có
 bằng chứng ngày công bố; v1.1 bổ sung 27 báo cáo thường niên ACB/BIDV FY2022–FY2023 và
 nâng lên 179/208; v1.2 sửa quy tắc đọc ngày của TCB, còn 205/208. Xem [tài liệu 62](docs/research/62-final-market-and-publication-evidence.md).
+
+Pipeline cuối (`final-pipeline`) chạy các nhánh của protocol qua cổng thời gian, với prompt
+đóng băng và phản hồi model lưu nguyên văn. Xem [tài liệu 63](docs/research/63-final-pipeline.md).
 
 ### Backtest giả lập
 

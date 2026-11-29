@@ -1,0 +1,18 @@
+{
+  "protocol": "final_statement_tool_v1.0",
+  "final_protocol": "pit_haf_final_protocol_v1.0",
+  "resolver_config": "configs/statement_probe_v0_2.json",
+  "resolver_config_sha256": "cc9ecc62a0c4cb258b63a64363f293bff024328b82fe5fcdbd2c874e7bff7036",
+  "catalogs": [
+    {"summary": "outputs/milestone-1/data-pilot/20261018-corpus-v0.5-scale-curated/summary.json", "catalog_sha256": "c241cac5be754270d2f11737cbaf421a961d53f5b47d67075caacc1d82349c4a"},
+    {"summary": "outputs/dataset-expansion/runs/final-banks-20261128b/summary.json", "catalog_sha256": "05d573084e259a927f39e98be4eecb78e8a86ca4b26e67047ff2e26935856619"}
+  ],
+  "tickers": ["ACB", "BID", "DPM", "FPT", "GAS", "HPG", "MWG", "PNJ", "REE", "SSI", "TCB", "VCB", "VNM"],
+  "kinds": ["annual_report", "financial_statement"],
+  "first_year": 2021,
+  "last_year": 2025,
+  "exclude_parent_scope": true,
+  "require_text_layer": true,
+  "use": "the statement-line tool of L2, HAF and A5 reads these lines only for versions the temporal gate admits at the decision time; A7 never reads them",
+  "max_generation_calls": 0
+}

@@ -70,6 +70,7 @@ không phải tuyên bố hệ thống đã hoàn thành hoặc đã có kết q
 | [60 — Bộ giải BCTC v0.2](60-statement-resolver-v02.md) | Parser v0.13, công thức in mở rộng mẫu; nhóm phát triển 8→23/43, nhóm mã giữ lại 6→9/32, 0 đẳng thức sai |
 | [61 — Protocol thực nghiệm cuối v1.0](61-final-experiment-protocol.md) | Mẫu hằng tháng, test 2025, 13 mã, ngày công bố có bằng chứng; ma trận cuối, endpoint và khóa test |
 | [62 — Dữ liệu thực nghiệm cuối](62-final-market-and-publication-evidence.md) | Giá VNDIRECT 768 phiên, GDKHQ hợp ba nhân chứng, 379/390 nhãn; 152/181 báo cáo có bằng chứng ngày công bố (v1.1: 179/208 với corpus bổ sung ACB/BIDV; v1.2: 205/208), cảnh báo file đã thay |
+| [63 — Pipeline thực nghiệm cuối v1.0](63-final-pipeline.md) | Cổng thời gian, BM25 qua cổng, công cụ dòng BCTC 21/75, prompt v1.1, các nhánh L0–HAF/A5/A7/D2, replay |
 
 Tài liệu trong thư mục này là protocol đang phát triển. Ghi chú đọc paper
 03/09/2026 và bản dịch trong `docs/translations/` là tài liệu tham khảo; dữ liệu,

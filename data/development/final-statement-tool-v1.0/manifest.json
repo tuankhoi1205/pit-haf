@@ -1,0 +1,686 @@
+{
+  "release": "final-statement-tool-v1.0",
+  "run": "20261128T101247Z-e492f271",
+  "seal_sha256": "34727396ddc425b16c67d28d9bb730ac2b5f764b9363852b117360fa82c45e78",
+  "plan_sha256": "a928217ea8ca526b6f9b24d9123959655ab9285d74b3e69ba36fdf938fc07462",
+  "catalog_sha256": [
+    "c241cac5be754270d2f11737cbaf421a961d53f5b47d67075caacc1d82349c4a",
+    "05d573084e259a927f39e98be4eecb78e8a86ca4b26e67047ff2e26935856619"
+  ],
+  "code_hashes": {
+    "code/concept_review.py": "44789b2eab23541cae4087ef112886a3642767a850eaad08a46b58f6b45ac201",
+    "code/metric_resolution.py": "c26e6fa455da8cf1da20c31972c894c24460b037740ed33a90a25dbbf9654c4f",
+    "code/financial_concepts.py": "9d4cd442c42f37d4b29b40dcfe766326a8315e564180dde3d06a10975c478638",
+    "code/statement_pages.py": "98a657cb1f199adab90734145c86adb06f523db45fdba5c097584bb5399c20da",
+    "code/tables_v12.py": "0631c5b1becf880ea279ae09a905d7b2fbfe80895152d8cf94a95b8df135c438",
+    "code/tables_v11.py": "e3fa481b556d00022272fe9e7bbab7d2d745c72b66ad39ab0315fadb10304d0d",
+    "code/tables_v10.py": "1d662ca0a0cca52f78421fcc4933f37732fe137bfc27f88f3af001361f3220b3",
+    "code/tables_v09.py": "7bc0ca0528ec9cfa703ea6df4d1ae1c15d4294380536db2a25547f54df053216",
+    "code/tables_v05.py": "a2ccfcb8b64cfe0f6c153eb07ab220992598981f1c2e14a5905f5b8bebf8d12e",
+    "code/tables_v04.py": "7175be30de942011d036a44c98c7e0ee5df13785ef4a7d7caa5347d867b1e382",
+    "code/panel_captions.py": "8a0ee2307a5137bceb3bdcbd3e1193ba832ee34cd5edc987448dd7b2e15d11d5",
+    "code/financial_sections.py": "b916b842ffed8050fcc9cdec416250fa592c8da98c29e0e22a2a19334817dd27",
+    "code/workspace.py": "54e4a6647ec3e060e9163546fc86ef56ad7d57ca92092fc0802c3890795d08fd",
+    "code/catalog.py": "d3e8f35bfad3cb7ce6639a89625e4a86b3db070e141cf19a5c99183a2785033b",
+    "code/snapshots.py": "b4449cd89df3ad22ebe2a0b06c72d7ae0ba3384f3de74c1dfc27e084240cbe56",
+    "code/retrieval_scope.py": "06ecf7f7542a2b19ffc62dc7a0cf99bb161e6cc5b478637fc9f67ee502273ad0",
+    "code/reports.py": "6cd4ec7261b9317a742a3df94174c8f8899a8c2625f406bf52002be9e462d9be",
+    "code/statement_probe.py": "076c53f71a0867e902c901c7e188f87c65b4d78fa63c84b1d56c926c29d2cf73",
+    "code/tables_v13.py": "f3faf486f7ddfd3c73df83b2bd7787eda878a8ad73eab44b31a243260bbeb604",
+    "code/statement_pages_v02.py": "8cb35013f6c41b7a939ee3b537c1b19e1b15b20dacf6878fee0f222bb0a466fd",
+    "code/metric_resolution_v02.py": "b7c070975723077d30839bbc8f844745c9c44824e2a02552df97be0034528008",
+    "code/statement_probe_v02.py": "feb60321b950ca0819d7c8534dc10b1d61133e45838e6510d36b9b399497d688",
+    "code/final_statement_tool.py": "bab20f9de86bbeee17121dcc5707486c31af9953a82fdd3f2007c8df5ba22fbf"
+  },
+  "lines_sha256": "0efdf05875561014441d88d0cba6aaff699a700c8e89cb6ef8a88a0fa4b33c11",
+  "by_ticker": {
+    "ACB": {
+      "no_complete_statement_block": 24
+    },
+    "BID": {
+      "no_complete_statement_block": 3
+    },
+    "DPM": {
+      "no_complete_statement_block": 3,
+      "statement_block_located": 2
+    },
+    "FPT": {
+      "statement_block_located": 3,
+      "no_complete_statement_block": 3
+    },
+    "GAS": {
+      "no_complete_statement_block": 1,
+      "statement_block_located": 2
+    },
+    "HPG": {
+      "statement_block_located": 3,
+      "no_complete_statement_block": 2
+    },
+    "MWG": {
+      "no_complete_statement_block": 1
+    },
+    "PNJ": {
+      "no_complete_statement_block": 4
+    },
+    "REE": {
+      "no_complete_statement_block": 5
+    },
+    "SSI": {
+      "no_complete_statement_block": 4
+    },
+    "TCB": {
+      "no_complete_statement_block": 3,
+      "statement_block_located": 6
+    },
+    "VCB": {
+      "statement_block_located": 1
+    },
+    "VNM": {
+      "statement_block_located": 4,
+      "no_complete_statement_block": 1
+    }
+  },
+  "documents": [
+    {
+      "version_id": "f4b6af1f0fd45f71ccdd5f70958f4a761c634eba247bfbdc688204a47250aef0",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "9e33249772ed7cba285a65b9f176a73a2d58412521fa01b9c356599ccbf2fc00",
+      "ticker": "BID",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "554adb8fbb4f421a3ac397cb917bd524de9fbc219a49764706cdc064294e5a06",
+      "ticker": "DPM",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "930e92efc2ea7f5021e9abaca65e963a28e8b3760b282289f1f097815a7edc2a",
+      "ticker": "DPM",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "07e266353241c2ad028c9c06ca0e942b5081929787aa6513a20cbc5770c17952",
+      "ticker": "DPM",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "f6750d4528b9a2e6649919080d190d9fdf1f89d63df757764a4f6cb870680178",
+      "ticker": "DPM",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "cab008fd6cb4649051c28a4ff1da346e6daf1d6874ec97d7a64d43c56d3fb4d2",
+      "ticker": "DPM",
+      "kind": "annual_report",
+      "year": "2025",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "b2399bb77405f562095011be50e9912312111c8578b26aea8c529381bb3e93d1",
+      "ticker": "FPT",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "3b3f9d425a3a343a7f9858fa0e87375367040cfd30429d5d16729822ae4d35cd",
+      "ticker": "FPT",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "0048d8b86e92052156b5d0c782823901be2b33040571fe67b8357a7d7ca4be0a",
+      "ticker": "FPT",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "0a8c4da3523844123fb636ff8c29bb099379cc8b7a2a3ca12ab66fb64f6d5d58",
+      "ticker": "FPT",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "e8509e72eea789549b90734a1bdf3f025967838c9ecdfe2c6faa82259dde6ab2",
+      "ticker": "FPT",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "82cc3a527f85b58b0940fb50963080a0181f467edb5a8d4a757f0c6c46cae577",
+      "ticker": "FPT",
+      "kind": "annual_report",
+      "year": "2025",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "70afeb9b7dc46906fdd16378887f0189a9031853f705c0c341a6673792959250",
+      "ticker": "GAS",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "3bd56aa17ab3bf9eea6d09e8eb4fae9db95ad1bb78be38b4b06dc70fb3930a8c",
+      "ticker": "GAS",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "f6be72993b4085429cf5a1b1dbc2c0b4895ef2e0bb2ebc35052faefc81973f63",
+      "ticker": "GAS",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "c37d2320e1eb18ecdeee67b3c0cab82c96564084225927f4bd234f4a1310f5fe",
+      "ticker": "HPG",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "e5e85a8990c63a9020d6c22218ad7d75ff47f0a26c692d54c7abcef1ec8b7bc0",
+      "ticker": "HPG",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "85fe01f21be9717144c482ed3cea5266426cace88811f9672602d5835d4d122f",
+      "ticker": "HPG",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "7b158cd0c581cfd089d6839d2a498c662f4fafd3cfbb06c59a80293816f17952",
+      "ticker": "HPG",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "0903694eb9dea3e1e9ff698beaea3bc28cf298512bfc8d043060d70a032f3ce4",
+      "ticker": "HPG",
+      "kind": "annual_report",
+      "year": "2025",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "ed62d03727aead5ecb2f4094307a70c9c8acafde046054eea7c1bc3df46d61bd",
+      "ticker": "MWG",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "389ff5e965be2aed2f5d100d4cb596d019cca1f2fa59f1239d63a1cbd49c409a",
+      "ticker": "PNJ",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "17d28376f085841ffd5f6c486b77751758e5a782413f7a0323b183b82742a5d0",
+      "ticker": "PNJ",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "c51a1e17ec4b05d0b6bfc33980ede8e5926c2fa277cddbc2cc0fef4508bfebad",
+      "ticker": "PNJ",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "96516bcb7ae8cf281fb829a9287225476582404d14df755d34d031b58f010344",
+      "ticker": "PNJ",
+      "kind": "annual_report",
+      "year": "2025",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "c23e6cef945b61a5048eba149388857382f80d3aa1394625398473678b0f4c22",
+      "ticker": "REE",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "fa60025a4626aeebc5d648806976e8848bfb1f1fa0aaae6a0082ee5bc343b051",
+      "ticker": "REE",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "0454d1e6b7d843b8105f4365d45f171a7cf0517b06247d46e5ff8aeff83f39a2",
+      "ticker": "REE",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "c39f2529af398e31a83974a037d3f5e085c29a725e902fc79f5b15d2f00831cc",
+      "ticker": "REE",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "b4761d58098e21b91ca1b2be4706d9b5e526f1b7123da6863bc1d0847fcde027",
+      "ticker": "REE",
+      "kind": "annual_report",
+      "year": "2025",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "04d75173bd0f38b0d2f78a9dad0067169126f777f2eabbb04eed12def34c2177",
+      "ticker": "SSI",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "aa1d2150698f57d6d74f26d9bdb26a9bc50624b703cd17cbe11e24dedbce4203",
+      "ticker": "SSI",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "755bf0b062de70a3cf6fd4708f69c42a4b7e9517f985c1b1fe979a7e6c86313c",
+      "ticker": "SSI",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "d927c526bcbae77641b36a65b93844c2c2bcc91f38d2081666079ec4cf476713",
+      "ticker": "SSI",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "33cc9c06ef280bce44216a56689240d2ab6d08d545b25c44134f9e12dc2f33b1",
+      "ticker": "TCB",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "0a2cf12dda9b1639f0023498e1bbc5838912c406a334b005e04d42a07d614262",
+      "ticker": "TCB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "187962ab4624a11821bbe43df9848e1c6751123c401f99d9b4568fc5a24a57c0",
+      "ticker": "TCB",
+      "kind": "financial_statement",
+      "year": "2022",
+      "scope": "consolidated",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "487a46678ccf3ffc199ed989848bf642255827cb54a5790e7f2e763032c9c74f",
+      "ticker": "TCB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "510523ae02d8df1807f9f7b3b34ea8d10d27c673849a0a55c767047d6e42eb37",
+      "ticker": "TCB",
+      "kind": "financial_statement",
+      "year": "2023",
+      "scope": "consolidated",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "8aa1bb5d9dde73d2c30a089cd49885aec11ac899056f9f2352f03d84f1b337fa",
+      "ticker": "TCB",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "91b9698f55fd9e64a747b7097e06388d11121e0048a24fd4e5b34084563f1a3b",
+      "ticker": "TCB",
+      "kind": "financial_statement",
+      "year": "2024",
+      "scope": "consolidated",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "39be48362f2e8ecab3e25431b10eaf8c893b94dcdf729c668dd339df3230db2b",
+      "ticker": "TCB",
+      "kind": "annual_report",
+      "year": "2025",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "5ccbcc4683241489e8c3b7a2f04c1dede797f2e9c43ed1b9dec305aa0ce54ee8",
+      "ticker": "TCB",
+      "kind": "financial_statement",
+      "year": "2025",
+      "scope": "consolidated",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "eecbec96bab35e2bf0dc0fbd41603e7ecdc7508897c19932a4ca51a3126b9bae",
+      "ticker": "VCB",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "bf59d2e2e0bc42bd4683dcf18dadfe430772b759fa1271ec16d7cb0a125a7a32",
+      "ticker": "VNM",
+      "kind": "annual_report",
+      "year": "2021",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "670430fb01f976f9efec8ca8ad75851cdcb59dd57a39a63ee6bbd9d927b8fcce",
+      "ticker": "VNM",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "4bd897f611876495d9ec049f254768772d4d062ca70816df1e174de07227255f",
+      "ticker": "VNM",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "969d6a75f362cd4c4bc044e6cfea47c7dcf171b93c2d36d84b884824c49a7fea",
+      "ticker": "VNM",
+      "kind": "annual_report",
+      "year": "2024",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "080cf4b69554fac4e99614cb43e3a4eec1a67ce72ba70ddeebf21335b828ac08",
+      "ticker": "VNM",
+      "kind": "annual_report",
+      "year": "2025",
+      "scope": "unknown",
+      "status": "statement_block_located"
+    },
+    {
+      "version_id": "0aaa01840f1c7ba4b1e1ab9e3f7bf514caac8e6f51a765af283ab1b3734aea6f",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "1cf51b83ef50c233f10bc11dc667fb3ef87e8166edc180d694bea14f979389d4",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "3835382b6e45d0a2393a856cb694753ce6d7a51e11085ae89cbc30cc77b0b9cf",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "consolidated",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "492aab456de7055d1df0baa75e818cc52ed2fe98cdee6c484655ad31c4417beb",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "6e7c01a56dfdf40fa8dd53729565a306232d122a883c55c4add261bd6024df33",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "8f7cfa6aef35da16d8730edcec5df02070333c1b04a588ac4b785de4a8d9755a",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "a0c84ffe798e008bc7023e316e19a2e40dff5c19573d8d88aba2f3cb742c1b97",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "d48ddd2145934d9334df0334126635dec583f11234e62f7f3bfb02279a46d209",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "d5764623a362d7beeedf69ca648ca7d18620ff0209540ba8a63c0397c992d10f",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "dab59210ea1cf9f83f8b2e1e33540060cb353508eb87427e23f5395330c5401f",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "e4d97c7f9a9b6d29dacbe65cf1a089d7843b1f9efc78014384a839f1ccaa66cc",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "53e12b18837b3e2777dc20bcf58ff5678699ec26659ec0b1bb961c27e8001df6",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "54ab920a323ac627879011597fd10ae110b6c59aa842a38ac0424b7da74080f0",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "6555afb9c0f75b0385df2b7e2b1036b45c12d71e7b98c3ec9e55353d12ff2654",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "68c1546a471c35ca436002e77b7a4728c0db27800adecf411433ff6c396402ec",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "8451be01780840fbb4b88751973238a862c0e840e5f9966ffa642d301d0c0d72",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "8ce848e32c272738a926dd3a969e10a4adb5814171ee4145c6099fb2db8db134",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "9883c10f6c466cc183bf3dfd34990438ed8dbbfc0ac5de62105f98fd86487cd2",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "a8cd7f0af36a33fd184b0543fe047267356dcd7854f6fe4a9b40706755e30e48",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "aa4f165f68c03f62ddc343d81dc71faef4c52a316fc72e3fd22e4e70d3af4c57",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "ddde5bacf5bb7a4f70e4b5c8d7406205ebe515e2f6b4657da7572d5ecfff7a22",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "e58a56037c776bcc979076124dfaa8a8200b0e1ed164678218e72d6247a361d7",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "f7af6b2f713dd507f2c8912977687148312c4263ae0b02f70342d8eaa082c945",
+      "ticker": "ACB",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "2e64e47bd0aef8e71b533b0e795070bd296865864d55b47ba55268291ae95ebc",
+      "ticker": "BID",
+      "kind": "annual_report",
+      "year": "2022",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    },
+    {
+      "version_id": "055e14823a3398e5d6c96e9693157f680e6fb3b44ba3f93ea7b03d185bd5a6d6",
+      "ticker": "BID",
+      "kind": "annual_report",
+      "year": "2023",
+      "scope": "unknown",
+      "status": "no_complete_statement_block"
+    }
+  ],
+  "redistributed_values": false
+}

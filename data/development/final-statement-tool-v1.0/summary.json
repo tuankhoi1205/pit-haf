@@ -1,0 +1,23 @@
+{
+  "protocol": "final_statement_tool_v1.0",
+  "documents": 75,
+  "statuses": {
+    "no_complete_statement_block": 54,
+    "statement_block_located": 21
+  },
+  "resolved_by_concept": {
+    "cash_end": 14,
+    "net_cash_flow": 14,
+    "net_revenue": 13,
+    "operating_cash_flow": 18,
+    "profit_after_tax": 14,
+    "total_assets": 17,
+    "total_equity": 18,
+    "total_liabilities": 19,
+    "total_operating_income": 7,
+    "total_resources": 20
+  },
+  "failed_identities": 0,
+  "generation_calls": 0,
+  "research_result": false
+}
