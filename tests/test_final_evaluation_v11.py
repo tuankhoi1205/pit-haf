@@ -108,3 +108,10 @@ def test_system_metrics_exclude_sleep_affected_calls_and_count_reuse():
     assert out["sample_seconds_p50"] == 40.0 and out["call_seconds_p95"] == 30.0
     assert ev11.nearest_rank(list(range(1, 21)), 0.95) == 19
     assert ev11.nearest_rank(list(range(1, 21)), 0.5) == 10
+
+
+def test_rq3_stays_pending_without_scores_and_needs_the_test_split(tmp_path):
+    primary = {"splits": {"development": {"endpoints": {}}}}
+    assert ev11.with_rq3(tmp_path, primary, None) == {"status": "pending_human_labels"}
+    with pytest.raises(ValueError, match="test split"):
+        ev11.with_rq3(tmp_path, primary, "20261130T000000Z-00000000")

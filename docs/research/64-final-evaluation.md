@@ -44,6 +44,37 @@ Endpoint chính dùng hướng gốc vì protocol định nghĩa RQ2 trên mẫu
 Nếu ngưỡng chọn trên validation được áp cho cả endpoint chính, tập mẫu so sánh sẽ phụ thuộc
 một lựa chọn phụ.
 
+## Nhãn người cho RQ3
+
+`final_claim_labels` lo phần chuẩn bị cho nhãn người, nhưng không bao giờ tự ghi nhãn. Cấu hình
+`configs/final_claim_labels_v1_0.json` đã rút trước 30/153 mẫu test có nhãn bằng seed 20261127.
+Lượt rút chỉ dựa vào lịch và trạng thái nhãn, không đọc giá trị nhãn, và diễn ra khi chưa có
+đầu ra test nào. Lệnh `--draw` kiểm lại lượt rút.
+
+```powershell
+.\run.ps1 final-claim-labels --draw
+.\run.ps1 final-claim-labels --export <test-run-id>
+.\run.ps1 final-claim-labels --score <sheets-run-id> --labels <labels.csv> --relabels <relabels.csv>
+.\run.ps1 final-evaluation-v11 --runs <test-run-id> --claim-scores <scores-run-id>
+```
+
+- **Xuất bảng chấm** (chỉ từ run test đã khóa): mỗi dòng là một nhận định cuối của HAF hoặc A5,
+  kèm đúng các dòng bằng chứng mà lượt quyết định đã gửi cho model.
+  - Nhận định giống hệt nhau của hai nhánh trên cùng một mẫu được gộp thành một dòng.
+  - Thứ tự các dòng được xáo, và bảng không ghi tên nhánh.
+  - 20% số dòng được rút sẵn vào một bảng chấm lại, với mã dòng mới.
+- **Nhãn:** `supported`, `contradicted`, `insufficient` hoặc `not_factual`.
+- **Tỷ lệ không có căn cứ:** số nhận định `contradicted` hoặc `insufficient` chia cho số nhận định
+  có nội dung kiểm được.
+- **RQ3:** HAF trừ A5, bootstrap theo khối tháng. Khi có điểm này, bộ đánh giá v1.1 chạy Holm
+  trên cả ba endpoint của tập test.
+- **Chấm lại:** báo tỷ lệ trùng khớp thô giữa hai lần chấm.
+
+Run phát triển cho thấy lượt tổng hợp của HAF vẫn có thể viết nhận định mà verifier không cho
+qua, vì nó thấy toàn bộ bằng chứng. Ví dụ, ở một mẫu ACB tháng 8/2023, verifier chỉ cho 1 nhận
+định qua nhưng quyết định cuối có 3 nhận định. Đây là hành vi của pipeline đã đóng băng, và RQ3
+đo đúng hành vi đó.
+
 ## Giới hạn
 
 - Phí chưa phải toàn bộ chi phí: chưa có trượt giá, lô 100 cổ phiếu, thanh khoản hay biên độ

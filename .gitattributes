@@ -239,3 +239,6 @@ tests/test_final_evaluation.py text eol=lf
 configs/final_evaluation_v1_1.json text eol=lf
 src/pit_haf/research/final_evaluation_v11.py text eol=lf
 tests/test_final_evaluation_v11.py text eol=lf
+configs/final_claim_labels_v1_0.json text eol=lf
+src/pit_haf/research/final_claim_labels.py text eol=lf
+tests/test_final_claim_labels.py text eol=lf

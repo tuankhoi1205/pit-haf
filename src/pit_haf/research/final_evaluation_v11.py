@@ -13,6 +13,9 @@ registered before any validation or test run:
   as a secondary selective analysis;
 - D2 metric inflation over L1, and the 1- and 20-session robustness horizons on the same
   predictions.
+
+With ``--claim-scores`` on the test split, RQ3 comes from the sealed human claim scores of
+``final_claim_labels`` and Holm runs over the three primary endpoints.
 """
 
 import argparse
@@ -25,6 +28,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from pit_haf.data.hub import file_sha
+from pit_haf.research import final_claim_labels as cl
 from pit_haf.research import final_evaluation as fe
 from pit_haf.research import final_evidence as ev
 from pit_haf.research import final_market as transport
@@ -396,7 +400,7 @@ def split_portfolios(subset, arms, calendar, raw, adjusted, tickers, config):
     return {"first_session": start, "last_session": end, "arms": out}
 
 
-def evaluate(root, runs, config, *, resamples, seed):
+def evaluate(root, runs, config, *, resamples, seed, claim_scores=None):
     root = root.resolve()
     rows, panel_pin = load_rows(root, runs)
     splits = sorted({r["split"] for r in rows})
@@ -477,9 +481,30 @@ def evaluate(root, runs, config, *, resamples, seed):
         "final_protocol": protocol.protocol,
         "runs": list(runs),
         "primary_v1_0": primary,
+        "primary_with_rq3": with_rq3(root, primary, claim_scores),
         "abstention_thresholds": thresholds,
         "splits": per_split,
         "development_diagnostic_only": "test" not in splits,
+    }
+
+
+def with_rq3(root, primary, claim_scores):
+    """RQ3 from a sealed claim-score run, and Holm over the three endpoints of the test split."""
+    if claim_scores is None:
+        return {"status": "pending_human_labels"}
+    if "test" not in primary["splits"]:
+        raise ValueError("Human claim labels belong to the test split only")
+    folder = output_base(root, cl.SCORES) / claim_scores
+    if not transport.RUN.fullmatch(claim_scores) or folder.resolve() != folder:
+        raise ValueError("Invalid claim score run")
+    if decode((folder / "integrity.json").read_bytes())["files"] != archive.files(folder):
+        raise ValueError("Claim score files differ from their seal")
+    endpoints = {**primary["splits"]["test"]["endpoints"]}
+    endpoints["RQ3"] = decode((folder / "result.json").read_bytes())["RQ3"]
+    return {
+        "claim_scores": claim_scores,
+        "endpoints": endpoints,
+        "holm_adjusted_p": fe.holm({k: v.get("p_value") for k, v in endpoints.items()}),
     }
 
 
@@ -490,11 +515,11 @@ def _count(values):
     return out
 
 
-def build(root, runs, *, resamples=2000, seed=20261127, config_bytes=None):
+def build(root, runs, *, resamples=2000, seed=20261127, config_bytes=None, claim_scores=None):
     root = root.resolve()
     raw = config_bytes if config_bytes is not None else (root / PROFILE).read_bytes()
     config = json.loads(raw)
-    result = evaluate(root, runs, config, resamples=resamples, seed=seed)
+    result = evaluate(root, runs, config, resamples=resamples, seed=seed, claim_scores=claim_scores)
     folder = transport.new_folder(root, NAMESPACE)
     transport.dump(folder / "evaluation.json", result)
     (folder / "config.json").write_bytes(raw)
@@ -516,9 +541,12 @@ def main():
     cli.add_argument("--root", type=Path, default=Path("."))
     cli.add_argument("--runs", required=True, help="comma-separated sealed final run IDs")
     cli.add_argument("--resamples", type=int, default=2000)
+    cli.add_argument("--claim-scores", help="sealed final-claim-scores run ID (test split)")
     args = cli.parse_args()
     runs = [r for r in args.runs.split(",") if r]
-    folder, result = build(args.root, runs, resamples=args.resamples)
+    folder, result = build(
+        args.root, runs, resamples=args.resamples, claim_scores=args.claim_scores
+    )
     print(json.dumps({"path": str(folder), "splits": sorted(result["splits"])}, ensure_ascii=False))
 
 
