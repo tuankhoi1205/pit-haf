@@ -300,6 +300,7 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 final-pipeline --split development --months 2023-07` | Chạy các nhánh Q3/L0/L1/D2/L2/HAF/A5/A7 qua cổng thời gian; lưu nguyên văn mọi phản hồi; tập test bị khóa |
 | `.\run.ps1 final-pipeline --replay outputs/final-runs/<run-id>` | Dựng lại từng mẫu từ dữ liệu đã niêm phong và phản hồi đã lưu, không gọi model |
 | `.\run.ps1 final-evaluation --runs <run-id>[,<run-id>]` | Đọc nhãn, tính chỉ số từng nhánh, Q4 logistic (fit phát triển, ngưỡng validation), bootstrap theo khối tháng và Holm; test cần khóa |
+| `.\run.ps1 final-evaluation-v11 --runs <run-id>[,<run-id>]` | Endpoint chính của v1.0 cộng chỉ số phụ: danh mục long-only có phí, Q0/Q2, Brier/ECE, độ trễ p50/p95, ngưỡng abstention chọn trên validation, horizon 1 và 20 phiên |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
 | `.\run.ps1 table-evidence --ticker HPG --query "lợi nhuận năm 2024"` | Trích ô bảng kèm locator nguồn, chưa gọi model hoặc xác nhận facts |

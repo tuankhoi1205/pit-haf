@@ -236,3 +236,6 @@ data/development/final-statement-tool-v1.0/** -text whitespace=blank-at-eol,blan
 data/development/final-pipeline-v1.0/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 src/pit_haf/research/final_evaluation.py text eol=lf
 tests/test_final_evaluation.py text eol=lf
+configs/final_evaluation_v1_1.json text eol=lf
+src/pit_haf/research/final_evaluation_v11.py text eol=lf
+tests/test_final_evaluation_v11.py text eol=lf

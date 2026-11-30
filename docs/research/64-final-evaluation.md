@@ -1,0 +1,61 @@
+# 64 — Bộ đánh giá thực nghiệm cuối v1.0 và v1.1
+
+Ngày 30/11/2026. Bộ đánh giá đọc các run đã niêm phong của
+[pipeline cuối](63-final-pipeline.md) và đọc nhãn từ panel giá đã ghim. Đây là bước duy nhất
+đọc nhãn. Nó từ chối run bị ngắt (`INTERRUPTED.json`), run có hash khác niêm phong, và tập
+test khi chưa có `configs/final_test_lock.json`.
+
+```powershell
+.\run.ps1 final-evaluation --runs <run-id>[,<run-id>]
+.\run.ps1 final-evaluation-v11 --runs <run-id>[,<run-id>]
+```
+
+## v1.0: endpoint chính
+
+| Phần | Cách tính |
+|---|---|
+| RQ1 | Tỷ lệ đoạn văn từ tài liệu chưa khả dụng hoặc chưa chứng minh được ngày mà D2 thấy, trừ tỷ lệ đó của L1 |
+| RQ2 | Macro-F1 của HAF trừ Macro-F1 của L2, trên mẫu cả hai cùng trả lời |
+| RQ3 | Chờ nhãn người, chưa tính |
+| Khoảng tin cậy | Bootstrap 2.000 lần theo khối tháng quyết định (mọi mã, mọi nhánh của tháng), seed 20261127; khoảng chứa 0 là chưa kết luận |
+| Hiệu chỉnh | Holm trên ba endpoint |
+| Q4 | Logistic trên `return_5`, `return_20`, `return_60`, `volatility_20` (chuẩn hóa theo tập phát triển), fit trên phát triển, ngưỡng tối đa balanced accuracy trên validation |
+
+## v1.1: chỉ số phụ đã đăng ký trước
+
+Module `final_evaluation_v11` gọi nguyên v1.0 cho endpoint chính và thêm các chỉ số phụ của
+protocol. Mọi lựa chọn của chúng nằm trong `configs/final_evaluation_v1_1.json`, ghi trước khi
+có run validation hay test nào. Hash cấu hình và hai file code được chép vào mỗi lần đánh giá.
+
+| Chỉ số | Cách tính |
+|---|---|
+| Danh mục của nhánh dự báo | UP mở một suất 1/N ở giá mở cửa s0 và đóng ở giá đóng cửa s4; DOWN và ABSTAIN giữ tiền mặt lãi 0. N là số mẫu có nhãn của tháng đó. Giá thô VND. NAV được đánh giá theo từng phiên |
+| Phí | 15 bps mỗi chiều và 10 bps thuế bán, theo nguồn ở [tài liệu 45](45-execution-cost-components.md). Báo cả lợi suất trước phí |
+| Q0 | Mua đều 13 mã ở giá mở cửa s0 đầu tiên của tập, giữ tới giá đóng cửa s4 cuối, giá đã điều chỉnh của vendor, cùng phí |
+| Q2 | Chỉ số giá VNINDEX trên cùng đoạn phiên, không phí |
+| Sharpe, drawdown, turnover | Sharpe từ lợi suất ngày, 252 phiên mỗi năm, lãi phi rủi ro 0; drawdown lớn nhất trên NAV ngày; turnover là tổng giá trị mua và bán chia NAV trung bình |
+| Brier, ECE | p_UP = confidence nếu UP, 1 − confidence nếu DOWN; chỉ mẫu có trả lời; ECE 10 khoảng đều |
+| Độ trễ, lượt gọi | p50/p95 theo hạng gần nhất cho từng lượt gọi và cho từng mẫu khi nhánh chạy riêng (tính cả lượt dùng lại). Lượt gọi có thời gian thực vượt thời gian model tự báo hơn 60 giây (máy ngủ) bị loại khỏi độ trễ và được đếm riêng |
+| Ngưỡng abstention | Với mỗi nhánh LLM, chọn ngưỡng confidence trên validation: Macro-F1 cao nhất trên mẫu có trả lời, coverage ≥ 0,5, hòa thì lấy ngưỡng thấp nhất. Áp dụng như phân tích chọn lọc phụ; endpoint chính vẫn dùng hướng của chính nhánh |
+| D2 thổi phồng chỉ số | Macro-F1 của D2 trừ của L1 trên mẫu cả hai cùng trả lời, bootstrap như trên |
+| Horizon 1 và 20 phiên | Chấm cùng dự báo với nhãn ở horizon khác; cùng quy tắc purge, thiếu hoặc cách ly bar, GDKHQ và giá vào |
+
+Endpoint chính dùng hướng gốc vì protocol định nghĩa RQ2 trên mẫu cả hai nhánh cùng trả lời.
+Nếu ngưỡng chọn trên validation được áp cho cả endpoint chính, tập mẫu so sánh sẽ phụ thuộc
+một lựa chọn phụ.
+
+## Giới hạn
+
+- Phí chưa phải toàn bộ chi phí: chưa có trượt giá, lô 100 cổ phiếu, thanh khoản hay biên độ
+  trần/sàn. Một lệnh mở ở giá mở cửa có thể không khớp được khi giá chạm trần.
+- Q0 giữ cổ phiếu suốt kỳ, còn các nhánh dự báo chỉ giữ 5 phiên mỗi tháng. Vì vậy hai bên khác
+  mức phơi nhiễm thị trường. Q0 dùng giá điều chỉnh, các nhánh dự báo dùng giá thô; cửa sổ của
+  nhánh dự báo không có GDKHQ nên không cần điều chỉnh.
+- Q2 là chỉ số giá, không tính cổ tức.
+
+## Chạy thử trên hai tháng phát triển
+
+Chạy trên tháng 7 và 8/2023 (25 mẫu, chưa phải kết quả). HAF, L1, L2, A5 và A7 không mở lệnh
+nào vì gần như chỉ trả DOWN. Confidence của HAF chỉ có một giá trị, nên Brier và ECE chỉ phản
+ánh tỷ lệ nhãn. Không có lượt gọi nào bị loại vì máy ngủ. Ngưỡng abstention còn chờ run
+validation.

@@ -1,0 +1,41 @@
+{
+  "protocol": "final_evaluation_v1.1",
+  "base_evaluation": "final_evaluation_v1.0",
+  "registered_before": "any validation or test run",
+  "primary_endpoints": "computed by final_evaluation v1.0 unchanged, on the arms' own directions",
+  "costs": {
+    "brokerage_bps_per_side": 15,
+    "sell_tax_bps": 10,
+    "source": "docs/research/45-execution-cost-components.md: SSI self-directed package 0.15% per fill; personal transfer tax 0.1% of the sell value",
+    "applied_to": "every predicting arm and Q0; Q2 is a price index without costs"
+  },
+  "portfolio": {
+    "slots_per_month": "labelled samples of that decision month",
+    "timing_arm_prices": "raw VND open at s0 and closes s0..s4 of the label window",
+    "q0_prices": "vendor adjusted open and close; a missing or quarantined bar carries the last valid close",
+    "q2_prices": "VNINDEX points, open at the first s0 and closes to the last s4",
+    "cash_return": 0,
+    "risk_free": 0,
+    "annualization_sessions": 252,
+    "turnover": "two-sided traded notional divided by mean NAV"
+  },
+  "calibration": {
+    "probability": "p_UP = confidence for UP, 1 - confidence for DOWN; answered samples only",
+    "ece_bins": 10
+  },
+  "latency": {
+    "sleep_slack_seconds": 60,
+    "rule": "a call whose wall time exceeds the model's reported total duration by more than the slack is excluded from latency (machine sleep or suspension) and counted",
+    "percentile": "nearest rank"
+  },
+  "abstention_threshold": {
+    "arms": "LLM arms",
+    "candidates": "0 and every confidence the arm reports on answered validation samples",
+    "criterion": "highest validation Macro-F1 on answered samples",
+    "minimum_coverage": 0.5,
+    "tie": "lowest threshold",
+    "use": "secondary selective analysis on every split; primary endpoints keep the arms' own directions"
+  },
+  "robustness_horizons_sessions": [1, 20],
+  "robustness_label_rules": "same as the 5-session label: purge across splits, missing or quarantined bar, ex-date in window, non-positive entry"
+}

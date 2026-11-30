@@ -71,6 +71,7 @@ không phải tuyên bố hệ thống đã hoàn thành hoặc đã có kết q
 | [61 — Protocol thực nghiệm cuối v1.0](61-final-experiment-protocol.md) | Mẫu hằng tháng, test 2025, 13 mã, ngày công bố có bằng chứng; ma trận cuối, endpoint và khóa test |
 | [62 — Dữ liệu thực nghiệm cuối](62-final-market-and-publication-evidence.md) | Giá VNDIRECT 768 phiên, GDKHQ hợp ba nhân chứng, 379/390 nhãn; 152/181 báo cáo có bằng chứng ngày công bố (v1.1: 179/208 với corpus bổ sung ACB/BIDV; v1.2: 205/208), cảnh báo file đã thay |
 | [63 — Pipeline thực nghiệm cuối v1.0](63-final-pipeline.md) | Cổng thời gian, BM25 qua cổng, công cụ dòng BCTC 21/75, prompt v1.1, các nhánh L0–HAF/A5/A7/D2, replay |
+| [64 — Bộ đánh giá thực nghiệm cuối](64-final-evaluation.md) | Endpoint chính v1.0; chỉ số phụ v1.1 đăng ký trước: danh mục có phí, Q0/Q2, Brier/ECE, độ trễ, ngưỡng abstention trên validation, horizon 1/20 |
 
 Tài liệu trong thư mục này là protocol đang phát triển. Ghi chú đọc paper
 03/09/2026 và bản dịch trong `docs/translations/` là tài liệu tham khảo; dữ liệu,
