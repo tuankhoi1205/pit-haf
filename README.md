@@ -19,6 +19,7 @@ sẵn, không huấn luyện một LLM mới.
 [Bản thảo Chương 2](docs/thesis/chapter-2-architecture.md) ·
 [Bản thảo Chương 3](docs/thesis/chapter-3-data-and-implementation.md) ·
 [Bản thảo Chương 4](docs/thesis/chapter-4-development-validation.md) ·
+[Bản thảo Chương 5](docs/thesis/chapter-5-final-experiment.md) ·
 [Chọn ô từ context đã kiểm](docs/research/55-prepared-cell-selection.md) ·
 [Tiêu đề theo vùng bảng](docs/research/54-panel-caption-pages.md) ·
 [Bảng có phạm vi cùng trang](docs/research/53-qualified-table-pages.md) ·
