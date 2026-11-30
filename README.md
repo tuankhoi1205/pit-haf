@@ -299,6 +299,7 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 final-statement-tool --build` | Chạy bộ giải dòng BCTC v0.2 đã đóng băng trên 75 báo cáo năm của universe; không gọi model |
 | `.\run.ps1 final-pipeline --split development --months 2023-07` | Chạy các nhánh Q3/L0/L1/D2/L2/HAF/A5/A7 qua cổng thời gian; lưu nguyên văn mọi phản hồi; tập test bị khóa |
 | `.\run.ps1 final-pipeline --replay outputs/final-runs/<run-id>` | Dựng lại từng mẫu từ dữ liệu đã niêm phong và phản hồi đã lưu, không gọi model |
+| `.\run.ps1 final-pipeline-reports-only --split development --months 2024-05` | Robustness đã khóa: L1/D2/L2/HAF chỉ với báo cáo, không tin tức; replay bằng `final-pipeline --replay`; tập test cần khóa riêng |
 | `.\run.ps1 final-evaluation --runs <run-id>[,<run-id>]` | Đọc nhãn, tính chỉ số từng nhánh, Q4 logistic (fit phát triển, ngưỡng validation), bootstrap theo khối tháng và Holm; test cần khóa |
 | `.\run.ps1 final-evaluation-v11 --runs <run-id>[,<run-id>]` | Endpoint chính của v1.0 cộng chỉ số phụ: danh mục long-only có phí, Q0/Q2, Brier/ECE, độ trễ p50/p95, ngưỡng abstention chọn trên validation, horizon 1 và 20 phiên |
 | `.\run.ps1 final-claim-labels --draw` | Kiểm lại mẫu test 30/153 đã rút trước cho nhãn người RQ3; `--export` xuất bảng chấm ẩn nhánh từ run test đã khóa, `--score` chấm bảng do chủ dự án điền |

@@ -115,6 +115,27 @@ ngày, L1 thấy 0%. Một khối tháng không cho khoảng tin cậy có nghĩ
 đoán.
 
 
+## Robustness chỉ với báo cáo
+
+Protocol khóa một robustness chạy lại các nhánh đã chọn mà không có tin tức, vì timestamp tin
+tức của nhà cung cấp chưa được xác minh. `configs/final_pipeline_reports_only_v1_0.json` chỉ được
+khác cấu hình chính ở hai chỗ: không có loại tin tức nào, và chỉ có các nhánh L1, D2, L2, HAF (đủ
+cho RQ1 và RQ2). Runner kiểm điều đó trước khi chạy.
+
+```powershell
+.\run.ps1 final-pipeline-reports-only --split development --months 2024-05
+.\run.ps1 final-pipeline --replay outputs/final-runs/<run-id>
+```
+
+- **Cách chạy:** runner `final_pipeline_reports_only` chạy đúng các bước của pipeline v1.0.
+- **Lưu run:** run nằm cùng thư mục `final-runs` với manifest không đổi, nên replay bằng lệnh của
+  pipeline chính.
+- **Đánh giá:** run này có hash cấu hình khác, nên được đánh giá riêng với các run chính.
+- **Tập test:** cần file khóa test ghi hash cấu hình này ở khóa `reports_only_config_sha256`.
+
+Chạy thử với model giả trên 2 mẫu tháng 5/2024: không có đoạn tin tức nào được truy xuất, chuyên
+gia tin tức nhận "không có bằng chứng" mà không gọi model, nên HAF dùng 5 lượt gọi.
+
 ## Giới hạn
 
 - Thời gian: khoảng 12 giây mỗi lượt gọi khi model đã nạp; khoảng 17 lượt mỗi mẫu sau khi dùng
