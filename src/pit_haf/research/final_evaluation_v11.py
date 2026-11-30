@@ -400,12 +400,27 @@ def split_portfolios(subset, arms, calendar, raw, adjusted, tickers, config):
     return {"first_session": start, "last_session": end, "arms": out}
 
 
-def evaluate(root, runs, config, *, resamples, seed, claim_scores=None):
+def check_test_lock(root, rows, config_raw):
+    """Test evaluation uses the locked evaluation config and exactly the locked validation runs."""
+    lock_path = root / fp.TEST_LOCK
+    if not lock_path.exists():
+        raise ValueError("Test outputs are evaluated only under the test lock")
+    lock = decode(lock_path.read_bytes())
+    if config_raw is None or hashlib.sha256(config_raw).hexdigest() != lock.get(
+        "evaluation_config_sha256"
+    ):
+        raise ValueError("Test evaluation must use the evaluation config named in the test lock")
+    used = sorted({r["run"] for r in rows if r["split"] == "validation"})
+    if used != sorted(lock.get("validation_runs", {})):
+        raise ValueError("Test evaluation must use exactly the validation runs of the test lock")
+
+
+def evaluate(root, runs, config, *, resamples, seed, claim_scores=None, config_raw=None):
     root = root.resolve()
     rows, panel_pin = load_rows(root, runs)
     splits = sorted({r["split"] for r in rows})
-    if "test" in splits and not (root / fp.TEST_LOCK).exists():
-        raise ValueError("Test outputs are evaluated only under the test lock")
+    if "test" in splits:
+        check_test_lock(root, rows, config_raw)
     primary = fe.evaluate(root, runs, resamples=resamples, seed=seed)
     protocol, _ = final_protocol.load(root)
     panel = fp.sealed(root, panel_pin)
@@ -519,7 +534,8 @@ def build(root, runs, *, resamples=2000, seed=20261127, config_bytes=None, claim
     root = root.resolve()
     raw = config_bytes if config_bytes is not None else (root / PROFILE).read_bytes()
     config = json.loads(raw)
-    result = evaluate(root, runs, config, resamples=resamples, seed=seed, claim_scores=claim_scores)
+    result = evaluate(root, runs, config, resamples=resamples, seed=seed,
+                      claim_scores=claim_scores, config_raw=raw)  # fmt: skip
     folder = transport.new_folder(root, NAMESPACE)
     transport.dump(folder / "evaluation.json", result)
     (folder / "config.json").write_bytes(raw)

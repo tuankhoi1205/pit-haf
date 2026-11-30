@@ -75,6 +75,36 @@ qua, vì nó thấy toàn bộ bằng chứng. Ví dụ, ở một mẫu ACB th�
 định qua nhưng quyết định cuối có 3 nhận định. Đây là hành vi của pipeline đã đóng băng, và RQ3
 đo đúng hành vi đó.
 
+## Khóa test
+
+`final_test_lock` ghi `configs/final_test_lock.json` đúng một lần, sau validation, và không bao
+giờ ghi đè. `--check` kiểm cùng các điều kiện mà không ghi gì.
+
+```powershell
+.\run.ps1 final-test-lock --check --validation-runs <run-id>[,<run-id>]
+.\run.ps1 final-test-lock --write --validation-runs <run-id>[,<run-id>]
+```
+
+Điều kiện để mở khóa:
+- **Các run validation:**
+  - đã niêm phong, không bị ngắt, không phải run thử với model giả;
+  - dùng đúng cấu hình chính và bộ prompt đã đóng băng;
+  - chạy đủ các nhánh đã đăng ký;
+  - phủ mọi mẫu validation có nhãn, mỗi mẫu đúng một lần.
+- **Robustness chỉ báo cáo:** cấu hình của nó chỉ khác cấu hình chính ở tin tức và danh sách nhánh.
+- **Mẫu nhãn người:** mẫu đã đăng ký phải khớp lượt rút của nó.
+
+File khóa ghi các hash sau:
+- protocol, cấu hình chính và bộ prompt;
+- cấu hình robustness (`reports_only_config_sha256`);
+- cấu hình đánh giá v1.1 và cấu hình nhãn người;
+- digest của model;
+- các run validation cùng seal của chúng.
+
+Hai runner đọc file này trước khi chạy tập test. Bộ đánh giá v1.1 chỉ chấm tập test khi dùng
+đúng cấu hình đánh giá và đúng các run validation đã ghi trong khóa. Nhờ đó, ngưỡng abstention
+không thể được chọn lại từ một run validation khác.
+
 ## Giới hạn
 
 - Phí chưa phải toàn bộ chi phí: chưa có trượt giá, lô 100 cổ phiếu, thanh khoản hay biên độ

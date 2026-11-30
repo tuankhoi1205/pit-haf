@@ -245,3 +245,5 @@ tests/test_final_claim_labels.py text eol=lf
 configs/final_pipeline_reports_only_v1_0.json text eol=lf
 src/pit_haf/research/final_pipeline_reports_only.py text eol=lf
 tests/test_final_pipeline_reports_only.py text eol=lf
+src/pit_haf/research/final_test_lock.py text eol=lf
+tests/test_final_test_lock.py text eol=lf
