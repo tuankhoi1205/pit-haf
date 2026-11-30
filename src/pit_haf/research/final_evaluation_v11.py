@@ -37,7 +37,7 @@ from pit_haf.research import final_protocol
 from pit_haf.research import structured_coverage as archive
 from pit_haf.research.calendar_audit import output_base
 
-PROFILE = "configs/final_evaluation_v1_1.json"
+PROFILE = "configs/final_evaluation_v1_2.json"
 NAMESPACE = "final-evaluations-v11"
 CLASSES = fe.CLASSES
 decode = transport.decode
@@ -305,11 +305,22 @@ def call_records(root, rows):
                 "model_seconds": usage["total_duration"] / 1e9 if usage.get("total_duration") else None,
                 "prompt_tokens": usage.get("prompt_eval_count"),
                 "output_tokens": usage.get("eval_count"),
+                "decode_seconds": usage["eval_duration"] / 1e9 if usage.get("eval_duration") else None,
             }  # fmt: skip
     return records
 
 
-def system_metrics(rows, arm, records, slack):
+def suspended(record, slack, minimum_rate):
+    """A machine sleep inflates wall time; when the runtime's own clock also ran through it,
+    the decoding rate collapses instead."""
+    wall, model = record["wall_seconds"], record["model_seconds"]
+    if wall is None or (model is not None and wall - model > slack):
+        return True
+    tokens, seconds = record.get("output_tokens"), record.get("decode_seconds")
+    return bool(minimum_rate and tokens and seconds and tokens / seconds < minimum_rate)
+
+
+def system_metrics(rows, arm, records, slack, minimum_rate=None):
     """Per-call and standalone per-sample cost; reused calls count for an arm run alone."""
     per_call, per_sample, excluded_calls, excluded_samples = [], [], 0, 0
     calls = new_calls = failed = prompt_tokens = output_tokens = 0
@@ -327,8 +338,8 @@ def system_metrics(rows, arm, records, slack):
             failed += rec["status"] != "schema_valid"
             prompt_tokens += rec["prompt_tokens"] or 0
             output_tokens += rec["output_tokens"] or 0
-            wall, model = rec["wall_seconds"], rec["model_seconds"]
-            if wall is None or (model is not None and wall - model > slack):
+            wall = rec["wall_seconds"]
+            if suspended(rec, slack, minimum_rate):
                 excluded_calls += 1
                 clean = False
                 continue
@@ -470,7 +481,13 @@ def evaluate(root, runs, config, *, resamples, seed, claim_scores=None, config_r
                 a: calibration(subset, a, config["calibration"]["ece_bins"]) for a in llm_arms
             },
             "system": {
-                a: system_metrics(subset, a, records, config["latency"]["sleep_slack_seconds"])
+                a: system_metrics(
+                    subset,
+                    a,
+                    records,
+                    config["latency"]["sleep_slack_seconds"],
+                    config["latency"].get("minimum_decode_tokens_per_second"),
+                )  # fmt: skip
                 for a in llm_arms
             },
             "portfolio": split_portfolios(

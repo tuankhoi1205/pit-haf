@@ -115,3 +115,24 @@ def test_rq3_stays_pending_without_scores_and_needs_the_test_split(tmp_path):
     assert ev11.with_rq3(tmp_path, primary, None) == {"status": "pending_human_labels"}
     with pytest.raises(ValueError, match="test split"):
         ev11.with_rq3(tmp_path, primary, "20261130T000000Z-00000000")
+
+
+def test_a_sleep_counted_by_the_runtime_clock_is_caught_by_the_decoding_rate():
+    slept = {"wall_seconds": 51309.4, "model_seconds": 51296.3, "output_tokens": 332,
+             "decode_seconds": 51302.3}  # fmt: skip
+    normal = {
+        "wall_seconds": 25.0,
+        "model_seconds": 24.9,
+        "output_tokens": 349,
+        "decode_seconds": 23.7,
+    }
+    assert ev11.suspended(slept, 60, None) is False
+    assert ev11.suspended(slept, 60, 5) is True and ev11.suspended(normal, 60, 5) is False
+    assert ev11.suspended({**normal, "wall_seconds": 200.0}, 60, 5) is True
+    assert ev11.suspended({**normal, "wall_seconds": None}, 60, 5) is True
+    rows = [
+        {"run": "r", "arms": {"X": {}}, "calls": [{"arm": "X", "key": "s", "reused_in_run": False}]}
+    ]
+    records = {("r", "s"): {**slept, "status": "schema_valid", "prompt_tokens": 1}}
+    out = ev11.system_metrics(rows, "X", records, 60, 5)
+    assert out["calls_excluded_from_latency"] == 1 and out["call_seconds_p50"] is None

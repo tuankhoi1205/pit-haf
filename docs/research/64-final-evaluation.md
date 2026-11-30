@@ -24,8 +24,9 @@ test khi chưa có `configs/final_test_lock.json`.
 ## v1.1: chỉ số phụ đã đăng ký trước
 
 Module `final_evaluation_v11` gọi nguyên v1.0 cho endpoint chính và thêm các chỉ số phụ của
-protocol. Mọi lựa chọn của chúng nằm trong `configs/final_evaluation_v1_1.json`, ghi trước khi
+protocol. Mọi lựa chọn của chúng nằm trong `configs/final_evaluation_v1_2.json`, ghi trước khi
 có run validation hay test nào. Hash cấu hình và hai file code được chép vào mỗi lần đánh giá.
+Bản v1.2 chỉ khác bản v1.1 ở quy tắc loại độ trễ (xem mục cuối).
 
 | Chỉ số | Cách tính |
 |---|---|
@@ -35,7 +36,7 @@ có run validation hay test nào. Hash cấu hình và hai file code được ch
 | Q2 | Chỉ số giá VNINDEX trên cùng đoạn phiên, không phí |
 | Sharpe, drawdown, turnover | Sharpe từ lợi suất ngày, 252 phiên mỗi năm, lãi phi rủi ro 0; drawdown lớn nhất trên NAV ngày; turnover là tổng giá trị mua và bán chia NAV trung bình |
 | Brier, ECE | p_UP = confidence nếu UP, 1 − confidence nếu DOWN; chỉ mẫu có trả lời; ECE 10 khoảng đều |
-| Độ trễ, lượt gọi | p50/p95 theo hạng gần nhất cho từng lượt gọi và cho từng mẫu khi nhánh chạy riêng (tính cả lượt dùng lại). Lượt gọi có thời gian thực vượt thời gian model tự báo hơn 60 giây (máy ngủ) bị loại khỏi độ trễ và được đếm riêng |
+| Độ trễ, lượt gọi | p50/p95 theo hạng gần nhất cho từng lượt gọi và cho từng mẫu khi nhánh chạy riêng (tính cả lượt dùng lại). Lượt gọi bị loại khỏi độ trễ và đếm riêng khi thời gian thực vượt thời gian model tự báo hơn 60 giây, hoặc khi tốc độ sinh dưới 5 token/giây (máy ngủ) |
 | Ngưỡng abstention | Với mỗi nhánh LLM, chọn ngưỡng confidence trên validation: Macro-F1 cao nhất trên mẫu có trả lời, coverage ≥ 0,5, hòa thì lấy ngưỡng thấp nhất. Áp dụng như phân tích chọn lọc phụ; endpoint chính vẫn dùng hướng của chính nhánh |
 | D2 thổi phồng chỉ số | Macro-F1 của D2 trừ của L1 trên mẫu cả hai cùng trả lời, bootstrap như trên |
 | Horizon 1 và 20 phiên | Chấm cùng dự báo với nhãn ở horizon khác; cùng quy tắc purge, thiếu hoặc cách ly bar, GDKHQ và giá vào |
@@ -114,9 +115,20 @@ không thể được chọn lại từ một run validation khác.
   nhánh dự báo không có GDKHQ nên không cần điều chỉnh.
 - Q2 là chỉ số giá, không tính cổ tức.
 
-## Chạy thử trên hai tháng phát triển
+## Đánh giá trên toàn tập phát triển
 
-Chạy trên tháng 7 và 8/2023 (25 mẫu, chưa phải kết quả). HAF, L1, L2, A5 và A7 không mở lệnh
-nào vì gần như chỉ trả DOWN. Confidence của HAF chỉ có một giá trị, nên Brier và ECE chỉ phản
-ánh tỷ lệ nhãn. Không có lượt gọi nào bị loại vì máy ngủ. Ngưỡng abstention còn chờ run
-validation.
+Lần chạy thử đầu dùng tháng 7 và 8/2023 (25 mẫu). Sau đó bộ đánh giá chạy trên cả 12 run phát
+triển với prompt v1.2 (154 mẫu). Số liệu nằm ở [tài liệu 63](63-final-pipeline.md); chúng là
+chẩn đoán, không phải kết quả.
+
+Lần đánh giá đầu với cấu hình v1.1 (`20261130T103639Z-4444b6e5`) không loại được lượt gọi kéo
+dài 14 giờ của run tháng 7/2023. Lý do là đồng hồ của Ollama cũng chạy trong lúc máy ngủ, nên
+thời gian model tự báo dài gần bằng thời gian thực. Cấu hình v1.2 thêm ngưỡng tốc độ sinh tối
+thiểu 5 token/giây, khoảng một phần ba trung vị 14,4 token/giây trên tập phát triển.
+- **Lượt gọi bị loại:** 7 lượt, đều thuộc run tháng 7/2023.
+- **Ảnh hưởng:** mọi chỉ số khác giữ nguyên.
+- **Lưu trữ:** lần đánh giá v1.1 được giữ làm lịch sử. Bản thay thế là `20261130T104110Z-71269fd2`.
+- **Phạm vi thay đổi:** chỉ quy tắc loại độ trễ. Quy tắc này không dùng nhãn và được sửa trước
+  mọi run validation.
+
+Ngưỡng abstention vẫn chờ run validation.

@@ -114,6 +114,64 @@ RQ1 trên tháng này: D2 thấy 78% đoạn văn từ tài liệu chưa khả d
 ngày, L1 thấy 0%. Một khối tháng không cho khoảng tin cậy có nghĩa, nên con số này chỉ là chẩn
 đoán.
 
+### Toàn tập phát triển với prompt v1.2 (chẩn đoán, chưa phải kết quả)
+
+**Các run:** 11 tháng còn lại (8/2023–6/2024) chạy ngày 30/11/2026, mỗi tháng một run, và mỗi run
+được replay ngay sau khi xong.
+- **Phủ mẫu:** cùng run tháng 7/2023 là 12 run, phủ đủ 154 mẫu phát triển có nhãn; 102/154 nhãn
+  là UP.
+- **Đồng nhất:** cả 12 run dùng cùng cấu hình, bộ prompt và hash code.
+- **Lượt gọi:** 2.015 lượt gọi model khác nhau, khoảng 47 phút mỗi tháng. Chỉ một lượt hỏng: một
+  lượt rủi ro ở ACB 31/01/2024 vượt 512 token. HAF, A5 và A7 dùng chung lượt đó, nên cả ba trả
+  ABSTAIN ở mẫu này.
+- **Đánh giá:** `outputs/final-evaluations-v11/20261130T104110Z-71269fd2`, cấu hình đánh giá v1.2.
+
+| Nhánh | UP / DOWN / ABSTAIN | Coverage | Macro-F1 | Balanced acc. | MCC | Trích dẫn hợp lệ | Có số không khớp |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Q3 | 86 / 68 / 0 | 1,00 | 0,43 | 0,43 | −0,14 | – | – |
+| Q4 (fit trên chính tập này) | – | 1,00 | 0,64 | 0,65 | 0,29 | – | – |
+| L0 | 0 / 0 / 154 | 0,00 | – | – | – | – | – |
+| L1 | 30 / 88 / 36 | 0,77 | 0,43 | 0,51 | 0,02 | 0,95 | 0,06 |
+| D2 (không cổng) | 12 / 140 / 2 | 0,99 | 0,34 | 0,52 | 0,06 | 0,99 | 0,10 |
+| L2 | 39 / 109 / 6 | 0,96 | 0,42 | 0,50 | 0,01 | 0,99 | 0,15 |
+| HAF | 2 / 151 / 1 | 0,99 | 0,28 | 0,51 | 0,08 | 1,00 | 0,13 |
+| A5 | 5 / 146 / 3 | 0,98 | 0,31 | 0,53 | 0,13 | 1,00 | 0,12 |
+| A7 | 1 / 147 / 6 | 0,96 | 0,27 | 0,51 | 0,06 | 0,95 | 0,17 |
+
+**Hướng trả lời:** các nhánh phân cấp gần như chỉ trả DOWN, dù 2/3 nhãn là UP. Nguyên nhân nằm
+từ tầng chuyên gia, và thấy được mà không cần nhãn.
+- **Lập trường chuyên gia:** trên 154 mẫu, không chuyên gia nào có lập trường `positive`.
+  - Cơ bản: 115 negative, 39 insufficient.
+  - Tin tức: 131 negative, 23 insufficient.
+  - Kỹ thuật: 124 negative, 30 neutral. Trong khi đó, lợi suất 20 phiên dương ở 86/154 mẫu.
+- **Confidence:** gần như chỉ nhận 0,75 hoặc 0,85, nên Brier của HAF là 0,40 và ECE là 0,41.
+
+**Chẩn đoán endpoint**, bootstrap theo 12 khối tháng:
+- **RQ1:** D2 thấy 69% đoạn văn từ tài liệu chưa khả dụng hoặc chưa chứng minh được ngày, L1 thấy
+  0%. Hiệu là 0,69, khoảng tin cậy [0,62; 0,75].
+- **RQ2:** HAF trừ L2 bằng −0,14, khoảng [−0,19; −0,08]. HAF kém hơn vì gần như luôn trả DOWN.
+- **D2 trừ L1 (Macro-F1):** −0,08, khoảng [−0,14; −0,01]. Trên tập này, bỏ cổng không làm chỉ số
+  đẹp lên.
+
+**Danh mục**, sau phí, từ phiên s0 đầu tiên tới phiên s4 cuối của tập:
+
+| Nhánh | Số lệnh | Lợi suất |
+|---|---:|---:|
+| L2 | 39 | +4,7% |
+| L1 | 30 | +3,0% |
+| HAF | 2 | +0,5% |
+| Q3 | 86 | +6,3% |
+| Q4 (trong mẫu) | 87 | +12,3% |
+| Q0 | giữ suốt kỳ | +17,3% (drawdown 17,8%) |
+| VNINDEX | – | +4,3% |
+
+**Chi phí:** HAF dùng 5,5 lượt gọi mỗi mẫu, trung vị 83 giây mỗi mẫu (p95 145 giây). L2 mất 40
+giây, L1 mất 19 giây.
+
+Đây là số trên tập phát triển, nơi protocol cho phép phát triển prompt. Chủ dự án chọn giữ prompt
+v1.2 cho trọn tập phát triển làm mốc. Có làm bộ prompt v1.3 trước khi chạy validation hay không là
+quyết định kế tiếp.
+
 
 ## Robustness chỉ với báo cáo
 
