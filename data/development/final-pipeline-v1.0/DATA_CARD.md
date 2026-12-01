@@ -11,10 +11,12 @@ test run exists yet; `configs/final_test_lock.json` does not exist, so the test 
 | `20261129T024749Z-36201670` | v1.2 | 12 (2023-07) | complete; replayed without model calls |
 | 11 runs `20261130T013733Z-90a7342f` … `20261130T094146Z-32094f72` | v1.2 | 142 (2023-08 … 2024-06, one run per month) | complete; each replayed right after it finished |
 | `20261201T021530Z-6e9ca82b`, `20261201T030459Z-c149688b`, `20261201T035653Z-592afcbd` | v1.3 | 39 (2023-09, 2024-01, 2024-05) | pilot of arms Q3, L0, L1, D2, L2, HAF; each replayed right after it finished |
+| `20261201T064130Z-c045905e`, `20261201T073307Z-63781f8f`, `20261201T082930Z-2ed773d1` | v1.4 | 39 (same samples) | pilot of the same arms; each replayed right after it finished |
 
 Prompt sets change in place during development, so a run replays with the code of its own
 prompt set: the v1.2 runs at commit `4dd2e15606f5e5d2c17eabe8f43cf9026902827b`
-(`replay_commit` in `manifest.json`), the v1.3 pilot at `683ef54ff76c28af6f78faa68280dfabd4e5ef99`. The
+(`replay_commit` in `manifest.json`), the v1.3 pilot at `683ef54ff76c28af6f78faa68280dfabd4e5ef99`,
+the v1.4 pilot at `9dd9c182ddb9688673df164a0f1b785e5155f326`. The
 pipeline config differs between prompt sets only in `prompt_version`
 (`config_sha256_by_prompt_set`).
 
@@ -39,3 +41,10 @@ before each stance and direction, and the technical stance follows the sign of t
 return. The decisions flip to UP instead (HAF 32 UP / 4 DOWN / 3 ABSTAIN; L1, D2 and L2 alike),
 no fundamental or news stance is negative, and four risk calls hit the 512-token limit through
 unbounded `conflicts` strings.
+
+Known behaviour of prompts v1.4 on the same 39 samples: all 413 calls match their schema and none
+hits the 512-token limit. The fundamental specialist is never negative and the news specialist
+once. When no specialist leans either way, HAF still answers UP on 9 of 13 samples. L1, D2 and
+L2 answer UP on 31-36 of 39. Two calls exceed 4096 prompt plus output tokens. The Macro-F1
+differences between v1.2, v1.3 and v1.4 on these samples are within sample-bootstrap noise
+(95% intervals about 0.3 wide).

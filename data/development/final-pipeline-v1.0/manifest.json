@@ -821,6 +821,223 @@
       },
       "replayed": true,
       "replay_commit": "683ef54ff76c28af6f78faa68280dfabd4e5ef99"
+    },
+    {
+      "run": "20261201T064130Z-c045905e",
+      "kind": "development_pilot_prompts_v1.4",
+      "seal_sha256": "fbf185705d41ab99774ae8bb51a3a2f6d1e2f40ecf2dd299e49cfa242c0f9ed3",
+      "interrupted": false,
+      "plan_sha256": "2386d8edbe7d3b2754223a5d313bb52d91ab17d8d4acf870ddb5a921796d9a8b",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "selection": {
+        "split": "development",
+        "months": [
+          "2023-09"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "Q3_momentum_20",
+          "L0_llm_no_retrieval",
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2023-09-29:pit_haf_final_protocol_v1.0",
+          "BID:2023-09-29:pit_haf_final_protocol_v1.0",
+          "DPM:2023-09-29:pit_haf_final_protocol_v1.0",
+          "FPT:2023-09-29:pit_haf_final_protocol_v1.0",
+          "GAS:2023-09-29:pit_haf_final_protocol_v1.0",
+          "HPG:2023-09-29:pit_haf_final_protocol_v1.0",
+          "MWG:2023-09-29:pit_haf_final_protocol_v1.0",
+          "PNJ:2023-09-29:pit_haf_final_protocol_v1.0",
+          "REE:2023-09-29:pit_haf_final_protocol_v1.0",
+          "SSI:2023-09-29:pit_haf_final_protocol_v1.0",
+          "TCB:2023-09-29:pit_haf_final_protocol_v1.0",
+          "VCB:2023-09-29:pit_haf_final_protocol_v1.0",
+          "VNM:2023-09-29:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "arms": [
+        "Q3_momentum_20",
+        "L0_llm_no_retrieval",
+        "L1_naive_lexical_rag",
+        "D2_ungated_rag",
+        "L2_pit_single_agent",
+        "HAF_pit_hierarchical"
+      ],
+      "summary": {
+        "samples": 13,
+        "directions": {
+          "D2_ungated_rag:ABSTAIN": 1,
+          "D2_ungated_rag:DOWN": 1,
+          "D2_ungated_rag:UP": 11,
+          "HAF_pit_hierarchical:ABSTAIN": 1,
+          "HAF_pit_hierarchical:DOWN": 3,
+          "HAF_pit_hierarchical:UP": 9,
+          "L0_llm_no_retrieval:ABSTAIN": 13,
+          "L1_naive_lexical_rag:ABSTAIN": 2,
+          "L1_naive_lexical_rag:DOWN": 3,
+          "L1_naive_lexical_rag:UP": 8,
+          "L2_pit_single_agent:DOWN": 1,
+          "L2_pit_single_agent:UP": 12,
+          "Q3_momentum_20:DOWN": 10,
+          "Q3_momentum_20:UP": 3
+        },
+        "model_calls_issued": 135
+      },
+      "replayed": true,
+      "replay_commit": "9dd9c182ddb9688673df164a0f1b785e5155f326"
+    },
+    {
+      "run": "20261201T073307Z-63781f8f",
+      "kind": "development_pilot_prompts_v1.4",
+      "seal_sha256": "3d8d865cc9b92409233d6d2e8a3dd296e5c1fd386cbc508a4fc8108874a83715",
+      "interrupted": false,
+      "plan_sha256": "2386d8edbe7d3b2754223a5d313bb52d91ab17d8d4acf870ddb5a921796d9a8b",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "selection": {
+        "split": "development",
+        "months": [
+          "2024-01"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "Q3_momentum_20",
+          "L0_llm_no_retrieval",
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2024-01-31:pit_haf_final_protocol_v1.0",
+          "BID:2024-01-31:pit_haf_final_protocol_v1.0",
+          "DPM:2024-01-31:pit_haf_final_protocol_v1.0",
+          "FPT:2024-01-31:pit_haf_final_protocol_v1.0",
+          "GAS:2024-01-31:pit_haf_final_protocol_v1.0",
+          "HPG:2024-01-31:pit_haf_final_protocol_v1.0",
+          "MWG:2024-01-31:pit_haf_final_protocol_v1.0",
+          "PNJ:2024-01-31:pit_haf_final_protocol_v1.0",
+          "REE:2024-01-31:pit_haf_final_protocol_v1.0",
+          "SSI:2024-01-31:pit_haf_final_protocol_v1.0",
+          "TCB:2024-01-31:pit_haf_final_protocol_v1.0",
+          "VCB:2024-01-31:pit_haf_final_protocol_v1.0",
+          "VNM:2024-01-31:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "arms": [
+        "Q3_momentum_20",
+        "L0_llm_no_retrieval",
+        "L1_naive_lexical_rag",
+        "D2_ungated_rag",
+        "L2_pit_single_agent",
+        "HAF_pit_hierarchical"
+      ],
+      "summary": {
+        "samples": 13,
+        "directions": {
+          "D2_ungated_rag:ABSTAIN": 1,
+          "D2_ungated_rag:UP": 12,
+          "HAF_pit_hierarchical:ABSTAIN": 1,
+          "HAF_pit_hierarchical:DOWN": 3,
+          "HAF_pit_hierarchical:UP": 9,
+          "L0_llm_no_retrieval:ABSTAIN": 13,
+          "L1_naive_lexical_rag:DOWN": 2,
+          "L1_naive_lexical_rag:UP": 11,
+          "L2_pit_single_agent:DOWN": 2,
+          "L2_pit_single_agent:UP": 11,
+          "Q3_momentum_20:DOWN": 6,
+          "Q3_momentum_20:UP": 7
+        },
+        "model_calls_issued": 138
+      },
+      "replayed": true,
+      "replay_commit": "9dd9c182ddb9688673df164a0f1b785e5155f326"
+    },
+    {
+      "run": "20261201T082930Z-2ed773d1",
+      "kind": "development_pilot_prompts_v1.4",
+      "seal_sha256": "d01e108a9c4ffc6694e15b1069e1e2804c1529a684d7b10d622df468555f5191",
+      "interrupted": false,
+      "plan_sha256": "2386d8edbe7d3b2754223a5d313bb52d91ab17d8d4acf870ddb5a921796d9a8b",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "selection": {
+        "split": "development",
+        "months": [
+          "2024-05"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "Q3_momentum_20",
+          "L0_llm_no_retrieval",
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2024-05-31:pit_haf_final_protocol_v1.0",
+          "BID:2024-05-31:pit_haf_final_protocol_v1.0",
+          "DPM:2024-05-31:pit_haf_final_protocol_v1.0",
+          "FPT:2024-05-31:pit_haf_final_protocol_v1.0",
+          "GAS:2024-05-31:pit_haf_final_protocol_v1.0",
+          "HPG:2024-05-31:pit_haf_final_protocol_v1.0",
+          "MWG:2024-05-31:pit_haf_final_protocol_v1.0",
+          "PNJ:2024-05-31:pit_haf_final_protocol_v1.0",
+          "REE:2024-05-31:pit_haf_final_protocol_v1.0",
+          "SSI:2024-05-31:pit_haf_final_protocol_v1.0",
+          "TCB:2024-05-31:pit_haf_final_protocol_v1.0",
+          "VCB:2024-05-31:pit_haf_final_protocol_v1.0",
+          "VNM:2024-05-31:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "arms": [
+        "Q3_momentum_20",
+        "L0_llm_no_retrieval",
+        "L1_naive_lexical_rag",
+        "D2_ungated_rag",
+        "L2_pit_single_agent",
+        "HAF_pit_hierarchical"
+      ],
+      "summary": {
+        "samples": 13,
+        "directions": {
+          "D2_ungated_rag:ABSTAIN": 1,
+          "D2_ungated_rag:DOWN": 1,
+          "D2_ungated_rag:UP": 11,
+          "HAF_pit_hierarchical:DOWN": 3,
+          "HAF_pit_hierarchical:UP": 10,
+          "L0_llm_no_retrieval:ABSTAIN": 13,
+          "L1_naive_lexical_rag:DOWN": 1,
+          "L1_naive_lexical_rag:UP": 12,
+          "L2_pit_single_agent:UP": 13,
+          "Q3_momentum_20:DOWN": 4,
+          "Q3_momentum_20:UP": 9
+        },
+        "model_calls_issued": 140
+      },
+      "replayed": true,
+      "replay_commit": "9dd9c182ddb9688673df164a0f1b785e5155f326"
     }
   ],
   "development_diagnostic_evaluation": {

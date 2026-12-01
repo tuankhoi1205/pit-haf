@@ -222,6 +222,46 @@ L0 vẫn ABSTAIN ở mọi mẫu. HAF trừ L2 trên mẫu cả hai cùng trả 
 Vì vậy v1.3 không được chốt. Bộ v1.4 sửa ba chỗ này: viết đối xứng câu về lập trường, nói rõ quy
 tắc ABSTAIN trong lượt tổng hợp, và giới hạn độ dài `conflicts`.
 
+### Bộ prompt v1.4 (chỉ sửa trên tập phát triển)
+
+v1.4 giữ thứ tự sinh và định nghĩa của v1.3, và đổi ba chỗ:
+- Câu về lập trường nói cả hai chiều: thiếu tin tốt không phải tín hiệu xấu, thiếu tin xấu không
+  phải tín hiệu tốt. Prompt cũng nêu ví dụ tín hiệu tốt và xấu.
+- Prompt quyết định chỉ cho chọn UP hoặc DOWN khi bằng chứng cụ thể nghiêng về hướng đó, và nêu
+  các lý do ABSTAIN. Lượt tổng hợp thêm câu: neutral và insufficient không kéo về hướng nào.
+- Mỗi mục `conflicts` dài tối đa 100 ký tự.
+
+**Chạy thử** trên đúng 39 mẫu và 6 nhánh của pilot v1.3, ở commit `9dd9c18`. Ba run được replay ngay
+sau khi xong, mỗi tháng 51–56 phút.
+
+| Nhánh | v1.3: UP / DOWN / ABSTAIN | v1.3: Macro-F1 | v1.4: UP / DOWN / ABSTAIN | v1.4: Macro-F1 | v1.4: khoảng 95% |
+|---|---|---:|---|---:|---|
+| Q3 | 19 / 20 / 0 | 0,56 | 19 / 20 / 0 | 0,56 | – |
+| L1 | 30 / 5 / 4 | 0,51 | 31 / 6 / 2 | 0,48 | 0,33–0,64 |
+| D2 (không cổng) | 35 / 2 / 2 | 0,40 | 34 / 2 / 3 | 0,48 | 0,33–0,64 |
+| L2 | 33 / 3 / 3 | 0,48 | 36 / 3 / 0 | 0,39 | 0,29–0,53 |
+| HAF | 32 / 4 / 3 | 0,38 | 28 / 9 / 2 | 0,49 | 0,32–0,64 |
+
+Khoảng 95% lấy từ bootstrap theo mẫu (2.000 lần) và chỉ để thấy độ nhiễu. Khoảng tin cậy của
+protocol lấy theo khối tháng, mà pilot chỉ có 3 tháng. HAF trừ L2 trên mẫu cả hai cùng trả lời:
+−0,16 ở v1.2, −0,08 ở v1.3, +0,09 ở v1.4 (khoảng 95%: −0,06 tới 0,24).
+
+- **Phần đã sửa được:**
+  - Cả 413 lượt gọi đều đúng lược đồ, và không lượt nào chạm giới hạn 512 token.
+  - Lập trường kỹ thuật vẫn bám theo giá. Khi lợi suất 20 phiên dương: 7 positive, 10 neutral,
+    2 negative. Khi không dương: 7 negative, 12 neutral, 1 positive.
+  - HAF theo chuyên gia nghiêng rõ: 12/12 UP khi chỉ có một positive, 4/6 DOWN khi chỉ có một
+    negative.
+- **Phần chưa sửa được:**
+  - Chuyên gia cơ bản vẫn không lần nào ghi `negative` (8 positive, 22 neutral, 9 insufficient).
+    Chuyên gia tin tức ghi `negative` 1 lần (8 positive, 21 neutral, 9 insufficient).
+  - Khi không chuyên gia nào nghiêng, HAF vẫn chọn UP ở 9/13 mẫu, DOWN 3, ABSTAIN 1.
+  - L1, D2 và L2 vẫn chọn UP ở 31–36/39 mẫu. Ba nhánh này gọi model một lần và không có lượt tổng
+    hợp.
+  - 2 lượt có prompt cộng đầu ra vượt 4.096 token.
+
+Mọi chênh lệch Macro-F1 giữa v1.2, v1.3 và v1.4 đều nằm trong khoảng nhiễu của 39 mẫu.
+
 
 ## Robustness chỉ với báo cáo
 
