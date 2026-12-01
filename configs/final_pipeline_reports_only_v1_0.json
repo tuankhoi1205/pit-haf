@@ -41,5 +41,5 @@
   "max_calls": {"L0_llm_no_retrieval": 1, "L1_naive_lexical_rag": 1, "D2_ungated_rag": 1, "L2_pit_single_agent": 2, "HAF_pit_hierarchical": 6, "A5_no_verifier": 5, "A7_no_statement_tool": 6},
   "call_cache": "identical request bytes reuse the stored response of this run; reuse is recorded per arm",
   "test_split": "refused until the test-lock file names this config hash as reports_only_config_sha256 and the frozen prompt hash",
-  "prompt_version": "final_prompts_v1.2"
+  "prompt_version": "final_prompts_v1.3"
 }

@@ -10,6 +10,13 @@ test run exists yet; `configs/final_test_lock.json` does not exist, so the test 
 | `20261128T104815Z-f1e3833b` | v1.1 | 5 of 13 (2023-07) | interrupted when the session ended; sealed with `INTERRUPTED.json`, never evaluated |
 | `20261129T024749Z-36201670` | v1.2 | 12 (2023-07) | complete; replayed without model calls |
 | 11 runs `20261130T013733Z-90a7342f` … `20261130T094146Z-32094f72` | v1.2 | 142 (2023-08 … 2024-06, one run per month) | complete; each replayed right after it finished |
+| `20261201T021530Z-6e9ca82b`, `20261201T030459Z-c149688b`, `20261201T035653Z-592afcbd` | v1.3 | 39 (2023-09, 2024-01, 2024-05) | pilot of arms Q3, L0, L1, D2, L2, HAF; each replayed right after it finished |
+
+Prompt sets change in place during development, so a run replays with the code of its own
+prompt set: the v1.2 runs at commit `4dd2e15606f5e5d2c17eabe8f43cf9026902827b`
+(`replay_commit` in `manifest.json`), the v1.3 pilot at the commit that records it. The
+pipeline config differs between prompt sets only in `prompt_version`
+(`config_sha256_by_prompt_set`).
 
 The twelve v1.2 runs share one plan, prompt set and code hashes and cover all 154 labelled
 development samples. `manifest.json` pins each run's seal, plan, prompt and code hashes, and the
@@ -26,3 +33,9 @@ stance is ever positive; confidence takes two or three values. One risk call hit
 limit and was reused by HAF, A5 and A7 on the same sample. Seven calls, all in the 2023-07 run,
 decoded below 5 tokens/s (one through a 14-hour sleep) and are excluded from latency; none in the
 eleven 2023-08 … 2024-06 runs.
+
+Known behaviour of prompts v1.3 on the 39 pilot samples: the reasoning fields are written
+before each stance and direction, and the technical stance follows the sign of the 20-session
+return. The decisions flip to UP instead (HAF 32 UP / 4 DOWN / 3 ABSTAIN; L1, D2 and L2 alike),
+no fundamental or news stance is negative, and four risk calls hit the 512-token limit through
+unbounded `conflicts` strings.

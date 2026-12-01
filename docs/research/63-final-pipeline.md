@@ -4,7 +4,8 @@ Ngày 28/11/2026. Pipeline này chạy các nhánh của [protocol v1.0](61-fina
 trên dữ liệu của [tài liệu 62](62-final-market-and-publication-evidence.md). Cấu hình
 `configs/final_pipeline_v1_0.json` ghim hash của protocol, panel giá, registry ngày công bố
 v1.2, công cụ dòng BCTC và hai catalog. Bộ prompt nằm ở `src/pit_haf/research/final_prompts.py`
-(`final_prompts_v1.2`); hash của nó được ghi vào mọi run.
+(hiện là `final_prompts_v1.3`); hash của nó được ghi vào mọi run. Trên tập phát triển, bộ prompt
+được sửa tại chỗ, nên mỗi run chỉ replay được ở commit chứa bộ prompt của nó (xem data card).
 
 ```powershell
 .\run.ps1 final-statement-tool --build
@@ -169,8 +170,57 @@ từ tầng chuyên gia, và thấy được mà không cần nhãn.
 giây, L1 mất 19 giây.
 
 Đây là số trên tập phát triển, nơi protocol cho phép phát triển prompt. Chủ dự án chọn giữ prompt
-v1.2 cho trọn tập phát triển làm mốc. Có làm bộ prompt v1.3 trước khi chạy validation hay không là
-quyết định kế tiếp.
+v1.2 cho trọn tập phát triển làm mốc, rồi làm bộ prompt v1.3 trước khi chạy validation. Các run
+v1.2 replay ở commit `4dd2e15`.
+
+### Bộ prompt v1.3 (chỉ sửa trên tập phát triển)
+
+Có hai nguyên nhân của độ lệch DOWN, và cả hai đều thấy được mà không cần nhãn.
+- **Thứ tự sinh:** ngữ pháp JSON của runtime sinh các trường bắt buộc trước, theo thứ tự lược
+  đồ. Ở v1.2, `stance`, `direction`, `verdict` và `level` đều là bắt buộc, còn `claims` thì
+  không. Vì vậy model chốt lập trường hay hướng ở token đầu tiên, trước khi viết nhận định nào.
+  Ví dụ, ở mẫu ACB tháng 8/2023, chuyên gia tin tức ghi `negative` rồi mới viết rằng lợi nhuận
+  tăng 25%.
+- **Cách đặt nhiệm vụ:** câu "DOWN nếu không dương" nằm trong phần nhiệm vụ chung mà mọi vai trò
+  đều đọc, còn chuyên gia không có định nghĩa cho lập trường của mình.
+
+v1.3 sửa đúng hai chỗ đó:
+- Mọi trường đều bắt buộc. Trường lý giải (`claims`, `summary`, `note`, `risks`) đứng trước trường
+  kết luận, và lược đồ được đưa vào hash của bộ prompt.
+- Phần nhiệm vụ chung chỉ định nghĩa mục tiêu.
+- Prompt quyết định nói UP và DOWN ngang nhau, nêu khi nào ABSTAIN, và định nghĩa confidence là
+  xác suất hướng đã chọn đúng, từ 0,5 tới 1.
+- Prompt chuyên gia định nghĩa bốn lập trường.
+
+**Chạy thử** trên 3 tháng phát triển (9/2023, 1/2024, 5/2024; 39 mẫu, 22 nhãn UP), các nhánh Q3,
+L0, L1, D2, L2 và HAF. Ba run được replay ngay sau khi xong, mỗi tháng khoảng 51 phút. So với
+run v1.2 trên đúng các mẫu đó:
+
+| Nhánh | v1.2: UP / DOWN / ABSTAIN | v1.2: Macro-F1 | v1.3: UP / DOWN / ABSTAIN | v1.3: Macro-F1 |
+|---|---|---:|---|---:|
+| Q3 | 19 / 20 / 0 | 0,56 | 19 / 20 / 0 | 0,56 |
+| L1 | 8 / 22 / 9 | 0,47 | 30 / 5 / 4 | 0,51 |
+| D2 (không cổng) | 3 / 35 / 1 | 0,45 | 35 / 2 / 2 | 0,40 |
+| L2 | 12 / 25 / 2 | 0,54 | 33 / 3 / 3 | 0,48 |
+| HAF | 1 / 37 / 1 | 0,36 | 32 / 4 / 3 | 0,38 |
+
+L0 vẫn ABSTAIN ở mọi mẫu. HAF trừ L2 trên mẫu cả hai cùng trả lời: −0,16 ở v1.2, −0,08 ở v1.3.
+
+- **Phần đã sửa được:** model viết lý giải trước kết luận. Lập trường kỹ thuật bám theo giá: khi
+  lợi suất 20 phiên dương thì 12 positive, 7 neutral và không có negative; khi không dương thì
+  5 negative, 13 neutral, 2 positive.
+- **Phần mới hỏng:** độ lệch đổi chiều sang UP ở mọi nhánh LLM, kể cả L1 và D2 vốn không có
+  chuyên gia. Nguyên nhân thấy được mà không cần nhãn:
+  - Chuyên gia cơ bản và tin tức không lần nào ghi `negative` (cơ bản 10 positive, 20 neutral;
+    tin tức 8 positive, 21 neutral), vì câu "thiếu tin tốt không phải tín hiệu xấu" chỉ nói một
+    chiều.
+  - HAF chọn UP ở 9/11 mẫu mà không chuyên gia nào nghiêng về bên nào, dù prompt bảo ABSTAIN khi
+    bằng chứng không nghiêng về hướng nào.
+- **Lượt hỏng:** 4 lượt rủi ro bị cắt vì vượt 512 token (trường `conflicts` không giới hạn độ
+  dài), và 3 lượt có prompt cộng đầu ra vượt 4.096 token.
+
+Vì vậy v1.3 không được chốt. Bộ v1.4 sửa ba chỗ này: viết đối xứng câu về lập trường, nói rõ quy
+tắc ABSTAIN trong lượt tổng hợp, và giới hạn độ dài `conflicts`.
 
 
 ## Robustness chỉ với báo cáo

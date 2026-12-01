@@ -161,3 +161,20 @@ def test_test_split_needs_a_lock_naming_config_and_prompts(tmp_path):
         fp.guard_test(tmp_path, raw, "test")
     fp.guard_test(tmp_path, raw, "development")
     assert prompts.PROMPT_VERSION == PLAN.prompt_version
+
+
+def test_every_schema_field_is_required_and_verdict_fields_come_last():
+    # The JSON grammar emits required fields first, in schema order: the reasoning must precede
+    # the stance, direction, verdict or risk level it supports.
+    last = {"Decision": ["direction", "confidence", "abstain_reason"], "Findings": ["stance"],
+            "Verdict": ["verdict"], "Risk": ["level"]}  # fmt: skip
+    for schema in (prompts.Decision, prompts.Findings, prompts.Verdict, prompts.Risk):
+        body = schema.model_json_schema()
+        fields = list(body["properties"])
+        assert body["required"] == fields
+        assert fields[-len(last[schema.__name__]) :] == last[schema.__name__]
+    assert prompts.Verification.model_json_schema()["required"] == ["verdicts"]
+    assert (
+        "không dương" not in prompts.TASK
+        and "BẰNG CHỨNG:\n{evidence}\n\nTrả JSON" in prompts.SYNTHESIS
+    )

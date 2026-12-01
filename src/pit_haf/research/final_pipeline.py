@@ -84,7 +84,7 @@ class Plan(Contract):
     max_calls: dict[str, int]
     call_cache: str
     test_split: str
-    prompt_version: Literal["final_prompts_v1.2"]
+    prompt_version: Literal["final_prompts_v1.3"]
 
 
 def canonical(value):
