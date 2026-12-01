@@ -14,7 +14,7 @@ test run exists yet; `configs/final_test_lock.json` does not exist, so the test 
 
 Prompt sets change in place during development, so a run replays with the code of its own
 prompt set: the v1.2 runs at commit `4dd2e15606f5e5d2c17eabe8f43cf9026902827b`
-(`replay_commit` in `manifest.json`), the v1.3 pilot at the commit that records it. The
+(`replay_commit` in `manifest.json`), the v1.3 pilot at `683ef54ff76c28af6f78faa68280dfabd4e5ef99`. The
 pipeline config differs between prompt sets only in `prompt_version`
 (`config_sha256_by_prompt_set`).
 

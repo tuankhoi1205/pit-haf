@@ -1,4 +1,4 @@
-"""Frozen prompts and output schemas of the final protocol arms (prompt set v1.3).
+"""Frozen prompts and output schemas of the final protocol arms (prompt set v1.4).
 
 v1.1 (development only, before any validation or test run): output limits shrink so a full
 answer fits the 512-token budget (v1.0 smoke run: a synthesis hit the length limit), and the
@@ -14,6 +14,15 @@ no specialist stance was ever positive and the hierarchical arms answered DOWN o
 - The shared task said "DOWN if not positive" to every role, and specialists had no definition
   of their stance. The task now only defines the target; decision prompts state that UP and
   DOWN are symmetric and what confidence means, and role prompts define each stance.
+v1.4 (development only, before any validation or test run): the v1.3 pilot (39 samples) flipped
+every LLM arm to UP. Three causes did not need labels to see:
+- The stance rule said only that a lack of good news is not bad news; it now says both ways.
+  No fundamental or news stance had been negative.
+- The hierarchical synthesis chose UP on 9 of 11 samples where no specialist leaned either
+  way. Decision prompts now allow UP or DOWN only when specific evidence leans that way, and
+  name the abstain reasons.
+- Four risk calls hit the 512-token limit through unbounded conflict strings; each conflict is
+  now at most 100 characters.
 
 Every LLM arm sees only the evidence block it is given; evidence IDs are R* (report
 passages), N* (news passages), F* (statement lines) and T (price summary). Claims must cite
@@ -22,11 +31,11 @@ prompt version, never an in-place edit after validation or test outputs exist. R
 an earlier prompt set replay at the commit that recorded them.
 """
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-PROMPT_VERSION = "final_prompts_v1.3"
+PROMPT_VERSION = "final_prompts_v1.4"
 
 
 class Strict(BaseModel):
@@ -67,7 +76,7 @@ class Verification(Strict):
 
 class Risk(Strict):
     risks: list[Claim] = Field(max_length=3)
-    conflicts: list[str] = Field(max_length=3)
+    conflicts: list[Annotated[str, Field(max_length=100)]] = Field(max_length=3)
     level: Literal["elevated", "normal", "insufficient"]
 
 
@@ -84,10 +93,11 @@ TASK = (
 )
 
 RULES = (
-    "Viết claims và summary trước, rồi mới chọn direction. UP và DOWN ngang nhau: thiếu tin tốt "
-    "không phải lý do chọn DOWN, thiếu tin xấu không phải lý do chọn UP. ABSTAIN khi bằng chứng "
-    "không đủ hoặc không nghiêng về hướng nào. confidence là xác suất direction đúng, từ 0,5 tới "
-    '1. abstain_reason là "none" trừ khi direction là ABSTAIN.'
+    "Viết claims và summary trước, rồi mới chọn direction. UP và DOWN ngang nhau: chỉ chọn UP "
+    "hoặc DOWN khi bằng chứng cụ thể nghiêng về hướng đó; thiếu tin tốt không phải lý do chọn "
+    "DOWN, thiếu tin xấu không phải lý do chọn UP. Nếu bằng chứng không nghiêng rõ, chọn ABSTAIN. "
+    "confidence là xác suất direction đúng, từ 0,5 tới 1. abstain_reason: missing_evidence, "
+    'unresolved_conflict hoặc low_confidence khi ABSTAIN, "none" khi chọn UP hoặc DOWN.'
 )
 
 STANCE = (
@@ -95,7 +105,8 @@ STANCE = (
     "trong 5 phiên tới: positive nếu nghiêng về tăng, negative nếu nghiêng về giảm, neutral nếu "
     "không nghiêng rõ, insufficient nếu không có bằng chứng liên quan. Đọc bằng chứng theo đúng "
     "nội dung: lợi nhuận tăng, vượt kế hoạch, hợp đồng mới là tín hiệu tốt; lỗ, nợ xấu tăng, bị "
-    "xử phạt là tín hiệu xấu. Thiếu tin tốt không phải tín hiệu xấu."
+    "xử phạt là tín hiệu xấu. Thiếu tin tốt không phải tín hiệu xấu, thiếu tin xấu không phải "
+    "tín hiệu tốt."
 )
 
 ANSWER = "Trả JSON: claims (≤3, mỗi claim ≤200 ký tự, trích ID), summary, direction, confidence, abstain_reason."
@@ -147,13 +158,15 @@ RISK = (
     "thuẫn đáng kể có trong bằng chứng, không nêu rủi ro chung của mọi doanh nghiệp. level: "
     "elevated nếu có rủi ro cụ thể đáng kể, normal nếu không, insufficient nếu không đủ bằng "
     "chứng.\n\nNHẬN ĐỊNH:\n{claims}\n\nBẰNG CHỨNG:\n{evidence}\n\n"
-    "Trả JSON: risks (≤3, mỗi risk trích ID), conflicts (≤3), level."
+    "Trả JSON: risks (≤3, mỗi risk trích ID), conflicts (≤3, mỗi mục ≤100 ký tự), level."
 )
 
 SYNTHESIS = (
-    "{task}\n\nVai trò: tổng hợp. Kết hợp đánh giá của các chuyên gia và kiểm soát rủi ro thành "
-    "quyết định; cân nhắc từng lập trường theo độ mạnh của bằng chứng, neutral và insufficient "
-    "không kéo về hướng nào. " + RULES + "\n\nĐÁNH GIÁ CHUYÊN GIA:\n{findings}\n\nRỦI RO:\n{risk}"
+    "{task}\n\nVai trò: tổng hợp. Kết hợp đánh giá của các chuyên gia và rủi ro thành quyết "
+    "định. neutral và insufficient không kéo về hướng nào; nếu không chuyên gia nào nghiêng rõ "
+    "hoặc hai bên cân bằng, chọn ABSTAIN. "
+    + RULES
+    + "\n\nĐÁNH GIÁ CHUYÊN GIA:\n{findings}\n\nRỦI RO:\n{risk}"
     "\n\nBẰNG CHỨNG:\n{evidence}\n\n" + ANSWER
 )
 

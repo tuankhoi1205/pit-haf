@@ -178,3 +178,15 @@ def test_every_schema_field_is_required_and_verdict_fields_come_last():
         "không dương" not in prompts.TASK
         and "BẰNG CHỨNG:\n{evidence}\n\nTrả JSON" in prompts.SYNTHESIS
     )
+
+
+def test_earlier_prompt_sets_stay_readable_but_only_the_current_one_runs():
+    raw = (ROOT / fp.PROFILE).read_bytes().replace(b"STATEMENT_RUN", b"20261128T000000Z-00000000")
+    old = fp.Plan.model_validate_json(
+        raw.replace(prompts.PROMPT_VERSION.encode(), b"final_prompts_v1.2")
+    )
+    with pytest.raises(ValueError, match="other than the current"):
+        fp.runnable(old)
+    fp.runnable(PLAN)
+    conflicts = prompts.Risk.model_json_schema()["properties"]["conflicts"]
+    assert conflicts["items"]["maxLength"] == 100 and conflicts["maxItems"] == 3

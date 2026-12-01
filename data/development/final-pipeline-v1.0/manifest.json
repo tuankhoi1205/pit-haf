@@ -705,7 +705,8 @@
         },
         "model_calls_issued": 135
       },
-      "replayed": true
+      "replayed": true,
+      "replay_commit": "683ef54ff76c28af6f78faa68280dfabd4e5ef99"
     },
     {
       "run": "20261201T030459Z-c149688b",
@@ -762,7 +763,8 @@
         },
         "model_calls_issued": 138
       },
-      "replayed": true
+      "replayed": true,
+      "replay_commit": "683ef54ff76c28af6f78faa68280dfabd4e5ef99"
     },
     {
       "run": "20261201T035653Z-592afcbd",
@@ -817,7 +819,8 @@
         },
         "model_calls_issued": 140
       },
-      "replayed": true
+      "replayed": true,
+      "replay_commit": "683ef54ff76c28af6f78faa68280dfabd4e5ef99"
     }
   ],
   "development_diagnostic_evaluation": {
@@ -1722,6 +1725,7 @@
   ],
   "config_sha256_by_prompt_set": {
     "final_prompts_v1.2": "7a932d174e0bf0f7c633db33ecb680852551d93fbae8c772be0a41034292c749",
-    "final_prompts_v1.3": "eb32b0410362474835ff30269f1bc35583c5923d7acd9b8b46f2f97dce830e72"
+    "final_prompts_v1.3": "eb32b0410362474835ff30269f1bc35583c5923d7acd9b8b46f2f97dce830e72",
+    "final_prompts_v1.4": "2386d8edbe7d3b2754223a5d313bb52d91ab17d8d4acf870ddb5a921796d9a8b"
   }
 }

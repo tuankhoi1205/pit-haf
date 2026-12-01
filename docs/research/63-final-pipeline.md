@@ -4,7 +4,7 @@ Ngày 28/11/2026. Pipeline này chạy các nhánh của [protocol v1.0](61-fina
 trên dữ liệu của [tài liệu 62](62-final-market-and-publication-evidence.md). Cấu hình
 `configs/final_pipeline_v1_0.json` ghim hash của protocol, panel giá, registry ngày công bố
 v1.2, công cụ dòng BCTC và hai catalog. Bộ prompt nằm ở `src/pit_haf/research/final_prompts.py`
-(hiện là `final_prompts_v1.3`); hash của nó được ghi vào mọi run. Trên tập phát triển, bộ prompt
+(hiện là `final_prompts_v1.4`); hash của nó được ghi vào mọi run. Trên tập phát triển, bộ prompt
 được sửa tại chỗ, nên mỗi run chỉ replay được ở commit chứa bộ prompt của nó (xem data card).
 
 ```powershell

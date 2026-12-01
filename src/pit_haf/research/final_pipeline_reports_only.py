@@ -57,6 +57,7 @@ def build(root, split, *, months=None, tickers=None, limit=None, adapter=None, t
     root = root.resolve()
     raw = (root / PROFILE).read_bytes()
     plan = fp.Plan.model_validate_json(raw)
+    fp.runnable(plan)
     check(fp.Plan.model_validate_json((root / fp.PROFILE).read_bytes()), plan)
     guard(root, raw, split)
     if adapter is not None and not test_fixture:

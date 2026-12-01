@@ -84,7 +84,13 @@ class Plan(Contract):
     max_calls: dict[str, int]
     call_cache: str
     test_split: str
-    prompt_version: Literal["final_prompts_v1.3"]
+    # Earlier sets stay readable so the evaluator can read their runs; only the current set runs.
+    prompt_version: Literal["final_prompts_v1.2", "final_prompts_v1.3", "final_prompts_v1.4"]
+
+
+def runnable(plan):
+    if plan.prompt_version != prompts.PROMPT_VERSION:
+        raise ValueError("The config names a prompt set other than the current one")
 
 
 def canonical(value):
@@ -508,6 +514,7 @@ def build(root, split, *, months=None, tickers=None, limit=None, arms=None, conf
     root = root.resolve()
     raw = config_bytes if config_bytes is not None else (root / PROFILE).read_bytes()
     plan = Plan.model_validate_json(raw)
+    runnable(plan)
     guard_test(root, raw, split)
     if adapter is not None and not test_fixture:
         raise ValueError("An injected model adapter requires an explicit test fixture")
