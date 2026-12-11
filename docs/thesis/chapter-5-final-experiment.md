@@ -33,7 +33,8 @@ Cả ba được đo trên tập test. Khoảng tin cậy chứa 0 được báo
 Nhãn chính là `close(s4) / open(s0) − 1` trên giá thô của một vendor, với s0 là phiên đầu tiên
 sau phiên quyết định. Nhãn là UP nếu dương, còn lại là DOWN. Mẫu không có nhãn được giữ cùng lý
 do: thiếu hoặc cách ly bar, không đủ phiên, có ngày giao dịch không hưởng quyền trong cửa sổ,
-hoặc giá vào không dương. Có 379/390 mẫu có nhãn, trong đó 153/156 mẫu test (mục 3.2.4). Horizon
+hoặc giá vào không dương. Có 379/390 mẫu có nhãn: 154 mẫu phát triển, 76/78 mẫu validation và
+149/156 mẫu test. Các mẫu thiếu nhãn đều có ngày giao dịch không hưởng quyền trong cửa sổ. Horizon
 1 và 20 phiên là robustness đã khóa trước.
 
 ## 5.3. Cổng thời gian và bằng chứng
@@ -68,6 +69,10 @@ sẵn trong trọng số. Chọn năm 2025 làm test chỉ giảm, không loại
 Mọi nhánh LLM dùng Qwen3:4b qua Ollama với digest đã ghim, temperature 0, seed 42, không
 thinking, ngữ cảnh 4.096 token, tối đa 512 token đầu ra và không retry. Đầu ra là JSON theo
 lược đồ cố định.
+- **Model:** tag này là Qwen3-4B-Thinking-2507, lượng tử Q4_K_M. Ngữ pháp JSON buộc model viết
+  JSON ngay từ token đầu, nên không lượt gọi nào sinh phần suy luận.
+- **Runtime:** validation và test chạy trên cùng Ollama 0.40.21. Đổi phiên bản runtime làm đổi
+  văn bản đầu ra (tài liệu nghiên cứu 63).
 - **Lưu và replay:** mọi request và phản hồi được lưu nguyên văn. Replay dựng lại từng mẫu từ dữ
   liệu đã niêm phong mà không gọi model.
 - **Kiểm nhận định:** quy tắc tất định kiểm hai điều. Thứ nhất, ID được trích phải có trong bằng
@@ -98,9 +103,9 @@ nhánh không thể trông tốt hơn chỉ nhờ từ chối mẫu khó; covera
 | Thành phần | Trạng thái |
 |---|---|
 | Protocol, chia tập, universe, nhãn | Khóa ở `configs/final_protocol_v1_0.json` ngày 27/11/2026 |
-| Bộ prompt | v1.2; v1.1 và v1.2 chỉ sửa giới hạn độ dài đầu ra sau các lượt chạy thử trên phát triển |
-| Lựa chọn đo lường phụ | `configs/final_evaluation_v1_1.json`, ghi trước mọi run validation |
-| Mẫu nhãn người RQ3 | 30/153 mẫu test, rút bằng seed cố định từ lịch và trạng thái nhãn, trước khi có đầu ra test |
+| Bộ prompt | v1.4, chốt ngày 07/12/2026 trước validation; v1.1–v1.4 chỉ được sửa dựa trên tập phát triển |
+| Lựa chọn đo lường phụ | `configs/final_evaluation_v1_2.json`, ghi trước mọi run validation |
+| Mẫu nhãn người RQ3 | 30/149 mẫu test có nhãn, rút bằng seed cố định từ lịch và trạng thái nhãn, trước khi có đầu ra test |
 | Robustness chỉ báo cáo | `configs/final_pipeline_reports_only_v1_0.json`, chỉ khác cấu hình chính ở tin tức và danh sách nhánh |
 | Ngưỡng abstention, ngưỡng Q4 | Chọn trên validation theo quy tắc đã ghi |
 | Khóa test | Tập test bị runner từ chối cho tới khi có file khóa ghi hash cấu hình và bộ prompt |
@@ -124,6 +129,8 @@ Chưa có. Mục này được viết sau khi chạy test và sau khi có nhãn 
   khi chấm lại 20% số dòng, không gọi là đồng thuận giữa nhiều người chấm.
 - **Model nhỏ:** Qwen3:4b với ngữ cảnh 4.096 token giới hạn lượng bằng chứng mỗi lượt gọi. Kết
   quả không suy rộng cho model lớn hơn.
+- **Model dùng khác chế độ huấn luyện:** bản Thinking chạy không suy luận. Kết quả không nói lên
+  năng lực của model khi được suy luận.
 - **Chi phí giao dịch chưa đầy đủ:** chưa có trượt giá, lô 100 cổ phiếu, thanh khoản hay biên độ
   trần/sàn.
 - **Cỡ mẫu:** 12 khối tháng test cho khoảng tin cậy rộng. Một khác biệt nhỏ có thể không phân

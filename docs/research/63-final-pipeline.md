@@ -4,8 +4,9 @@ Ngày 28/11/2026. Pipeline này chạy các nhánh của [protocol v1.0](61-fina
 trên dữ liệu của [tài liệu 62](62-final-market-and-publication-evidence.md). Cấu hình
 `configs/final_pipeline_v1_0.json` ghim hash của protocol, panel giá, registry ngày công bố
 v1.2, công cụ dòng BCTC và hai catalog. Bộ prompt nằm ở `src/pit_haf/research/final_prompts.py`
-(hiện là `final_prompts_v1.4`); hash của nó được ghi vào mọi run. Trên tập phát triển, bộ prompt
-được sửa tại chỗ, nên mỗi run chỉ replay được ở commit chứa bộ prompt của nó (xem data card).
+(`final_prompts_v1.4`, đã chốt trước validation); hash của nó được ghi vào mọi run. Trên tập
+phát triển, bộ prompt được sửa tại chỗ, nên mỗi run chỉ replay được ở commit chứa bộ prompt của
+nó (xem data card).
 
 ```powershell
 .\run.ps1 final-statement-tool --build
@@ -261,6 +262,93 @@ protocol lấy theo khối tháng, mà pilot chỉ có 3 tháng. HAF trừ L2 tr
   - 2 lượt có prompt cộng đầu ra vượt 4.096 token.
 
 Mọi chênh lệch Macro-F1 giữa v1.2, v1.3 và v1.4 đều nằm trong khoảng nhiễu của 39 mẫu.
+
+## Chốt bộ prompt v1.4 và runtime
+
+Ngày 07/12/2026, bộ v1.4 được chốt ở commit `f08ce04`, trước run validation đầu tiên. Từ đó
+prompt, lược đồ và pipeline không đổi.
+- **Hash:** prompt `2be94f8e…`, cấu hình `2386d8ed…`.
+- **Phạm vi:** validation và test dùng đúng bộ này.
+
+**Model thật sự là bản Thinking.** Tag `qwen3:4b` trỏ tới Qwen3-4B-Thinking-2507, lượng tử
+Q4_K_M, digest `359d7dd4…`. Pipeline gửi `think: false` và đưa lược đồ JSON vào `format`, nên
+ngữ pháp buộc model viết JSON ngay từ token đầu. Kiểm trên cả 413 lượt gọi của pilot v1.4:
+- không lượt nào có trường `thinking`;
+- nội dung đều là JSON thuần;
+- mỗi token đầu ra ứng với 2,3–3,5 ký tự, khớp với độ dài JSON.
+
+Như vậy model chạy không suy luận, đúng như protocol ghi. Nhưng đây là chế độ khác với chế độ
+model được huấn luyện, và đó là một giới hạn của kết quả.
+
+**Ollama tự cập nhật từ 0.40.19 lên 0.40.21** sau pilot v1.4. Mọi run phát triển và pilot chạy
+trên 0.40.19 (ghi ở `model/version.response.raw` của từng run).
+- **Gửi lại 3 request pilot đã lưu trên 0.40.21:** cả 3 cho văn bản khác, độ giống 0,88, 0,99
+  và 0,91. Hướng dự báo giữ nguyên, một confidence đổi từ 0,8 sang 0,75.
+- **Tính tất định:** cùng một request gửi hai lần trên 0.40.21 cho kết quả giống hệt.
+- **Hệ quả:** run phát triển chỉ dựng lại được bằng replay từ phản hồi đã lưu, không tái tạo được
+  bằng cách gọi lại model.
+- **Validation và test phải cùng phiên bản,** vì ngưỡng chọn trên validation được áp cho test.
+  Cả 6 run validation ghi 0.40.21. File khóa test chỉ ghim digest model, không ghim phiên bản
+  runtime, nên phiên bản phải được kiểm tay trước khi chạy test.
+
+## Tập validation với prompt v1.4
+
+**Các run:** 6 run, mỗi tháng 7–12/2024 một run, đủ 8 nhánh, chạy ngày 07–08/12/2026 ở commit
+`f08ce04`. Mỗi run được replay ngay sau khi xong.
+- **Mẫu:** phủ 76/78 mẫu validation, đúng số mẫu có nhãn. Hai mẫu không có nhãn vì có ngày giao
+  dịch không hưởng quyền trong cửa sổ: FPT 29/11/2024 và PNJ 30/09/2024.
+- **Nhãn:** 17 UP, 59 DOWN.
+- **Lượt gọi:** 947 lượt, tất cả đúng lược đồ, không lượt nào hỏng.
+- **Máy ngủ:** máy ngủ khoảng 9 giờ giữa run tháng 8. Lượt gọi đang chạy lúc đó bị kéo dài, và
+  quy tắc độ trễ của cấu hình đánh giá v1.2 đã loại nó (HAF và A7 dùng chung lượt này).
+- **Đánh giá:** `outputs/final-evaluations-v11/20261211T065403Z-4d1970b8`, cấu hình đánh giá v1.2,
+  6 khối tháng.
+
+| Nhánh | UP / DOWN / ABSTAIN | Coverage | Macro-F1 | Balanced acc. | MCC | Có số không khớp |
+|---|---|---:|---:|---:|---:|---:|
+| Q3 | 41 / 35 / 0 | 1,00 | 0,50 | 0,57 | 0,12 | – |
+| Q4 (fit trên phát triển) | 54 / 22 / 0 | 1,00 | 0,43 | 0,57 | 0,13 | – |
+| L0 | 0 / 0 / 76 | 0,00 | – | – | – | – |
+| L1 | 70 / 4 / 2 | 0,97 | 0,23 | 0,50 | −0,01 | 0,08 |
+| D2 (không cổng) | 66 / 4 / 6 | 0,92 | 0,22 | 0,49 | −0,02 | 0,13 |
+| L2 | 75 / 0 / 1 | 0,99 | 0,18 | 0,50 | 0,00 | 0,15 |
+| HAF | 62 / 4 / 10 | 0,87 | 0,26 | 0,54 | 0,13 | 0,12 |
+| A5 | 60 / 5 / 11 | 0,86 | 0,28 | 0,55 | 0,15 | 0,13 |
+| A7 | 66 / 4 / 6 | 0,92 | 0,25 | 0,54 | 0,13 | 0,11 |
+
+Mọi nhánh LLM có citation validity 1,00.
+
+**Hướng trả lời:** mọi nhánh LLM gần như luôn chọn UP, trong khi 59/76 nhãn là DOWN. Vì vậy
+Macro-F1 của chúng thấp hơn cả Q3 và Q4. Độ lệch UP đã thấy ở pilot v1.4 (L1, D2 và L2 chọn UP ở
+31–36/39 mẫu phát triển). Ở validation, độ lệch đó gặp một giai đoạn phần lớn nhãn là DOWN.
+
+**Confidence không tách được đúng với sai:** ECE 0,49–0,55, Brier 0,41–0,48.
+
+**Ngưỡng chọn trên validation,** sẽ được áp nguyên cho test:
+- **Abstention:** ngưỡng 0 cho mọi nhánh LLM. Không ngưỡng cao hơn nào cho Macro-F1 cao hơn trên
+  mẫu được trả lời khi vẫn giữ coverage ≥ 0,5, nên ngưỡng này không thêm ABSTAIN nào.
+- **Q4:** ngưỡng xác suất 0,657, balanced accuracy 0,57 trên validation.
+
+**Chẩn đoán endpoint** (chưa phải kết quả, bootstrap theo 6 khối tháng):
+- **RQ1:** D2 thấy 48% đoạn văn từ tài liệu chưa khả dụng hoặc chưa chứng minh được ngày, L1 thấy
+  0%. Hiệu 0,48, khoảng [0,47; 0,49].
+- **RQ2:** HAF trừ L2 trên mẫu cả hai cùng trả lời bằng +0,08, khoảng [0,02; 0,13]. HAF hơn chủ
+  yếu vì có vài DOWN và ABSTAIN, còn L2 gần như toàn UP.
+- **D2 trừ L1 (Macro-F1):** 0,00, khoảng [−0,06; 0,06].
+
+**Horizon khác:**
+- 1 phiên: các nhánh LLM 0,18–0,26, Q3 0,58.
+- 20 phiên (55 mẫu có nhãn): HAF 0,44, A5 0,42, L2 0,30, Q3 0,54, Q4 0,60.
+
+**Danh mục,** sau phí, từ 01/08/2024 tới 08/01/2025:
+- Các nhánh LLM lỗ từ 6,8% tới 8,8% (HAF −7,4%, L2 −8,8%).
+- Q3 −4,6%, Q4 −6,1%.
+- Mua và giữ đều 13 mã −1,3%, VNINDEX −0,3%.
+
+**Chi phí:** HAF dùng 5,8 lượt gọi mỗi mẫu, trung vị 137 giây mỗi mẫu (p95 169 giây). L2 mất 53
+giây, L1 mất 23 giây.
+
+Đây là số validation, chỉ dùng để chọn ngưỡng. Kết quả của khóa luận là số test.
 
 
 ## Robustness chỉ với báo cáo

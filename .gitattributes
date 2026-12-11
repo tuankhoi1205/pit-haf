@@ -234,6 +234,7 @@ src/pit_haf/research/final_pipeline.py text eol=lf
 tests/test_final_pipeline.py text eol=lf
 data/development/final-statement-tool-v1.0/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 data/development/final-pipeline-v1.0/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/validation/final-pipeline-v1.0/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 src/pit_haf/research/final_evaluation.py text eol=lf
 tests/test_final_evaluation.py text eol=lf
 configs/final_evaluation_v1_1.json text eol=lf

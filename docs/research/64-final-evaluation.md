@@ -48,7 +48,7 @@ một lựa chọn phụ.
 ## Nhãn người cho RQ3
 
 `final_claim_labels` lo phần chuẩn bị cho nhãn người, nhưng không bao giờ tự ghi nhãn. Cấu hình
-`configs/final_claim_labels_v1_0.json` đã rút trước 30/153 mẫu test có nhãn bằng seed 20261127.
+`configs/final_claim_labels_v1_0.json` đã rút trước 30/149 mẫu test có nhãn bằng seed 20261127.
 Lượt rút chỉ dựa vào lịch và trạng thái nhãn, không đọc giá trị nhãn, và diễn ra khi chưa có
 đầu ra test nào. Lệnh `--draw` kiểm lại lượt rút.
 
