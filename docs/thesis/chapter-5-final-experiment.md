@@ -108,7 +108,7 @@ nhánh không thể trông tốt hơn chỉ nhờ từ chối mẫu khó; covera
 | Mẫu nhãn người RQ3 | 30/149 mẫu test có nhãn, rút bằng seed cố định từ lịch và trạng thái nhãn, trước khi có đầu ra test |
 | Robustness chỉ báo cáo | `configs/final_pipeline_reports_only_v1_0.json`, chỉ khác cấu hình chính ở tin tức và danh sách nhánh |
 | Ngưỡng abstention, ngưỡng Q4 | Chọn trên validation theo quy tắc đã ghi |
-| Khóa test | Tập test bị runner từ chối cho tới khi có file khóa ghi hash cấu hình và bộ prompt |
+| Khóa test | `configs/final_test_lock.json`, ghi ngày 11/12/2026 từ 6 run validation; runner từ chối tập test nếu hash cấu hình hoặc bộ prompt khác file khóa |
 
 Mỗi nhánh chạy test đúng một lần. Nếu phải chạy lại vì sự cố, đó là một run mới có ghi lý do, và
 run cũ cùng lỗi được giữ. Không được sửa prompt, quy tắc, ngưỡng hoặc mẫu sau khi xem đầu ra

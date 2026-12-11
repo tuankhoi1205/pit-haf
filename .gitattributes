@@ -248,4 +248,5 @@ src/pit_haf/research/final_pipeline_reports_only.py text eol=lf
 tests/test_final_pipeline_reports_only.py text eol=lf
 src/pit_haf/research/final_test_lock.py text eol=lf
 tests/test_final_test_lock.py text eol=lf
+configs/final_test_lock.json text eol=lf
 configs/final_evaluation_v1_2.json text eol=lf

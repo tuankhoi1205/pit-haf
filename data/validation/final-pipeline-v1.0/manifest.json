@@ -1234,6 +1234,11 @@
     }
   },
   "test_split_run": false,
-  "test_lock_written": false,
-  "redistributed_model_outputs": false
+  "test_lock_written": true,
+  "redistributed_model_outputs": false,
+  "test_lock": {
+    "path": "configs/final_test_lock.json",
+    "sha256": "800612ab6cf9fbb18ab0c8b3778e6d720a1866c9ac00f7448a2ebf4c285c8c5a",
+    "locked_at": "2026-12-11T07:50:14+00:00"
+  }
 }

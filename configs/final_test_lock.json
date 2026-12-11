@@ -1,0 +1,22 @@
+{
+  "protocol": "final_test_lock_v1.0",
+  "final_protocol_sha256": "b116e89e72ca28afd83652e437b85f7ffc859cf460b2aedce4a33d2ea7f157f9",
+  "config_sha256": "2386d8edbe7d3b2754223a5d313bb52d91ab17d8d4acf870ddb5a921796d9a8b",
+  "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+  "prompt_version": "final_prompts_v1.4",
+  "reports_only_config_sha256": "4d7f102f8d8340d68fcc90280fe2bc90e60a2716e684bcd67711054422212437",
+  "evaluation_config_sha256": "272f9a8ef6017e7f1904a61adb114cd77a5d6fc801cf84ae94a4daeecdc3f787",
+  "claim_labels_config_sha256": "1c9f12c9b608c843bde629ea6eed3c44fe07065651218957bfd1ebad1d298009",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "validation_runs": {
+    "20261207T144814Z-19aa0372": "173f49a4d6191be893c613b9160cef603eaaff8ab77ac96dec9037902898787e",
+    "20261207T155125Z-73547e89": "db7d95dff94acb53a888371b0bc1d0574d859a74e035a48d64b18618387e6ce3",
+    "20261208T020018Z-7ce0bffb": "d83c00d415e7e34f1509825a17b81f2e99fadcc204b0aa9c6e63b2af88b2240b",
+    "20261208T025929Z-3a36d038": "a8f6b5dfd3d7531d130c6eab3d0e176a6900dba91b500f4c4ecbcfb06740bd10",
+    "20261208T040415Z-a8304c08": "08ea9f226a67acfebcf5964e313d4297aa934e484d47913edcfd5f071cd3c4a9",
+    "20261208T045552Z-8e17e0f9": "c9a0c938878c1e20e69e8aaea4b9233d50f66a4cbabcbadb9d84cac263e91bda"
+  },
+  "validation_samples": 76,
+  "rules": "one test run per arm; a rerun is a new recorded run with its reason; no change to prompts, rules, thresholds or samples after test outputs exist",
+  "locked_at": "2026-12-11T07:50:14+00:00"
+}

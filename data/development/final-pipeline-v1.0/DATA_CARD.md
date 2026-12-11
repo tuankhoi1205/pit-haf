@@ -2,8 +2,8 @@
 
 Runs of the final arms (Q3, L0, L1, D2, L2, HAF, A5, A7) through the temporal gate, with every
 model request and raw response stored under `outputs/final-runs/<run>/calls/`. The validation
-runs with the frozen prompts v1.4 are described in `data/validation/final-pipeline-v1.0/`. No
-test run exists; `configs/final_test_lock.json` does not exist, so the test split is refused.
+runs with the frozen prompts v1.4 and the test lock written from them are described in
+`data/validation/final-pipeline-v1.0/`.
 
 | Run | Prompts | Samples | Status |
 |---|---|---:|---|

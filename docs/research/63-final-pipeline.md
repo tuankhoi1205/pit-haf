@@ -350,6 +350,15 @@ giây, L1 mất 23 giây.
 
 Đây là số validation, chỉ dùng để chọn ngưỡng. Kết quả của khóa luận là số test.
 
+**Khóa test:** ngày 11/12/2026, `final_test_lock --write` ghi `configs/final_test_lock.json` từ
+đúng 6 run này. File khóa ghi:
+- hash cấu hình, bộ prompt v1.4, cấu hình reports-only, cấu hình đánh giá v1.2 và cấu hình nhãn
+  người;
+- digest model;
+- seal của từng run validation.
+
+Từ đây prompt, quy tắc, ngưỡng và mẫu không đổi cho tập test.
+
 
 ## Robustness chỉ với báo cáo
 

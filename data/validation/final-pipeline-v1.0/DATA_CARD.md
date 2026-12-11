@@ -3,8 +3,9 @@
 Runs of all eight final arms (Q3, L0, L1, D2, L2, HAF, A5, A7) on the validation split
 (decisions 2024-07 … 2024-12), with prompt set `final_prompts_v1.4`, frozen at commit
 `f08ce048f0905b084c3a44b53bb50c31f1f47038` before the first validation run. Every model request
-and raw response is stored under `outputs/final-runs/<run>/calls/`. No test run exists, and
-`configs/final_test_lock.json` has not been written.
+and raw response is stored under `outputs/final-runs/<run>/calls/`. The test lock
+`configs/final_test_lock.json` was written on 2026-12-11 from exactly these six runs, so the
+prompts, rules and thresholds below are fixed for the test split.
 
 | Run | Month | Samples | Model calls |
 |---|---|---:|---:|
