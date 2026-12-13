@@ -1,0 +1,121 @@
+# 66 — Biến thể model Instruct: thí nghiệm đăng ký bổ sung
+
+Ngày 13/12/2026. Tài liệu này đăng ký một thí nghiệm chạy cạnh thí nghiệm chính v1.4. Nó được
+viết trước khi có lượt đánh giá nào đọc đầu ra của tập test, và trước khi có lượt gọi nào tới
+model của biến thể. Thí nghiệm chính không đổi: [khóa test](64-final-evaluation.md) ghi ngày
+11/12/2026 vẫn nguyên, và kết quả của nó vẫn là kết quả chính của khóa luận.
+
+## Vì sao có biến thể này
+
+Model đã ghim ở thí nghiệm chính là Qwen3-4B-Thinking-2507, được gọi với `think: false` và một
+lược đồ JSON. Tức là một model suy luận đang được dùng mà không có bước suy luận.
+
+- [Biến thể bật suy luận](65-thinking-variant.md) đã thử và dừng ở lượt thử runtime: model dùng
+  hết ngân sách đầu ra cho phần suy luận, chỉ 3/10 lượt gọi ra câu trả lời.
+- Biến thể này hỏi cùng câu hỏi theo hướng ngược lại. Nó dùng Qwen3-4B-Instruct-2507, model cùng
+  họ, cùng kích thước và cùng mức lượng tử hóa Q4_K_M, được huấn luyện để trả lời thẳng.
+
+Câu hỏi của nó: "cùng pipeline, cùng prompt, cùng bằng chứng, kết quả có khác đi khi model được
+dùng đúng chế độ nó được huấn luyện không".
+
+## Những gì đã biết và chưa biết lúc đăng ký
+
+| Đã xem | Chưa xem |
+|---|---|
+| Kết quả tập phát triển và validation của v1.4: các nhánh LLM gần như luôn trả UP, Macro-F1 0,18–0,28, thấp hơn baseline momentum 0,50 | Mọi hướng dự báo, nhãn và chỉ số của tập test |
+| Kết quả lượt thử runtime của biến thể bật suy luận, trên một mẫu phát triển | Nội dung phản hồi của các run test |
+| Số lượt gọi, trạng thái lược đồ và thời điểm của các run test đã chạy và đang chạy | Mọi đầu ra của model Instruct: lúc đăng ký model mới được tải về, chưa được gọi |
+
+Biến thể được thiết kế sau khi thấy kết quả validation của v1.4. Nó không được thiết kế sau khi
+thấy tập test. Lệnh khóa của biến thể từ chối ghi khi đã có một lượt đánh giá niêm phong chứa mẫu
+test, hoặc khi phiếu chấm RQ3 đã được xuất từ run test.
+
+## Cấu hình
+
+`configs/final_pipeline_instruct_v1_0.json` chỉ được khác cấu hình chính ở các trường sau. Runner
+kiểm điều đó trước mỗi lần chạy.
+
+| Trường | Chính v1.4 | Biến thể |
+|---|---|---|
+| `model.name` | `qwen3:4b` | `qwen3:4b-instruct-2507-q4_K_M` |
+| `model.digest` | `359d7dd4…` | `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0` |
+| `arms` | 8 nhánh | L1, D2, L2, HAF |
+
+- **Giữ nguyên:** bộ prompt v1.4, lược đồ đầu ra, cổng thời gian, truy xuất, công cụ dòng BCTC,
+  `think: false`, cửa sổ ngữ cảnh 4.096, ngân sách đầu ra 512 token, thời gian chờ 300 giây,
+  seed 42, temperature 0, không thử lại.
+- **Bốn nhánh:** đủ cho RQ1 (D2 so với L1) và RQ2 (HAF so với L2). Các ablation A5, A7 và nhánh
+  L0 không chạy lại.
+
+## Thứ tự và điều kiện dừng
+
+1. **Thử runtime trên một mẫu phát triển,** sau khi chuỗi robustness trên tập test của thí nghiệm
+   chính chạy xong, để không làm nhiễu các run đó.
+2. **Chạy thử trên tập phát triển** với 39 mẫu của các tháng 9/2023, 1/2024 và 5/2024, là các
+   tháng đã dùng cho pilot v1.4.
+3. **Điều kiện dừng sau bước 1 và 2:** dừng biến thể nếu dưới 90% lượt gọi đúng lược đồ. Khi
+   dừng, lý do được ghi vào tài liệu này và thí nghiệm chính không bị ảnh hưởng.
+4. **Hướng dự báo ở bước 2 không phải điều kiện dừng.** Biến thể chạy tiếp dù kết quả chạy thử
+   lệch UP hay không, tốt hơn hay kém hơn bản chính.
+5. **Không chỉnh gì sau bước 2.** Prompt và mọi thiết lập model giữ nguyên như bảng trên.
+6. **Validation:** 6 tháng 7–12/2024, 76 mẫu có nhãn, trên cùng một phiên bản Ollama.
+7. **Khóa riêng:** `configs/final_test_lock_instruct_v1_0.json`, ghi một lần và không ghi đè.
+8. **Sau khi có khóa riêng,** hoặc sau khi biến thể dừng, mới đánh giá tập test của thí nghiệm
+   chính. Tập test của biến thể chạy đúng một lần dưới khóa riêng.
+9. **Một vòng duy nhất.** Sau biến thể này không đăng ký thêm biến thể nào trước khi tập test
+   được đánh giá.
+
+## Khóa test của biến thể
+
+Lệnh `--lock-check` kiểm, `--lock-write` kiểm rồi ghi. Điều kiện:
+
+- Khóa test chính đã tồn tại.
+- Chưa có lượt đánh giá niêm phong nào chứa mẫu test, và chưa có phiếu chấm RQ3 nào được xuất.
+- Các run validation của biến thể đã niêm phong, không bị ngắt, dùng đúng cấu hình này và bộ
+  prompt đã đóng băng, phủ mọi mẫu validation có nhãn, mỗi mẫu đúng một lần.
+- Mọi run validation chạy trên cùng một phiên bản Ollama.
+
+File khóa ghi hash cấu hình biến thể, hash cấu hình chính, hash file khóa chính, hash bộ prompt,
+hash cấu hình đánh giá, tên và digest model, **phiên bản Ollama** và seal của các run validation.
+Runner từ chối chạy tập test khi phiên bản Ollama đang cài khác phiên bản trong khóa.
+
+## Phân tích đã đăng ký
+
+- **Chỉ số của chính biến thể:** cùng bộ đánh giá v1.0 và v1.1, cùng cấu hình đánh giá v1.2.
+  Ngưỡng abstention và ngưỡng Q4 được chọn trên các run validation của biến thể.
+- **So với thí nghiệm chính:** với từng nhánh L1, L2, HAF, lấy Macro-F1 của biến thể trừ Macro-F1
+  của bản chính trên các mẫu cả hai cùng trả lời. Bootstrap 2.000 lần theo khối tháng quyết
+  định, seed 20261127, hiệu chỉnh Holm trên ba nhánh. Báo thêm tỷ lệ mẫu hai bản cho cùng hướng.
+  Trên tập test, hai bên phải là run của đúng hai cấu hình đã khóa.
+- **Vai trò:** đây là phân tích phụ. Endpoint chính vẫn là RQ1–RQ3 của v1.4. Kết quả của cả hai
+  bản được báo cáo dù bản nào tốt hơn; không chọn bản tốt hơn làm kết quả chính.
+- **RQ3:** không có bộ nhãn người thứ hai. Biến thể chỉ có chỉ số dự báo, RQ1 và RQ2.
+
+## Lệnh
+
+```powershell
+.\run.ps1 final-pipeline-instruct --split development --months 2024-05
+.\run.ps1 final-pipeline-instruct --replay outputs/final-runs/<run-id>
+.\run.ps1 final-pipeline-instruct --lock-check --runs <validation-run-ids>
+.\run.ps1 final-pipeline-instruct --lock-write --runs <validation-run-ids>
+.\run.ps1 final-pipeline-instruct --evaluate --runs <validation-run-ids>,<test-run-ids>
+.\run.ps1 final-pipeline-instruct --compare --main-runs <run-ids> --runs <run-ids>
+```
+
+- **Runner:** `final_pipeline_instruct` chạy đúng các bước của pipeline v1.0 với cấu hình của
+  biến thể, qua cùng adapter Ollama và cùng thiết lập với bản chính. Code pipeline, bằng chứng
+  và prompt đã ghim không bị sửa.
+- **Lưu run:** run nằm trong `final-runs`, có hash cấu hình riêng nên không lẫn với run chính.
+  Mỗi lược đồ cấu hình từ chối cấu hình của bên kia, nên replay phải dùng lệnh của biến thể.
+- **Phần suy luận:** mỗi run ghi số phản hồi có phần suy luận vào `variant.json`. Với model
+  Instruct, con số mong đợi là 0.
+
+## Giới hạn
+
+- Hai model là hai bộ trọng số khác nhau của cùng một họ. Khác biệt về kết quả không quy được
+  riêng cho việc "được huấn luyện để suy luận hay không".
+- Biến thể ra đời sau khi thấy kết quả validation của v1.4, nên nó là thí nghiệm bổ sung có
+  đăng ký trước, không phải một phần của protocol gốc.
+- Khóa chính không ghim phiên bản Ollama; mọi run chính đều tự ghi phiên bản. Khóa của biến thể
+  thì ghim.
+- Một họ model, một máy. Kết quả không nói gì về model lớn hơn hay runtime khác.

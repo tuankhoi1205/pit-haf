@@ -112,8 +112,10 @@ không thể được chọn lại từ một run validation khác.
 
 [Biến thể có suy luận](65-thinking-variant.md) được đăng ký với file khóa riêng,
 `configs/final_test_lock_thinking_v1_0.json`. Biến thể đã dừng ở lượt thử runtime ngày
-13/12/2026, nên file khóa đó không được ghi. Bộ đánh giá v1.1 vẫn nhận tên file khóa cần kiểm;
-mặc định là khóa chính. Manifest của lượt đánh giá có test ghi hash file khóa đã dùng.
+13/12/2026, nên file khóa đó không được ghi. [Biến thể model Instruct](66-instruct-variant.md)
+có file khóa riêng, `configs/final_test_lock_instruct_v1_0.json`. Bộ đánh giá v1.1 nhận tên file
+khóa cần kiểm; mặc định là khóa chính. Manifest của lượt đánh giá có test ghi hash file khóa đã
+dùng.
 
 ## Giới hạn
 

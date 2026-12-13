@@ -39,6 +39,8 @@ No test evaluation exists yet. When this manifest was written, no test output ha
 no direction, label, metric or response body. At that time the test evaluation was waiting for
 the reasoning-on variant registered in `docs/research/65-thinking-variant.md` to get its own
 lock, so `test_evaluation` is empty in the manifest. The variant stopped at its runtime probe on
-the same day (3 of 10 calls schema-valid), so no variant lock exists and that wait has ended.
+the same day (3 of 10 calls schema-valid), so no lock of that variant exists. The Instruct-model
+variant in `docs/research/66-instruct-variant.md` was then registered, still before any test
+evaluation; the test evaluation waits for that variant's lock or its stop.
 
 Model responses and evidence texts are not redistributed.

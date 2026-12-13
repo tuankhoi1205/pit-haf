@@ -375,7 +375,9 @@ hash cấu hình, hash prompt, hash code, trạng thái lượt gọi và phiên
 này được ghi khi chưa đọc đầu ra test nào: không hướng dự báo, không nhãn, không chỉ số, không
 nội dung phản hồi. Lúc đó đánh giá test còn phải chờ bản bật suy luận ở
 [65-thinking-variant.md](65-thinking-variant.md) có khóa riêng. Bản đó đã dừng ở lượt thử runtime
-cùng ngày 13/12/2026, nên điều kiện chờ này không còn.
+cùng ngày 13/12/2026. Sau đó biến thể model Instruct ở
+[66-instruct-variant.md](66-instruct-variant.md) được đăng ký, vẫn trước khi tập test được đánh
+giá. Đánh giá test chờ biến thể này có khóa riêng hoặc dừng.
 
 ## Robustness chỉ với báo cáo
 

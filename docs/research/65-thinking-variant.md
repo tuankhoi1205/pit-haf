@@ -96,7 +96,9 @@ ra, nên không còn token cho câu trả lời.
 - Kể cả khi mọi lượt gọi đều thành công, 264 mẫu của pilot, validation và test cần khoảng 380 giờ
   máy ở tốc độ đo được.
 - Không có khóa riêng nào được ghi. Điều kiện ở bước 7 vì thế không còn hiệu lực: việc đánh giá
-  tập test của thí nghiệm chính không phải chờ biến thể nữa.
+  tập test của thí nghiệm chính không phải chờ biến thể này nữa.
+- Cùng ngày, [biến thể model Instruct](66-instruct-variant.md) được đăng ký trước khi tập test
+  được đánh giá. Việc đánh giá test chờ biến thể đó có khóa riêng hoặc dừng.
 - Thí nghiệm chính không bị ảnh hưởng. Lúc dừng, vẫn chưa có đầu ra test nào được đọc.
 
 **Một quan sát, không phải kết quả:** ở nhánh D2 (không có cổng thời gian), bằng chứng đưa vào có
