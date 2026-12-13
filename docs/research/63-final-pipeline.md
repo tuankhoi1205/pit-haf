@@ -360,6 +360,22 @@ giây, L1 mất 23 giây.
 Từ đây prompt, quy tắc, ngưỡng và mẫu không đổi cho tập test.
 
 
+## Tập test với prompt v1.4 (đã chạy, chưa đánh giá)
+
+**Các run:** 12 run, mỗi tháng 1–12/2025 một run, đủ 8 nhánh, chạy ngày 11–13/12/2026 dưới
+`configs/final_test_lock.json`. Mỗi tháng chạy đúng một lần và được replay ngay sau khi xong.
+- **Mẫu:** 149 mẫu, mỗi mẫu nằm trong đúng một run.
+- **Lượt gọi:** 1.931 lượt, tất cả đúng lược đồ ở lần gọi đầu, không lượt nào lỗi.
+- **Runtime:** Ollama 0.40.21 cho mọi run, cùng phiên bản với 6 run validation.
+- **Máy ngủ:** một lượt gọi của run tháng 1/2025 chạy xuyên qua một lần máy ngủ khoảng 42 giờ.
+  Lượt đó vẫn trả lời đúng lược đồ. Quy tắc độ trễ của bộ đánh giá loại nó.
+
+**Chưa có đánh giá nào trên tập test.** `data/test/final-pipeline-v1.0/manifest.json` ghi seal,
+hash cấu hình, hash prompt, hash code, trạng thái lượt gọi và phiên bản Ollama của 12 run. File
+này được ghi khi chưa đọc đầu ra test nào: không hướng dự báo, không nhãn, không chỉ số, không
+nội dung phản hồi. Đánh giá test chỉ chạy sau khi bản bật suy luận ở
+[65-thinking-variant.md](65-thinking-variant.md) có khóa riêng.
+
 ## Robustness chỉ với báo cáo
 
 Protocol khóa một robustness chạy lại các nhánh đã chọn mà không có tin tức, vì timestamp tin
