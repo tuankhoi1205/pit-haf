@@ -2,7 +2,7 @@
 
 The project owner is the only rater. This module never writes a label. It draws the test
 samples before any test output exists (``--draw``), exports blinded sheets from the locked test
-run (``--export``), and scores the sheets the owner filled in (``--score``).
+runs (``--export``), and scores the sheets the owner filled in (``--score``).
 
 A sheet item is one final claim of HAF or A5 with the evidence lines it cites, copied from the
 request the arm's decision call actually sent. Identical claims of the two arms on a sample are
@@ -131,25 +131,45 @@ def sheet_csv(items):
     return ("﻿" + stream.getvalue()).encode()
 
 
-def export(root, run_id):
+def run_results(root, plan, run_ids):
+    """Sample results of the locked test runs: main-config test runs, each sample in one run."""
+    lock = decode((root / fp.TEST_LOCK).read_bytes())
+    results, folders, seals = {}, {}, {}
+    for run_id in run_ids:
+        folder, seal = fe.sealed_run(root, run_id)
+        manifest = decode((folder / "manifest.json").read_bytes())
+        if manifest["selection"]["split"] != plan.split:
+            raise ValueError("Claim sheets come only from a test run")
+        if (manifest["plan_sha256"], manifest["prompt_sha256"]) != (
+            lock.get("config_sha256"),
+            lock.get("prompt_sha256"),
+        ):
+            raise ValueError(
+                "A run uses another config or prompt set than the test lock: " + run_id
+            )
+        for path in sorted((folder / "samples").glob("*.json")):
+            result = decode(path.read_bytes())
+            if result["sample_id"] in results:
+                raise ValueError("A sample appears in two test runs: " + result["sample_id"])
+            results[result["sample_id"]] = result
+            folders[result["sample_id"]] = folder
+        seals[run_id] = seal
+    missing = sorted(set(plan.sample_ids) - set(results))
+    if missing:
+        raise ValueError("The runs lack registered samples: " + ", ".join(missing))
+    return results, folders, seals
+
+
+def export(root, run_ids):
+    """Blinded sheets from the test runs; the test split is run as one sealed run per month."""
     root = root.resolve()
     plan, raw = load(root)
     if not (root / fp.TEST_LOCK).exists():
-        raise ValueError("Claim sheets come only from the locked test run")
-    folder, seal = fe.sealed_run(root, run_id)
-    manifest = decode((folder / "manifest.json").read_bytes())
-    if manifest["selection"]["split"] != plan.split:
-        raise ValueError("Claim sheets come only from a test run")
+        raise ValueError("Claim sheets come only from the locked test runs")
     if draw(panel_samples(root, plan), plan.split, plan.samples, plan.seed) != plan.sample_ids:
         raise ValueError("Registered sample differs from its draw")
-    results = {}
-    for path in sorted((folder / "samples").glob("*.json")):
-        result = decode(path.read_bytes())
-        results[result["sample_id"]] = result
-    missing = sorted(set(plan.sample_ids) - set(results))
-    if missing:
-        raise ValueError("The run lacks registered samples: " + ", ".join(missing))
-    items = items_for(results, plan, {s: folder for s in plan.sample_ids})
+    results, folders, seals = run_results(root, plan, run_ids)
+    items = items_for(results, plan, folders)
     chosen = random.Random(plan.seed + 1).sample(items, math.ceil(plan.relabel_share * len(items)))
     random.Random(plan.seed + 2).shuffle(chosen)
     relabel = [
@@ -162,7 +182,7 @@ def export(root, run_id):
     dump(out / "key.json", key)
     dump(out / "relabel_key.json", {i["item_id"]: i["original"] for i in relabel})
     (out / "plan.json").write_bytes(raw)
-    dump(out / "manifest.json", {"run": run_id, "run_seal_sha256": seal, "items": len(items),
+    dump(out / "manifest.json", {"runs": dict(sorted(seals.items())), "items": len(items),
                                  "relabel_items": len(relabel), "code_sha256": file_sha(Path(__file__))})  # fmt: skip
     archive.seal(out)
     return out, {"items": len(items), "relabel_items": len(relabel)}
@@ -253,7 +273,7 @@ def main():
     cli.add_argument("--root", type=Path, default=Path("."))
     group = cli.add_mutually_exclusive_group(required=True)
     group.add_argument("--draw", action="store_true", help="print the registered draw")
-    group.add_argument("--export", metavar="TEST_RUN_ID")
+    group.add_argument("--export", metavar="TEST_RUN_IDS", help="comma-separated test run IDs")
     group.add_argument("--score", metavar="SHEETS_RUN_ID")
     cli.add_argument("--labels", type=Path)
     cli.add_argument("--relabels", type=Path)
@@ -264,7 +284,7 @@ def main():
         ids = draw(panel_samples(root, plan), plan.split, plan.samples, plan.seed)
         print(json.dumps({"sample_ids": ids, "matches_config": ids == plan.sample_ids}, indent=2))
     elif args.export:
-        folder, summary = export(root, args.export)
+        folder, summary = export(root, [r for r in args.export.split(",") if r])
         print(json.dumps({"path": str(folder), **summary}))
     else:
         if args.labels is None:

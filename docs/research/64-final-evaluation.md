@@ -54,13 +54,17 @@ Lượt rút chỉ dựa vào lịch và trạng thái nhãn, không đọc giá
 
 ```powershell
 .\run.ps1 final-claim-labels --draw
-.\run.ps1 final-claim-labels --export <test-run-id>
+.\run.ps1 final-claim-labels --export <test-run-id>,<test-run-id>,...
 .\run.ps1 final-claim-labels --score <sheets-run-id> --labels <labels.csv> --relabels <relabels.csv>
-.\run.ps1 final-evaluation-v11 --runs <test-run-id> --claim-scores <scores-run-id>
+.\run.ps1 final-evaluation-v11 --runs <validation-run-ids>,<test-run-ids> --claim-scores <scores-run-id>
 ```
 
-- **Xuất bảng chấm** (chỉ từ run test đã khóa): mỗi dòng là một nhận định cuối của HAF hoặc A5,
-  kèm đúng các dòng bằng chứng mà lượt quyết định đã gửi cho model.
+- **Xuất bảng chấm** (chỉ từ các run test đã khóa): mỗi dòng là một nhận định cuối của HAF hoặc
+  A5, kèm đúng các dòng bằng chứng mà lượt quyết định đã gửi cho model.
+  - Tập test chạy mỗi tháng một run như validation, nên `--export` nhận danh sách run. Các run
+    phải dùng đúng cấu hình và bộ prompt của file khóa, và mỗi mẫu chỉ nằm trong một run.
+    Bản trước ngày 13/12/2026 chỉ nhận một run. Thay đổi này được làm trước khi đọc bất kỳ
+    đầu ra test nào, và không đổi mẫu đã rút, rubric, seed hay thứ tự dòng.
   - Nhận định giống hệt nhau của hai nhánh trên cùng một mẫu được gộp thành một dòng.
   - Thứ tự các dòng được xáo, và bảng không ghi tên nhánh.
   - 20% số dòng được rút sẵn vào một bảng chấm lại, với mã dòng mới.

@@ -7,6 +7,8 @@ import json
 import pytest
 
 from pit_haf.research import final_claim_labels as cl
+from pit_haf.research import final_pipeline as fp
+from pit_haf.research import structured_coverage as archive
 
 
 def sample(i, split="test", status="available", label="UP"):
@@ -100,3 +102,40 @@ def test_scoring_counts_factual_claims_per_arm_and_raw_agreement():
     assert out["RQ3"]["estimate"] == pytest.approx(-2 / 3) and out["RQ3"]["blocks"] == 2
     assert out["relabel_raw_agreement"] == 0.5 and out["relabel_items"] == 2
     assert out["label_counts"]["not_factual"] == 1
+
+
+def fake_test_run(root, run_id, sample_ids, *, split="test", plan_sha="c" * 64):
+    folder = root / "outputs" / fp.NAMESPACE / run_id
+    (folder / "samples").mkdir(parents=True)
+    manifest = {"selection": {"split": split}, "plan_sha256": plan_sha, "prompt_sha256": "p" * 64}
+    (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    for s in sample_ids:
+        (folder / "samples" / f"{s}.json").write_text(
+            json.dumps({"sample_id": s}), encoding="utf-8"
+        )
+    archive.seal(folder.resolve())
+    return run_id
+
+
+def test_sheets_read_monthly_test_runs_bound_to_the_lock(tmp_path):
+    root = tmp_path.resolve()
+    (root / "configs").mkdir()
+    lock = {"config_sha256": "c" * 64, "prompt_sha256": "p" * 64}
+    (root / fp.TEST_LOCK).write_text(json.dumps(lock), encoding="utf-8")
+    p = plan(sample_ids=["S1", "S3"])
+    a = fake_test_run(root, "20261201T000000Z-0000000a", ["S1", "S2"])
+    b = fake_test_run(root, "20261201T000000Z-0000000b", ["S3"])
+    results, folders, seals = cl.run_results(root, p, [a, b])
+    assert set(results) == {"S1", "S2", "S3"} and set(seals) == {a, b}
+    assert folders["S1"].name == a and folders["S3"].name == b
+    with pytest.raises(ValueError, match="lack registered samples: S3"):
+        cl.run_results(root, p, [a])
+    c = fake_test_run(root, "20261201T000000Z-0000000c", ["S3"])
+    with pytest.raises(ValueError, match="two test runs"):
+        cl.run_results(root, p, [a, b, c])
+    d = fake_test_run(root, "20261201T000000Z-0000000d", ["S3"], plan_sha="0" * 64)
+    with pytest.raises(ValueError, match="than the test lock"):
+        cl.run_results(root, p, [a, d])
+    e = fake_test_run(root, "20261201T000000Z-0000000e", ["S3"], split="validation")
+    with pytest.raises(ValueError, match="only from a test run"):
+        cl.run_results(root, p, [a, e])

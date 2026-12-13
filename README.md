@@ -303,7 +303,7 @@ cổng 8502; giao diện chính là React.
 | `.\run.ps1 final-pipeline-reports-only --split development --months 2024-05` | Robustness đã khóa: L1/D2/L2/HAF chỉ với báo cáo, không tin tức; replay bằng `final-pipeline --replay`; tập test cần khóa riêng |
 | `.\run.ps1 final-evaluation --runs <run-id>[,<run-id>]` | Đọc nhãn, tính chỉ số từng nhánh, Q4 logistic (fit phát triển, ngưỡng validation), bootstrap theo khối tháng và Holm; test cần khóa |
 | `.\run.ps1 final-evaluation-v11 --runs <run-id>[,<run-id>]` | Endpoint chính của v1.0 cộng chỉ số phụ: danh mục long-only có phí, Q0/Q2, Brier/ECE, độ trễ p50/p95, ngưỡng abstention chọn trên validation, horizon 1 và 20 phiên |
-| `.\run.ps1 final-claim-labels --draw` | Kiểm lại mẫu test 30/153 đã rút trước cho nhãn người RQ3; `--export` xuất bảng chấm ẩn nhánh từ run test đã khóa, `--score` chấm bảng do chủ dự án điền |
+| `.\run.ps1 final-claim-labels --draw` | Kiểm lại mẫu test 30/149 đã rút trước cho nhãn người RQ3; `--export` xuất bảng chấm ẩn nhánh từ các run test đã khóa, `--score` chấm bảng do chủ dự án điền |
 | `.\run.ps1 final-test-lock --check --validation-runs <run-id>[,<run-id>]` | Kiểm điều kiện mở test: run validation phủ đủ mẫu với đúng cấu hình và prompt, các cấu hình phụ khớp; `--write` ghi file khóa một lần, không ghi đè |
 | `.\run.ps1 company-report --ticker HPG --query "lợi nhuận năm 2024" --retrieval-profile financial_sections_v0.3` | Dùng truy xuất mục báo cáo/bảng số liệu đang thử nghiệm |
 | `.\run.ps1 retrieval-study` | Tạo chẩn đoán truy xuất riêng cho 24 câu, không inference hoặc thay bộ case gốc |
