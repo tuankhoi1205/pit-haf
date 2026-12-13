@@ -243,18 +243,22 @@ def sealed_run(root, run_id):
     return folder, file_sha(folder / "integrity.json")
 
 
+def run_panel(folder):
+    """Market panel of a sealed run; a registered variant's plan has its own model schema."""
+    plan = transport.decode((folder / "plan.json").read_bytes())
+    return fp.Pin.model_validate(plan["market_panel"])
+
+
 def joined_rows(root, runs):
     """One row per sample: label from the sealed panel, arm outputs from the named runs."""
     rows, panel_runs = {}, set()
     for run_id in runs:
         folder, _ = sealed_run(root, run_id)
-        plan = fp.Plan.model_validate_json((folder / "plan.json").read_bytes())
-        panel_runs.add(plan.market_panel.run)
+        pin = run_panel(folder)
+        panel_runs.add(pin.run)
         labels = {
             s["sample_id"]: s
-            for s in transport.decode(
-                (fp.sealed(root, plan.market_panel) / "samples.json").read_bytes()
-            )
+            for s in transport.decode((fp.sealed(root, pin) / "samples.json").read_bytes())
         }
         for path in sorted((folder / "samples").glob("*.json")):
             result = transport.decode(path.read_bytes())
@@ -289,9 +293,7 @@ def evaluate(root, runs, *, resamples, seed):
     if "test" in splits and not (root / fp.TEST_LOCK).exists():
         raise ValueError("Test outputs are evaluated only under the test lock")
     protocol, _ = final_protocol.load(root)
-    first = sealed_run(root, runs[0])[0]
-    plan = fp.Plan.model_validate_json((first / "plan.json").read_bytes())
-    q4_model = q4(q4_rows(root, plan.market_panel))
+    q4_model = q4(q4_rows(root, run_panel(sealed_run(root, runs[0])[0])))
     for r in rows:
         r["arms"]["Q4_logistic_price"] = {
             "direction": q4_model["predictions"].get(r["sample_id"], "ABSTAIN"),

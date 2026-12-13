@@ -267,11 +267,10 @@ def load_rows(root, runs):
     for run_id in runs:
         folder, _ = fe.sealed_run(root, run_id)
         manifest = decode((folder / "manifest.json").read_bytes())
-        plan = fp.Plan.model_validate_json((folder / "plan.json").read_bytes())
-        bindings.add((plan.market_panel.run, manifest["plan_sha256"], manifest["prompt_sha256"]))
+        pin = fe.run_panel(folder)
+        bindings.add((pin.run, manifest["plan_sha256"], manifest["prompt_sha256"]))
         labels = {
-            s["sample_id"]: s
-            for s in decode((fp.sealed(root, plan.market_panel) / "samples.json").read_bytes())
+            s["sample_id"]: s for s in decode((fp.sealed(root, pin) / "samples.json").read_bytes())
         }
         for path in sorted((folder / "samples").glob("*.json")):
             result = decode(path.read_bytes())
@@ -286,7 +285,7 @@ def load_rows(root, runs):
             }  # fmt: skip
     if len(bindings) != 1:
         raise ValueError("Evaluated runs must share one market panel, plan and prompt set")
-    return [rows[k] for k in sorted(rows)], plan.market_panel
+    return [rows[k] for k in sorted(rows)], pin
 
 
 def call_records(root, rows):
@@ -411,9 +410,13 @@ def split_portfolios(subset, arms, calendar, raw, adjusted, tickers, config):
     return {"first_session": start, "last_session": end, "arms": out}
 
 
-def check_test_lock(root, rows, config_raw):
-    """Test evaluation uses the locked evaluation config and exactly the locked validation runs."""
-    lock_path = root / fp.TEST_LOCK
+def check_test_lock(root, rows, config_raw, test_lock=fp.TEST_LOCK):
+    """Test evaluation uses the locked evaluation config and exactly the locked validation runs.
+
+    A registered variant names its own lock; runs evaluated together share one plan hash, so
+    the lock's validation runs bind the test runs to the config that lock was written for.
+    """
+    lock_path = root / test_lock
     if not lock_path.exists():
         raise ValueError("Test outputs are evaluated only under the test lock")
     lock = decode(lock_path.read_bytes())
@@ -426,12 +429,13 @@ def check_test_lock(root, rows, config_raw):
         raise ValueError("Test evaluation must use exactly the validation runs of the test lock")
 
 
-def evaluate(root, runs, config, *, resamples, seed, claim_scores=None, config_raw=None):
+def evaluate(root, runs, config, *, resamples, seed, claim_scores=None, config_raw=None,
+             test_lock=fp.TEST_LOCK):  # fmt: skip
     root = root.resolve()
     rows, panel_pin = load_rows(root, runs)
     splits = sorted({r["split"] for r in rows})
     if "test" in splits:
-        check_test_lock(root, rows, config_raw)
+        check_test_lock(root, rows, config_raw, test_lock)
     primary = fe.evaluate(root, runs, resamples=resamples, seed=seed)
     protocol, _ = final_protocol.load(root)
     panel = fp.sealed(root, panel_pin)
@@ -547,12 +551,13 @@ def _count(values):
     return out
 
 
-def build(root, runs, *, resamples=2000, seed=20261127, config_bytes=None, claim_scores=None):
+def build(root, runs, *, resamples=2000, seed=20261127, config_bytes=None, claim_scores=None,
+          test_lock=fp.TEST_LOCK):  # fmt: skip
     root = root.resolve()
     raw = config_bytes if config_bytes is not None else (root / PROFILE).read_bytes()
     config = json.loads(raw)
     result = evaluate(root, runs, config, resamples=resamples, seed=seed,
-                      claim_scores=claim_scores, config_raw=raw)  # fmt: skip
+                      claim_scores=claim_scores, config_raw=raw, test_lock=test_lock)  # fmt: skip
     folder = transport.new_folder(root, NAMESPACE)
     transport.dump(folder / "evaluation.json", result)
     (folder / "config.json").write_bytes(raw)
@@ -562,6 +567,7 @@ def build(root, runs, *, resamples=2000, seed=20261127, config_bytes=None, claim
         (folder / name).write_bytes(path.read_bytes())
     transport.dump(folder / "manifest.json", {
         "runs": seals, "config_sha256": hashlib.sha256(raw).hexdigest(),
+        "test_lock_sha256": file_sha(root / test_lock) if "test" in result["splits"] else None,
         "code_sha256": {n: file_sha(p) for n, p in code.items()},
         "result_sha256": hashlib.sha256(json.dumps(result, sort_keys=True).encode()).hexdigest(),
     })  # fmt: skip

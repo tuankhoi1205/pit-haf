@@ -110,6 +110,10 @@ Hai runner đọc file này trước khi chạy tập test. Bộ đánh giá v1.
 đúng cấu hình đánh giá và đúng các run validation đã ghi trong khóa. Nhờ đó, ngưỡng abstention
 không thể được chọn lại từ một run validation khác.
 
+[Biến thể có suy luận](65-thinking-variant.md) có file khóa riêng,
+`configs/final_test_lock_thinking_v1_0.json`. Bộ đánh giá v1.1 nhận tên file khóa cần kiểm; mặc
+định vẫn là khóa chính. Manifest của lượt đánh giá có test ghi hash file khóa đã dùng.
+
 ## Giới hạn
 
 - Phí chưa phải toàn bộ chi phí: chưa có trượt giá, lô 100 cổ phiếu, thanh khoản hay biên độ

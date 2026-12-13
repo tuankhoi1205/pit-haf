@@ -44,10 +44,10 @@ def coverage(root, runs, plan_sha):
         if manifest["plan_sha256"] != plan_sha or manifest["prompt_sha256"] != prompt_sha():
             raise ValueError("A validation run uses another config or prompt set: " + run_id)
         selection = manifest["selection"]
+        # The plan is read as plain JSON: a registered variant has its own model schema.
         if (
             selection["split"] != "validation"
-            or selection["arms"]
-            != fp.Plan.model_validate_json((folder / "plan.json").read_bytes()).arms
+            or selection["arms"] != decode((folder / "plan.json").read_bytes())["arms"]
         ):
             raise ValueError("A run is not a full-arm validation run: " + run_id)
         for sample_id in selection["sample_ids"]:
