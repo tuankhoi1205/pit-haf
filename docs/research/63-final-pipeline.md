@@ -373,8 +373,9 @@ Từ đây prompt, quy tắc, ngưỡng và mẫu không đổi cho tập test.
 **Chưa có đánh giá nào trên tập test.** `data/test/final-pipeline-v1.0/manifest.json` ghi seal,
 hash cấu hình, hash prompt, hash code, trạng thái lượt gọi và phiên bản Ollama của 12 run. File
 này được ghi khi chưa đọc đầu ra test nào: không hướng dự báo, không nhãn, không chỉ số, không
-nội dung phản hồi. Đánh giá test chỉ chạy sau khi bản bật suy luận ở
-[65-thinking-variant.md](65-thinking-variant.md) có khóa riêng.
+nội dung phản hồi. Lúc đó đánh giá test còn phải chờ bản bật suy luận ở
+[65-thinking-variant.md](65-thinking-variant.md) có khóa riêng. Bản đó đã dừng ở lượt thử runtime
+cùng ngày 13/12/2026, nên điều kiện chờ này không còn.
 
 ## Robustness chỉ với báo cáo
 

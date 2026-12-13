@@ -36,8 +36,9 @@ evaluation's latency rule excludes it.
 statuses and the Ollama version. It was built from those fields only.
 
 No test evaluation exists yet. When this manifest was written, no test output had been read:
-no direction, label, metric or response body. The reasoning-on variant registered in
-`docs/research/65-thinking-variant.md` must have its own lock before any test evaluation runs,
-so `test_evaluation` is empty here on purpose.
+no direction, label, metric or response body. At that time the test evaluation was waiting for
+the reasoning-on variant registered in `docs/research/65-thinking-variant.md` to get its own
+lock, so `test_evaluation` is empty in the manifest. The variant stopped at its runtime probe on
+the same day (3 of 10 calls schema-valid), so no variant lock exists and that wait has ended.
 
 Model responses and evidence texts are not redistributed.

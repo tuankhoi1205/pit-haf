@@ -5,6 +5,10 @@ Nó được viết trước khi có lượt đánh giá nào đọc đầu ra c
 đổi: [khóa test](64-final-evaluation.md) ghi ngày 11/12/2026 vẫn nguyên, và kết quả của nó vẫn
 là kết quả chính của khóa luận.
 
+**Trạng thái: đã dừng ở bước 1, ngày 13/12/2026.** Lượt thử runtime chỉ có 3/10 lượt gọi đúng
+lược đồ, dưới ngưỡng 90% đã đăng ký. Không có pilot, validation, khóa riêng hay run test nào của
+biến thể. Chi tiết ở mục [Kết quả bước 1](#kết-quả-bước-1-và-quyết-định-dừng).
+
 ## Vì sao có biến thể này
 
 Model đã ghim là Qwen3-4B-Thinking-2507. Pipeline chính gọi nó với `think: false` và một lược đồ
@@ -62,6 +66,49 @@ kiểm điều đó trước mỗi lần chạy.
 6. **Khóa riêng:** `configs/final_test_lock_thinking_v1_0.json`, ghi một lần và không ghi đè.
 7. **Sau khi có khóa riêng** mới đánh giá tập test của thí nghiệm chính, rồi chạy tập test của
    biến thể.
+
+## Kết quả bước 1 và quyết định dừng
+
+Lượt thử chạy sau khi 12 run test của thí nghiệm chính đã xong, để không làm nhiễu các run đó.
+
+- **Run:** `20261213T141050Z-b39f9313`, một mẫu phát triển (FPT, quyết định 31/05/2024), bốn
+  nhánh, Ollama 0.40.21. Seal `5301536d…`. Replay bằng lệnh của biến thể cho đúng kết quả đã lưu.
+- **Ollama có trả phần suy luận** khi `think: true` đi cùng lược đồ JSON: cả 9 phản hồi nhận được
+  đều có, mỗi phản hồi 10.500–15.300 ký tự.
+- **Lượt gọi đúng lược đồ: 3/10 (30%).** Trong 7 lượt thất bại, 6 lượt dùng hết 4.096 token đầu
+  ra (5 lượt chưa viết chữ nào của câu trả lời, 1 lượt viết dở JSON) và 1 lượt quá 600 giây.
+- **Thời gian:** 427–600 giây mỗi lượt, khoảng 8 token/giây, tổng 86,5 phút cho một mẫu. Bản
+  chính mất khoảng 20 giây mỗi lượt.
+
+| Nhánh | Lượt gọi | Đúng lược đồ | Đầu ra của nhánh |
+|---|---:|---:|---|
+| L1 | 1 | 0 | ABSTAIN vì lỗi model |
+| D2 | 1 | 0 | ABSTAIN vì lỗi model |
+| L2 | 2 | 2 | UP |
+| HAF | 6 | 1 | ABSTAIN vì lỗi model |
+
+**Vì sao thất bại:** model không lặp vô nghĩa. Trong phần suy luận, nó đọc lại yêu cầu, soạn xong
+các nhận định và hướng dự báo, rồi tiếp tục tự kiểm lại nhiều vòng cho tới khi hết ngân sách đầu
+ra, nên không còn token cho câu trả lời.
+
+**Quyết định:** dừng biến thể theo điều kiện ở bước 3.
+- 4.096 token đã là mức tối đa được phép ở bước 4, nên không còn tham số nào được chỉnh.
+- Kể cả khi mọi lượt gọi đều thành công, 264 mẫu của pilot, validation và test cần khoảng 380 giờ
+  máy ở tốc độ đo được.
+- Không có khóa riêng nào được ghi. Điều kiện ở bước 7 vì thế không còn hiệu lực: việc đánh giá
+  tập test của thí nghiệm chính không phải chờ biến thể nữa.
+- Thí nghiệm chính không bị ảnh hưởng. Lúc dừng, vẫn chưa có đầu ra test nào được đọc.
+
+**Một quan sát, không phải kết quả:** ở nhánh D2 (không có cổng thời gian), bằng chứng đưa vào có
+một tin khả dụng từ 03/12/2025 và báo cáo thường niên 2024, đều sau thời điểm quyết định. Phần
+suy luận nhận ra tin năm 2025 là "sự kiện tương lai" và gạt nó đi, nhưng vẫn lấy báo cáo thường
+niên 2024 làm bằng chứng chính, dù tự ghi rằng báo cáo đó phải phát hành trong năm 2025. Đây là
+một mẫu duy nhất của tập phát triển.
+
+**Điều rút ra cho khóa luận:** với model 4B này trên một máy cá nhân, chế độ suy luận không dùng
+được cho pipeline: chậm hơn khoảng 25 lần và phần lớn lượt gọi không ra câu trả lời trong ngân
+sách 4.096 token. Việc pipeline chính tắt suy luận là một ràng buộc thực tế, không chỉ là một
+lựa chọn cấu hình.
 
 ## Khóa test của biến thể
 
