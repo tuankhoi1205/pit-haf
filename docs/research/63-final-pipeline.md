@@ -400,6 +400,24 @@ cho RQ1 và RQ2). Runner kiểm điều đó trước khi chạy.
 Chạy thử với model giả trên 2 mẫu tháng 5/2024: không có đoạn tin tức nào được truy xuất, chuyên
 gia tin tức nhận "không có bằng chứng" mà không gọi model, nên HAF dùng 5 lượt gọi.
 
+### Trên tập test: 10/12 tháng đã chạy, bị ngắt ngày 13/12/2026
+
+Chuỗi robustness chạy từng tháng của năm 2025 dưới khóa test, ngay sau khi 12 run test chính
+xong.
+
+- **Đã xong:** tháng 1–10/2025, mỗi tháng một run, replay ngay sau khi xong, trên Ollama 0.40.21.
+- **Bị ngắt:** run tháng 11/2025 `20261213T213816Z-baf75301`. Lúc 21:42 UTC ngày 13/12/2026,
+  Windows Update tự khởi động lại máy. Run mới xong 1 mẫu, có 13 lượt gọi đúng lược đồ và 1 lượt
+  bị cắt khi máy tắt. Thư mục run được giữ nguyên, không có seal, nên không đánh giá và không
+  replay được.
+- **Chưa chạy:** tháng 12/2025. Tháng 11/2025 phải chạy lại thành một run mới, có ghi lý do.
+
+**Runtime đổi sau khi máy khởi động lại:** ngày 15/12/2026 ứng dụng Ollama tự cài bản 0.40.22
+đã tải sẵn. Gửi lại 12 yêu cầu đã lưu của run validation tháng 7/2024 (chạy trên 0.40.21) tới
+bản 0.40.22: chỉ 2/12 phản hồi giống hệt văn bản cũ. 3 yêu cầu có hướng dự báo đều giữ nguyên
+hướng và độ tin cậy. Số lớp model đặt trên GPU không đổi (26/37). Vì vậy bản 0.40.22 không được
+coi là tương đương, và các tháng còn lại chưa được chạy trên nó.
+
 ## Giới hạn
 
 - Thời gian: khoảng 12 giây mỗi lượt gọi khi model đã nạp; khoảng 17 lượt mỗi mẫu sau khi dùng

@@ -5,6 +5,11 @@ viết trước khi có lượt đánh giá nào đọc đầu ra của tập te
 model của biến thể. Thí nghiệm chính không đổi: [khóa test](64-final-evaluation.md) ghi ngày
 11/12/2026 vẫn nguyên, và kết quả của nó vẫn là kết quả chính của khóa luận.
 
+**Trạng thái ngày 15/12/2026:** chưa có lượt gọi nào tới model Instruct. Máy bị Windows Update
+khởi động lại ngày 13/12 và Ollama tự lên bản 0.40.22, là bản cho văn bản khác bản 0.40.21 trên
+các yêu cầu đã lưu (xem [tài liệu 63](63-final-pipeline.md), mục robustness trên tập test). Lượt
+thử runtime ở bước 1 chờ quyết định về runtime.
+
 ## Vì sao có biến thể này
 
 Model đã ghim ở thí nghiệm chính là Qwen3-4B-Thinking-2507, được gọi với `think: false` và một
