@@ -5,10 +5,25 @@ viết trước khi có lượt đánh giá nào đọc đầu ra của tập te
 model của biến thể. Thí nghiệm chính không đổi: [khóa test](64-final-evaluation.md) ghi ngày
 11/12/2026 vẫn nguyên, và kết quả của nó vẫn là kết quả chính của khóa luận.
 
-**Trạng thái ngày 15/12/2026:** chưa có lượt gọi nào tới model Instruct. Máy bị Windows Update
-khởi động lại ngày 13/12 và Ollama tự lên bản 0.40.22, là bản cho văn bản khác bản 0.40.21 trên
-các yêu cầu đã lưu (xem [tài liệu 63](63-final-pipeline.md), mục robustness trên tập test). Lượt
-thử runtime ở bước 1 chờ quyết định về runtime.
+## Runtime: Ollama 0.40.22
+
+Mục này được ghi ngày 18/12/2026, trước lượt gọi đầu tiên tới model Instruct.
+
+- **Chuyện đã xảy ra:** máy bị Windows Update khởi động lại ngày 13/12 và Ollama tự lên bản
+  0.40.22. Bản này cho văn bản khác bản 0.40.21 trên các yêu cầu đã lưu (xem
+  [tài liệu 63](63-final-pipeline.md), mục robustness trên tập test). Bản 0.40.21 không còn trên
+  máy và không được khôi phục.
+- **Biến thể chạy toàn bộ trên Ollama 0.40.22:** lượt thử, pilot, validation và test. Khóa riêng
+  ghim 0.40.22, và runner từ chối chạy test trên phiên bản khác.
+- **Hệ quả:** thí nghiệm chính đã chạy trên 0.40.21, nên phép so sánh giữa hai bản lẫn hai yếu
+  tố: model và phiên bản runtime.
+- **Đo riêng yếu tố runtime:** chạy lại tập validation với cấu hình chính (model `qwen3:4b`, bốn
+  nhánh L1, D2, L2, HAF) trên 0.40.22. Với từng nhánh L1, L2, HAF, báo tỷ lệ mẫu cho cùng hướng
+  với run validation trên 0.40.21 và hiệu Macro-F1 trên các mẫu cả hai cùng trả lời. Đây là
+  chẩn đoán trên validation, không đụng tập test và không phải điều kiện của khóa. Khác biệt
+  giữa bản Instruct và bản chính được đọc cạnh mức nhiễu này.
+- **Robustness của thí nghiệm chính:** hai tháng còn thiếu (11 và 12/2025) chưa chạy. Chúng không
+  chặn biến thể.
 
 ## Vì sao có biến thể này
 
