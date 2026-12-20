@@ -16,6 +16,10 @@ pins the Ollama version of those runs; a test run on another version is refused.
 
 ``--compare`` sets this variant against main runs of the same samples: per arm, the Macro-F1
 difference on samples both answered, over month blocks, with Holm over the compared arms.
+
+``--ollama-url`` points a run at another loopback Ollama server than the default one, for
+example a frozen copy of one version kept beside the installed program, which updates itself.
+The requests are the same; each run records the address and the version that answered.
 """
 
 import argparse
@@ -85,7 +89,16 @@ def guard(root, raw, split):
     return lock
 
 
-def build(root, split, *, months=None, tickers=None, limit=None, adapter=None, test_fixture=False):
+def model_adapter(plan, base_url=None):
+    """The main pipeline's adapter settings; ``base_url`` only says which local server answers."""
+    server = {} if base_url is None else {"base_url": base_url}
+    return OllamaAdapter(OllamaConfig(model=plan.model.name, num_ctx=plan.model.num_ctx,
+                                      num_predict=plan.model.num_predict, max_retries=0,
+                                      timeout_seconds=plan.model.timeout_seconds, **server))  # fmt: skip
+
+
+def build(root, split, *, months=None, tickers=None, limit=None, adapter=None, test_fixture=False,
+          base_url=None):  # fmt: skip
     """Same steps as ``final_pipeline.build`` with this variant's plan and test guard."""
     root = root.resolve()
     raw = (root / PROFILE).read_bytes()
@@ -98,10 +111,10 @@ def build(root, split, *, months=None, tickers=None, limit=None, adapter=None, t
     inputs = fp.Inputs(root, plan)
     folder = transport.new_folder(root, fp.NAMESPACE)
     (folder / "plan.json").write_bytes(raw)
+    server = None
     if adapter is None:
-        adapter = OllamaAdapter(OllamaConfig(model=plan.model.name, num_ctx=plan.model.num_ctx,
-                                             num_predict=plan.model.num_predict, max_retries=0,
-                                             timeout_seconds=plan.model.timeout_seconds))  # fmt: skip
+        adapter = model_adapter(plan, base_url)
+        server = adapter.config.base_url
         inspection = adapter.inspect(folder / "model")
         if inspection["digest"].removeprefix("sha256:") != plan.model.digest:
             raise ValueError("Installed model digest differs from the pinned digest; run stopped")
@@ -122,6 +135,7 @@ def build(root, split, *, months=None, tickers=None, limit=None, adapter=None, t
     )
     fp.dump(folder / "variant.json", {"variant": "instruct", "runner_sha256": file_sha(Path(__file__)),
                                       "main_config_sha256": file_sha(root / fp.PROFILE),
+                                      "ollama_base_url": server,
                                       "reasoning": th.reasoning_stats(folder)})  # fmt: skip
     fp.dump(folder / "manifest.json", fp.manifest_for(raw, plan, selection, test_fixture))
     archive.seal(folder)
@@ -320,6 +334,7 @@ def main():
     cli.add_argument("--runs", default="", help="comma-separated run IDs of this variant")
     cli.add_argument("--main-runs", default="", help="main runs of the same samples (--compare)")
     cli.add_argument("--resamples", type=int, default=2000)
+    cli.add_argument("--ollama-url", help="another loopback Ollama server; requests are unchanged")
     args = cli.parse_args()
     split = lambda s: [x for x in s.split(",") if x] or None  # noqa: E731
     if args.replay:
@@ -338,7 +353,8 @@ def main():
         out = {"path": str(folder), "splits": sorted(result["splits"])}
     else:
         folder, summary = build(args.root, args.split, months=split(args.months),
-                                tickers=split(args.tickers), limit=args.limit)  # fmt: skip
+                                tickers=split(args.tickers), limit=args.limit,
+                                base_url=args.ollama_url)  # fmt: skip
         out = {"path": str(folder), **summary}
     print(json.dumps(out, ensure_ascii=False))
 

@@ -5,7 +5,34 @@ viết trước khi có lượt đánh giá nào đọc đầu ra của tập te
 model của biến thể. Thí nghiệm chính không đổi: [khóa test](64-final-evaluation.md) ghi ngày
 11/12/2026 vẫn nguyên, và kết quả của nó vẫn là kết quả chính của khóa luận.
 
-## Runtime: Ollama 0.40.22
+## Runtime từ ngày 20/12/2026: bản Ollama 0.40.24 cố định
+
+Mục này được ghi ngày 20/12/2026, trước lượt gọi model đầu tiên trên 0.40.24. Nó thay phần
+"chạy toàn bộ trên 0.40.22" của mục ngay bên dưới; các phần khác của mục đó vẫn đúng.
+
+- **Chuyện đã xảy ra:** ngày 18/12 máy tắt đột ngột khi pilot đang ở tháng 5/2024 (Windows ghi
+  nhận một lần tắt không đúng cách). Khi máy bật lại ngày 19/12, Ollama tự lên bản 0.40.24.
+- **Đã chạy trên 0.40.22:** lượt thử một mẫu và hai tháng pilot 9/2023 và 1/2024 (26 mẫu), đều
+  đã niêm phong. Run tháng 5/2024 `20261218T081927Z-d92bbe68` bị cắt sau 7 mẫu; nó không được
+  niêm phong và được giữ nguyên.
+- **Bản 0.40.24 cố định:** thư mục chương trình Ollama 0.40.24 đang cài được sao chép vào
+  `outputs/ollama-0.40.24` và chạy thành một server riêng ở `127.0.0.1:11435`. Bản sao không có
+  trình tự cập nhật, nên Ollama đã cài có lên bản mới thì runtime của biến thể vẫn không đổi.
+  Bản sao bỏ thư viện ROCm (cho GPU AMD, máy này không dùng). SHA-256 của `ollama.exe` là
+  `2740607a6d0898948e645f9fcef03c1c213371938c845fbfa2aad991a8459045`. Thiết lập của server
+  này giống server đã cài, chỉ khác cổng.
+- **Runner:** có thêm tùy chọn `--ollama-url` để trỏ tới server đó. Yêu cầu gửi đi không đổi và
+  có test cho điều này. Mỗi run ghi địa chỉ server vào `variant.json` và phiên bản server vào
+  thư mục `model`. Vì runner đổi, hash runner trong các run trên 0.40.22 khác các run sau.
+- **Pilot:** tháng 5/2024 được chạy lại thành một run mới trên 0.40.24. Hai tháng pilot trên
+  0.40.22 không chạy lại. Điều kiện dừng (dưới 90% lượt gọi đúng lược đồ) được tính trên mọi
+  lượt gọi đã ghi của lượt thử và pilot, kể cả run bị cắt.
+- **Validation và test:** chạy trên chính server 0.40.24 này. Khóa riêng ghim 0.40.24.
+- **Đo riêng yếu tố runtime:** như mục bên dưới, nhưng trên 0.40.24 thay cho 0.40.22.
+- **Hệ quả không đổi:** thí nghiệm chính chạy trên 0.40.21, nên phép so sánh giữa hai bản vẫn
+  lẫn hai yếu tố model và phiên bản runtime.
+
+## Runtime đăng ký ngày 18/12/2026: Ollama 0.40.22
 
 Mục này được ghi ngày 18/12/2026, trước lượt gọi đầu tiên tới model Instruct.
 
@@ -125,6 +152,8 @@ Runner từ chối chạy tập test khi phiên bản Ollama đang cài khác ph
 - **Runner:** `final_pipeline_instruct` chạy đúng các bước của pipeline v1.0 với cấu hình của
   biến thể, qua cùng adapter Ollama và cùng thiết lập với bản chính. Code pipeline, bằng chứng
   và prompt đã ghim không bị sửa.
+- **Server:** các run từ ngày 20/12/2026 thêm `--ollama-url http://127.0.0.1:11435` vào lệnh
+  chạy, để gọi bản Ollama 0.40.24 cố định.
 - **Lưu run:** run nằm trong `final-runs`, có hash cấu hình riêng nên không lẫn với run chính.
   Mỗi lược đồ cấu hình từ chối cấu hình của bên kia, nên replay phải dùng lệnh của biến thể.
 - **Phần suy luận:** mỗi run ghi số phản hồi có phần suy luận vào `variant.json`. Với model

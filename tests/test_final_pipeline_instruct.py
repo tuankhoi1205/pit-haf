@@ -89,6 +89,33 @@ def test_adapter_calls_the_instruct_tag_with_the_main_settings(tmp_path):
     assert th.reasoning_stats(tmp_path)["responses_with_reasoning"] == 0
 
 
+def test_another_local_server_gets_the_same_request(tmp_path):
+    _, variant = plans()
+    seen = []
+
+    def transport(url, payload, timeout):
+        seen.append((url, json.loads(payload)))
+        message = {"role": "assistant", "content": json.dumps(OUTPUTS["Decision"])}
+        body = {"done": True, "done_reason": "stop", "message": message, "eval_count": 40}
+        return HttpReply(200, json.dumps(body).encode(), {})
+
+    usual = ins.model_adapter(variant)
+    frozen = ins.model_adapter(variant, "http://127.0.0.1:11435")
+    assert usual.config.base_url == OllamaConfig().base_url
+    assert frozen.config.model_dump(exclude={"base_url"}) == usual.config.model_dump(
+        exclude={"base_url"}
+    )
+    for name, adapter in (("usual", usual), ("frozen", frozen)):
+        OllamaAdapter(adapter.config, transport).extract(
+            fp.messages("x"), tmp_path / name / "k", schema=prompts.Decision
+        )
+    assert seen[0][0] == "http://127.0.0.1:11434/api/chat"
+    assert seen[1][0] == "http://127.0.0.1:11435/api/chat"
+    assert seen[0][1] == seen[1][1] and seen[1][1]["model"] == variant.model.name
+    with pytest.raises(ValidationError):
+        ins.model_adapter(variant, "http://example.com:11434")
+
+
 def test_test_split_needs_the_variants_own_lock(tmp_path):
     with pytest.raises(ValueError, match="no instruct test-lock"):
         ins.guard(tmp_path, RAW, "test")
@@ -249,6 +276,7 @@ def test_fixture_run_seals_and_replays_with_the_variant_plan(tmp_path, monkeypat
     assert manifest["plan_sha256"] == hashlib.sha256(RAW).hexdigest()
     variant = json.loads((folder / "variant.json").read_bytes())
     assert variant["variant"] == "instruct" and variant["reasoning"]["responses"] == 0
+    assert variant["ollama_base_url"] is None
     assert (folder / "code" / "final_pipeline_instruct.py").exists()
     assert ins.replay(root, folder, test_fixture=True) == summary
     with pytest.raises(ValidationError):
