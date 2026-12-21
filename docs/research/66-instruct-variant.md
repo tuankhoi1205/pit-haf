@@ -151,6 +151,32 @@ của biến thể, và không nhìn hướng dự báo.
   `20261220T053711Z-7399280f`) không có lượt gọi nào như vậy: 252 lượt gọi đều đúng lược đồ,
   lượt lâu nhất 51 giây.
 
+## Validation đã chạy và khóa riêng đã ghi
+
+Ghi ngày 21/12/2026.
+
+| Tháng | Run | Mẫu có nhãn | Lượt gọi |
+|---|---|---:|---:|
+| 7/2024 | `20261220T044731Z-72a44373` | 13 | 126 |
+| 8/2024 | `20261220T053711Z-7399280f` | 13 | 126 |
+| 9/2024 | `20261221T092244Z-94cbcd53` | 12 | 116 |
+| 10/2024 | `20261221T100728Z-c0a9e203` | 13 | 126 |
+| 11/2024 | `20261221T111250Z-5342e927` | 12 | 116 |
+| 12/2024 | `20261221T115653Z-d375662a` | 13 | 127 |
+
+- **Chất lượng lượt gọi:** cả 737 lượt gọi đều đúng lược đồ, không phản hồi nào có phần suy luận,
+  lượt lâu nhất 51 giây. Không run nào có lượt gọi bị treo theo quy tắc ở mục trên.
+- **Runtime:** sáu run đều gọi bản Ollama 0.40.24 cố định và cùng một phiên bản runner. Mỗi run
+  đã niêm phong và replay khớp.
+- **Khóa riêng:** `configs/final_test_lock_instruct_v1_0.json`, ghi lúc 12:46 UTC ngày 21/12/2026,
+  SHA-256 `5813b91c7907f5e2f237fada5b5d0814f77d5e7b083b3defc47766e52aa70497`. Nó ghim cấu hình của
+  biến thể, bộ prompt v1.4, cấu hình đánh giá, tên và digest model, Ollama 0.40.24 và niêm phong
+  của sáu run trên.
+- **Khóa được ghi trước khi đánh giá validation của biến thể.** Lúc ghi khóa chưa có lượt đánh
+  giá nào đọc đầu ra validation của biến thể hay đầu ra test của bất kỳ bản nào.
+- **Từ đây:** tập test của thí nghiệm chính được đánh giá, và tập test của biến thể chạy đúng
+  một lần dưới khóa này.
+
 ## Khóa test của biến thể
 
 Lệnh `--lock-check` kiểm, `--lock-write` kiểm rồi ghi. Điều kiện:

@@ -1,0 +1,25 @@
+{
+  "protocol": "final_test_lock_instruct_v1.0",
+  "final_protocol_sha256": "b116e89e72ca28afd83652e437b85f7ffc859cf460b2aedce4a33d2ea7f157f9",
+  "config_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+  "main_config_sha256": "2386d8edbe7d3b2754223a5d313bb52d91ab17d8d4acf870ddb5a921796d9a8b",
+  "main_test_lock_sha256": "800612ab6cf9fbb18ab0c8b3778e6d720a1866c9ac00f7448a2ebf4c285c8c5a",
+  "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+  "prompt_version": "final_prompts_v1.4",
+  "evaluation_config_sha256": "272f9a8ef6017e7f1904a61adb114cd77a5d6fc801cf84ae94a4daeecdc3f787",
+  "model_name": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama_version": "0.40.24",
+  "validation_runs": {
+    "20261220T044731Z-72a44373": "db979add4d30643757707f41a2461cfe266c4905bcb0e0804d0cf7675ac6a6a7",
+    "20261220T053711Z-7399280f": "4258378293f352ec3aab4390635258c352cca722d0ce406f2657a92ea16da53a",
+    "20261221T092244Z-94cbcd53": "43fe519525a23b4eb4cad8937d07b355a822024fbf7dc4bfffe4695e2ec5c4f8",
+    "20261221T100728Z-c0a9e203": "513af1941f7dade2f1e890a2a35bd95d8b4f93bd5507c33108e7ff649d6a2c2f",
+    "20261221T111250Z-5342e927": "f535aad606d5fbaaddfa32a9946f4b9aab901d7969bb0b08954c6cb14818a8b5",
+    "20261221T115653Z-d375662a": "0169840121a4a3953cc9e68c92a7ea3a118c1e2cb1213548f937132c402c16d1"
+  },
+  "validation_samples": 76,
+  "sealed_evaluations_with_test_rows": 0,
+  "rules": "registered experiment next to the main test lock; one test run per arm; a rerun is a new recorded run with its reason; no change to prompts, model, rules, thresholds or samples after this lock",
+  "locked_at": "2026-12-21T12:46:13+00:00"
+}
