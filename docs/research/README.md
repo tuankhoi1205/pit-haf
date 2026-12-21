@@ -74,6 +74,7 @@ không phải tuyên bố hệ thống đã hoàn thành hoặc đã có kết q
 | [64 — Bộ đánh giá thực nghiệm cuối](64-final-evaluation.md) | Endpoint chính v1.0; chỉ số phụ v1.1 đăng ký trước: danh mục có phí, Q0/Q2, Brier/ECE, độ trễ, ngưỡng abstention trên validation, horizon 1/20; mẫu nhãn người RQ3 rút trước |
 | [65 — Biến thể có suy luận](65-thinking-variant.md) | Thí nghiệm đăng ký thứ hai: cùng pipeline và prompt v1.4 với suy luận của model được bật. Đã dừng ở lượt thử runtime ngày 13/12/2026: 3/10 lượt gọi đúng lược đồ, mỗi lượt khoảng 8,5 phút |
 | [66 — Biến thể model Instruct](66-instruct-variant.md) | Thí nghiệm đăng ký bổ sung: cùng pipeline, prompt và thiết lập v1.4 với model Qwen3-4B-Instruct-2507 được huấn luyện để trả lời thẳng; khóa test riêng ghim phiên bản Ollama; so sánh theo cặp với bản chính |
+| [67 — Tài liệu tham khảo bổ sung](67-literature-update-202612.md) | 21 bài báo chưa có trong hồ sơ dự án, đã kiểm tên và tác giả trên arXiv ngày 21/12/2026, xếp theo sáu nhóm và ghi chỗ dùng trong khóa luận. Mới đọc phần tóm tắt, chưa đọc toàn văn. |
 
 Tài liệu trong thư mục này là protocol đang phát triển. Ghi chú đọc paper
 03/09/2026 và bản dịch trong `docs/translations/` là tài liệu tham khảo; dữ liệu,
