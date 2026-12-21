@@ -41,6 +41,11 @@ the reasoning-on variant registered in `docs/research/65-thinking-variant.md` to
 lock, so `test_evaluation` is empty in the manifest. The variant stopped at its runtime probe on
 the same day (3 of 10 calls schema-valid), so no lock of that variant exists. The Instruct-model
 variant in `docs/research/66-instruct-variant.md` was then registered, still before any test
-evaluation; the test evaluation waits for that variant's lock or its stop.
+evaluation; the test evaluation waited for that variant's lock or its stop.
+
+The Instruct variant's lock was written on 2026-12-21 at 12:46 UTC. The test was evaluated after
+that, on the same day: evaluation `20261221T134800Z-f3e6818d` under the main lock, recorded in
+`test_evaluation` of the manifest and in `docs/research/64-final-evaluation.md`. RQ3 still waits
+for human labels.
 
 Model responses and evidence texts are not redistributed.

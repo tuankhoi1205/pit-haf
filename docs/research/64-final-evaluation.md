@@ -118,6 +118,67 @@ validation của biến thể. Bộ đánh giá v1.1 nhận tên file
 khóa cần kiểm; mặc định là khóa chính. Manifest của lượt đánh giá có test ghi hash file khóa đã
 dùng.
 
+## Kết quả tập test của thí nghiệm chính (chưa có RQ3)
+
+Ngày 21/12/2026. Lượt đánh giá `20261221T134800Z-f3e6818d` dùng cấu hình v1.2, khóa chính, 6 run
+validation và 12 run test đã ghi trong khóa. SHA-256 của kết quả là
+`665a28fb47d8735a35bcaabb3a92f92291b9b3f2b0a2c2475c293197d368ac17`.
+
+- **Thứ tự:** lượt này chạy sau khi khóa riêng của biến thể Instruct được ghi (12:46 UTC cùng
+  ngày), đúng thứ tự đã đăng ký. Trước đó không có lượt đánh giá nào đọc đầu ra test.
+- **RQ3:** vẫn chờ nhãn người. Khi có điểm nhãn, bộ đánh giá chạy lại với `--claim-scores`.
+  Ước lượng RQ1 và RQ2 không đổi, nhưng giá trị p sau hiệu chỉnh Holm sẽ tính lại trên ba
+  endpoint.
+- **Nhãn của tập test:** 77 UP và 72 DOWN trên 149 mẫu. Nhãn của validation lệch hẳn về DOWN
+  (17 UP, 59 DOWN).
+
+### Endpoint chính
+
+| Endpoint | Ước lượng | Khoảng tin cậy 95% | p | Kết luận |
+|---|---:|---|---:|---|
+| RQ1: tỷ lệ đoạn văn chưa khả dụng mà D2 thấy, trừ của L1 | 0,329 | [0,271; 0,388] | < 0,001 | Khác biệt |
+| RQ2: Macro-F1 của HAF trừ của L2, trên mẫu cả hai cùng trả lời | −0,011 | [−0,117; 0,099] | 0,816 | Chưa kết luận |
+
+- **RQ1:** cổng thời gian có tác dụng rõ. Nhánh D2 không có cổng thấy 32,9% đoạn văn từ tài liệu
+  chưa công bố, còn L1 có cổng thấy 0%.
+- **RQ2:** ưu thế của HAF trên validation (+0,082, khoảng [0,020; 0,135]) không lặp lại trên test.
+
+### Từng nhánh trên tập test
+
+| Nhánh | Trả lời | UP / DOWN / ABSTAIN | Macro-F1 | MCC | Balanced accuracy | Danh mục sau phí |
+|---|---:|---|---:|---:|---:|---:|
+| Q3 momentum 20 phiên | 149 | 74 / 75 / 0 | 0,483 | −0,033 | 0,483 | +3,1% |
+| Q4 logistic giá | 149 | — | 0,460 | −0,039 | 0,483 | −5,1% |
+| L1 RAG có cổng | 139 | 124 / 15 / 10 | 0,377 | −0,103 | 0,468 | −6,8% |
+| D2 RAG không cổng (chẩn đoán) | 149 | 139 / 10 / 0 | 0,445 | 0,170 | 0,543 | −5,0% |
+| L2 một agent | 147 | 140 / 7 / 2 | 0,386 | 0,037 | 0,508 | −6,0% |
+| HAF phân cấp | 129 | 101 / 28 / 20 | 0,386 | −0,168 | 0,431 | −3,3% |
+| A5 HAF không verifier | 129 | 100 / 29 / 20 | 0,392 | −0,155 | 0,435 | −3,2% |
+| A7 HAF không công cụ báo cáo | 131 | 101 / 30 / 18 | 0,453 | −0,035 | 0,485 | −1,2% |
+
+- **Mốc so sánh danh mục** cùng giai đoạn (3/2/2025–9/1/2026): VNINDEX +48,4%, mua và giữ đều 13
+  mã +21,1%.
+- **L0** (model không có bằng chứng) trả ABSTAIN ở cả 149 mẫu.
+- **Theo Macro-F1, không nhánh LLM nào hơn hai baseline giá Q3 và Q4.** Theo balanced accuracy,
+  chỉ L2 (0,508) và D2 (0,543) vượt 0,5 một chút, tức vẫn gần mức đoán ngẫu nhiên; D2 lại là
+  nhánh có rò rỉ.
+- **Các nhánh LLM chọn UP ở 67–94% số mẫu,** trong khi nhãn UP chỉ chiếm 52%.
+- **Ngưỡng abstention** chọn trên validation là 0 cho mọi nhánh LLM, nên không thêm ABSTAIN nào.
+  Ngưỡng Q4 là 0,657.
+
+### Chỉ số phụ
+
+- **Mức thổi phồng do rò rỉ:** Macro-F1 của D2 cao hơn L1 0,075, khoảng [0,003; 0,158], p = 0,043.
+  Trên validation chênh lệch này bằng 0. Đây là chỉ số phụ, không hiệu chỉnh Holm; nó khớp với
+  việc thông tin tương lai giúp nhánh không có cổng, nhưng một chỉ số phụ không đủ để kết luận.
+- **Hiệu chỉnh xác suất của HAF:** Brier 0,330, ECE 0,294 trên 129 mẫu trả lời, tức độ tin cậy
+  model nêu ra không khớp với tỷ lệ đúng.
+- **Trích dẫn:** tỷ lệ trích dẫn hợp lệ 0,998–1,0 ở mọi nhánh LLM; tỷ lệ lỗi số 0,10–0,20.
+- **Kỳ hạn 20 phiên (robustness):** HAF đạt Macro-F1 0,510 trên 110 mẫu trả lời trong 129 mẫu có
+  nhãn ở kỳ hạn này.
+- **Vận hành:** 1.931 lượt gọi đều đúng lược đồ. HAF cần khoảng 5,9 lượt gọi và 134 giây cho mỗi
+  mẫu (trung vị), L2 khoảng 2 lượt và 50 giây.
+
 ## Giới hạn
 
 - Phí chưa phải toàn bộ chi phí: chưa có trượt giá, lô 100 cổ phiếu, thanh khoản hay biên độ

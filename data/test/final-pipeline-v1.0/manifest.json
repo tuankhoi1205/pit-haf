@@ -700,7 +700,15 @@
   "call_statuses": {
     "schema_valid": 1931
   },
-  "test_evaluation": null,
+  "test_evaluation": {
+    "evaluation_run": "20261221T134800Z-f3e6818d",
+    "protocol": "final_evaluation_v1.2",
+    "evaluated_at": "2026-12-21",
+    "result_sha256": "665a28fb47d8735a35bcaabb3a92f92291b9b3f2b0a2c2475c293197d368ac17",
+    "test_lock_sha256": "800612ab6cf9fbb18ab0c8b3778e6d720a1866c9ac00f7448a2ebf4c285c8c5a",
+    "rq3": "pending_human_labels",
+    "after_instruct_variant_lock_sha256": "5813b91c7907f5e2f237fada5b5d0814f77d5e7b083b3defc47766e52aa70497"
+  },
   "test_outputs_read_before_this_manifest": false,
   "redistributed_model_outputs": false
 }
