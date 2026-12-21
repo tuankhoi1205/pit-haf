@@ -112,6 +112,45 @@ kiểm điều đó trước mỗi lần chạy.
 9. **Một vòng duy nhất.** Sau biến thể này không đăng ký thêm biến thể nào trước khi tập test
    được đánh giá.
 
+## Kết quả bước 1 và 2: biến thể chạy tiếp
+
+Ghi ngày 21/12/2026. Mục này chỉ có số liệu của tập phát triển.
+
+- **Điều kiện dừng không kích hoạt:** 452/453 lượt gọi có kết quả là đúng lược đồ (99,8%), trong
+  khi ngưỡng dừng là dưới 90%. Lượt thất bại duy nhất, và một lượt chưa kịp có kết quả, đều nằm
+  trong run bị cắt khi máy tắt ngày 18/12.
+- **Không phản hồi nào có phần suy luận.** Mỗi lượt gọi mất khoảng 22 giây.
+- **Run:** lượt thử `20261218T064517Z-2e691d7f` (1 mẫu) và pilot 9/2023
+  `20261218T064954Z-f1c90310`, 1/2024 `20261218T073326Z-c8a6d477` chạy trên 0.40.22; pilot 5/2024
+  `20261220T035332Z-789624f5` chạy trên 0.40.24. Ba run pilot đã niêm phong, replay khớp, và cả
+  374 lượt gọi của chúng đều đúng lược đồ.
+- **Hướng dự báo trên 39 mẫu pilot** được ghi lại để tham khảo. Theo bước 4 và 5, nó không phải
+  điều kiện dừng và không dùng để chỉnh gì.
+
+| Nhánh | UP | DOWN | ABSTAIN |
+|---|---:|---:|---:|
+| L1 | 33 | 5 | 1 |
+| D2 | 39 | 0 | 0 |
+| L2 | 25 | 11 | 3 |
+| HAF | 28 | 6 | 5 |
+
+## Run bị máy làm gián đoạn
+
+Quy tắc này được ghi ngày 21/12/2026, trước khi áp dụng lần nào. Nó dùng cho validation và test
+của biến thể, và không nhìn hướng dự báo.
+
+- **Run chưa niêm phong** vì máy tắt giữa chừng được giữ nguyên, không vào khóa hay đánh giá, và
+  tháng đó chạy lại thành run mới. Đến nay có hai run như vậy: pilot 5/2024
+  `20261218T081927Z-d92bbe68` và validation 9/2024 `20261220T062918Z-28f0d425` (máy tắt ngày
+  20/12 khi run mới xong 3 mẫu).
+- **Run đã niêm phong nhưng có lượt gọi bị hệ điều hành treo** cũng chạy lại. Dấu hiệu là một
+  lượt gọi không đúng lược đồ có thời gian ghi nhận dài hơn 330 giây, tức thời gian chờ của cấu
+  hình cộng 30 giây. Thời gian chờ tự kết thúc lượt gọi ở 300 giây, nên con số lớn hơn chỉ xuất
+  hiện khi tiến trình bị treo, ví dụ lúc máy ngủ. Run đó được giữ và liệt kê cùng lý do.
+- **Hai run validation đã xong** (7/2024 `20261220T044731Z-72a44373` và 8/2024
+  `20261220T053711Z-7399280f`) không có lượt gọi nào như vậy: 252 lượt gọi đều đúng lược đồ,
+  lượt lâu nhất 51 giây.
+
 ## Khóa test của biến thể
 
 Lệnh `--lock-check` kiểm, `--lock-write` kiểm rồi ghi. Điều kiện:
