@@ -1,0 +1,678 @@
+{
+  "release": "final-pipeline-instruct-v1.0",
+  "split": "test",
+  "config_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+  "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama_version": [
+    "0.40.24"
+  ],
+  "test_lock": {
+    "path": "configs/final_test_lock_instruct_v1_0.json",
+    "sha256": "5813b91c7907f5e2f237fada5b5d0814f77d5e7b083b3defc47766e52aa70497",
+    "locked_at": "2026-12-21T12:46:13+00:00"
+  },
+  "runs": [
+    {
+      "run": "20261221T232851Z-74878a29",
+      "kind": "instruct_test_month",
+      "month": "2025-01",
+      "seal_sha256": "e92d0f56d16133d5b702aa6ea900759a6c84803382ce4d0f479ce657d4e4fd38",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-01"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-01-24:pit_haf_final_protocol_v1.0",
+          "BID:2025-01-24:pit_haf_final_protocol_v1.0",
+          "DPM:2025-01-24:pit_haf_final_protocol_v1.0",
+          "FPT:2025-01-24:pit_haf_final_protocol_v1.0",
+          "GAS:2025-01-24:pit_haf_final_protocol_v1.0",
+          "HPG:2025-01-24:pit_haf_final_protocol_v1.0",
+          "MWG:2025-01-24:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-01-24:pit_haf_final_protocol_v1.0",
+          "REE:2025-01-24:pit_haf_final_protocol_v1.0",
+          "SSI:2025-01-24:pit_haf_final_protocol_v1.0",
+          "TCB:2025-01-24:pit_haf_final_protocol_v1.0",
+          "VCB:2025-01-24:pit_haf_final_protocol_v1.0",
+          "VNM:2025-01-24:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 13,
+      "model_calls": 127,
+      "call_statuses": {
+        "schema_valid": 127
+      },
+      "longest_call_seconds": 46,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T00:18:28Z"
+    },
+    {
+      "run": "20261222T001843Z-737c2099",
+      "kind": "instruct_test_month",
+      "month": "2025-02",
+      "seal_sha256": "dc2269a1ad7dc8b49dbff377253a4588ad491dee572484bbaada898a460f6e00",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-02"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-02-28:pit_haf_final_protocol_v1.0",
+          "BID:2025-02-28:pit_haf_final_protocol_v1.0",
+          "DPM:2025-02-28:pit_haf_final_protocol_v1.0",
+          "FPT:2025-02-28:pit_haf_final_protocol_v1.0",
+          "GAS:2025-02-28:pit_haf_final_protocol_v1.0",
+          "HPG:2025-02-28:pit_haf_final_protocol_v1.0",
+          "MWG:2025-02-28:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-02-28:pit_haf_final_protocol_v1.0",
+          "REE:2025-02-28:pit_haf_final_protocol_v1.0",
+          "SSI:2025-02-28:pit_haf_final_protocol_v1.0",
+          "TCB:2025-02-28:pit_haf_final_protocol_v1.0",
+          "VCB:2025-02-28:pit_haf_final_protocol_v1.0",
+          "VNM:2025-02-28:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 13,
+      "model_calls": 127,
+      "call_statuses": {
+        "schema_valid": 127
+      },
+      "longest_call_seconds": 38,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T01:04:25Z"
+    },
+    {
+      "run": "20261222T010435Z-13b8c426",
+      "kind": "instruct_test_month",
+      "month": "2025-03",
+      "seal_sha256": "6c25cf0b40bb77d07402b90433885b909601a4c56cc718bfd99706d87d1464b6",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-03"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-03-31:pit_haf_final_protocol_v1.0",
+          "BID:2025-03-31:pit_haf_final_protocol_v1.0",
+          "DPM:2025-03-31:pit_haf_final_protocol_v1.0",
+          "FPT:2025-03-31:pit_haf_final_protocol_v1.0",
+          "GAS:2025-03-31:pit_haf_final_protocol_v1.0",
+          "HPG:2025-03-31:pit_haf_final_protocol_v1.0",
+          "MWG:2025-03-31:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-03-31:pit_haf_final_protocol_v1.0",
+          "REE:2025-03-31:pit_haf_final_protocol_v1.0",
+          "SSI:2025-03-31:pit_haf_final_protocol_v1.0",
+          "TCB:2025-03-31:pit_haf_final_protocol_v1.0",
+          "VCB:2025-03-31:pit_haf_final_protocol_v1.0",
+          "VNM:2025-03-31:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 13,
+      "model_calls": 128,
+      "call_statuses": {
+        "schema_valid": 128
+      },
+      "longest_call_seconds": 62,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T01:52:59Z"
+    },
+    {
+      "run": "20261222T015307Z-e340a3f3",
+      "kind": "instruct_test_month",
+      "month": "2025-04",
+      "seal_sha256": "566ca7d3496c86b4a372e878c3d68a916591369bdcad7e34b791dfb46ca13951",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-04"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-04-29:pit_haf_final_protocol_v1.0",
+          "BID:2025-04-29:pit_haf_final_protocol_v1.0",
+          "DPM:2025-04-29:pit_haf_final_protocol_v1.0",
+          "GAS:2025-04-29:pit_haf_final_protocol_v1.0",
+          "HPG:2025-04-29:pit_haf_final_protocol_v1.0",
+          "MWG:2025-04-29:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-04-29:pit_haf_final_protocol_v1.0",
+          "REE:2025-04-29:pit_haf_final_protocol_v1.0",
+          "SSI:2025-04-29:pit_haf_final_protocol_v1.0",
+          "TCB:2025-04-29:pit_haf_final_protocol_v1.0",
+          "VCB:2025-04-29:pit_haf_final_protocol_v1.0",
+          "VNM:2025-04-29:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 12,
+      "model_calls": 120,
+      "call_statuses": {
+        "schema_valid": 120
+      },
+      "longest_call_seconds": 42,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T02:39:49Z"
+    },
+    {
+      "run": "20261222T023958Z-8a965a9e",
+      "kind": "instruct_test_month",
+      "month": "2025-05",
+      "seal_sha256": "99af64b3acf08f18d4ed26fddcf0f6710b32fc96f559538b5c08a44544beebde",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-05"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-05-30:pit_haf_final_protocol_v1.0",
+          "BID:2025-05-30:pit_haf_final_protocol_v1.0",
+          "DPM:2025-05-30:pit_haf_final_protocol_v1.0",
+          "FPT:2025-05-30:pit_haf_final_protocol_v1.0",
+          "GAS:2025-05-30:pit_haf_final_protocol_v1.0",
+          "HPG:2025-05-30:pit_haf_final_protocol_v1.0",
+          "MWG:2025-05-30:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-05-30:pit_haf_final_protocol_v1.0",
+          "REE:2025-05-30:pit_haf_final_protocol_v1.0",
+          "TCB:2025-05-30:pit_haf_final_protocol_v1.0",
+          "VCB:2025-05-30:pit_haf_final_protocol_v1.0",
+          "VNM:2025-05-30:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 12,
+      "model_calls": 119,
+      "call_statuses": {
+        "schema_valid": 119
+      },
+      "longest_call_seconds": 38,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T03:25:34Z"
+    },
+    {
+      "run": "20261222T032542Z-c8763f61",
+      "kind": "instruct_test_month",
+      "month": "2025-06",
+      "seal_sha256": "43d538e44b0c657a5926e4a0e4404a859549a46547d21a04723d813bd1b65cad",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-06"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-06-30:pit_haf_final_protocol_v1.0",
+          "BID:2025-06-30:pit_haf_final_protocol_v1.0",
+          "DPM:2025-06-30:pit_haf_final_protocol_v1.0",
+          "FPT:2025-06-30:pit_haf_final_protocol_v1.0",
+          "GAS:2025-06-30:pit_haf_final_protocol_v1.0",
+          "HPG:2025-06-30:pit_haf_final_protocol_v1.0",
+          "MWG:2025-06-30:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-06-30:pit_haf_final_protocol_v1.0",
+          "REE:2025-06-30:pit_haf_final_protocol_v1.0",
+          "SSI:2025-06-30:pit_haf_final_protocol_v1.0",
+          "TCB:2025-06-30:pit_haf_final_protocol_v1.0",
+          "VCB:2025-06-30:pit_haf_final_protocol_v1.0",
+          "VNM:2025-06-30:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 13,
+      "model_calls": 129,
+      "call_statuses": {
+        "schema_valid": 129
+      },
+      "longest_call_seconds": 38,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T04:14:55Z"
+    },
+    {
+      "run": "20261222T041503Z-e307faa0",
+      "kind": "instruct_test_month",
+      "month": "2025-07",
+      "seal_sha256": "785db8253a1fa80d6d4b04122b138ebbc1c4928059e8b6e10b86061d63e220c8",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-07"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-07-31:pit_haf_final_protocol_v1.0",
+          "BID:2025-07-31:pit_haf_final_protocol_v1.0",
+          "FPT:2025-07-31:pit_haf_final_protocol_v1.0",
+          "GAS:2025-07-31:pit_haf_final_protocol_v1.0",
+          "HPG:2025-07-31:pit_haf_final_protocol_v1.0",
+          "MWG:2025-07-31:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-07-31:pit_haf_final_protocol_v1.0",
+          "REE:2025-07-31:pit_haf_final_protocol_v1.0",
+          "SSI:2025-07-31:pit_haf_final_protocol_v1.0",
+          "VCB:2025-07-31:pit_haf_final_protocol_v1.0",
+          "VNM:2025-07-31:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 11,
+      "model_calls": 110,
+      "call_statuses": {
+        "schema_valid": 110
+      },
+      "longest_call_seconds": 43,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T04:56:38Z"
+    },
+    {
+      "run": "20261222T045646Z-c44aab9a",
+      "kind": "instruct_test_month",
+      "month": "2025-08",
+      "seal_sha256": "21b9f974b632ebc4335959de529c26ad33b098109cc0396c9c3b354f4b085cac",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-08"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-08-29:pit_haf_final_protocol_v1.0",
+          "BID:2025-08-29:pit_haf_final_protocol_v1.0",
+          "DPM:2025-08-29:pit_haf_final_protocol_v1.0",
+          "FPT:2025-08-29:pit_haf_final_protocol_v1.0",
+          "GAS:2025-08-29:pit_haf_final_protocol_v1.0",
+          "HPG:2025-08-29:pit_haf_final_protocol_v1.0",
+          "MWG:2025-08-29:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-08-29:pit_haf_final_protocol_v1.0",
+          "REE:2025-08-29:pit_haf_final_protocol_v1.0",
+          "SSI:2025-08-29:pit_haf_final_protocol_v1.0",
+          "TCB:2025-08-29:pit_haf_final_protocol_v1.0",
+          "VCB:2025-08-29:pit_haf_final_protocol_v1.0",
+          "VNM:2025-08-29:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 13,
+      "model_calls": 129,
+      "call_statuses": {
+        "schema_valid": 129
+      },
+      "longest_call_seconds": 41,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T05:45:10Z"
+    },
+    {
+      "run": "20261222T054520Z-f5b24b26",
+      "kind": "instruct_test_month",
+      "month": "2025-09",
+      "seal_sha256": "446868786e9fc361420fb36444ab1ca9520ba1603d40203a69abcff615df15ba",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-09"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-09-30:pit_haf_final_protocol_v1.0",
+          "BID:2025-09-30:pit_haf_final_protocol_v1.0",
+          "DPM:2025-09-30:pit_haf_final_protocol_v1.0",
+          "FPT:2025-09-30:pit_haf_final_protocol_v1.0",
+          "GAS:2025-09-30:pit_haf_final_protocol_v1.0",
+          "HPG:2025-09-30:pit_haf_final_protocol_v1.0",
+          "MWG:2025-09-30:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-09-30:pit_haf_final_protocol_v1.0",
+          "REE:2025-09-30:pit_haf_final_protocol_v1.0",
+          "SSI:2025-09-30:pit_haf_final_protocol_v1.0",
+          "TCB:2025-09-30:pit_haf_final_protocol_v1.0",
+          "VNM:2025-09-30:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 12,
+      "model_calls": 118,
+      "call_statuses": {
+        "schema_valid": 118
+      },
+      "longest_call_seconds": 44,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T06:29:05Z"
+    },
+    {
+      "run": "20261222T062914Z-8590fb3d",
+      "kind": "instruct_test_month",
+      "month": "2025-10",
+      "seal_sha256": "2cab3c99c324c5888708f08dc2a604932c159965018254c8d8ed59b5cd195996",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-10"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-10-31:pit_haf_final_protocol_v1.0",
+          "BID:2025-10-31:pit_haf_final_protocol_v1.0",
+          "DPM:2025-10-31:pit_haf_final_protocol_v1.0",
+          "FPT:2025-10-31:pit_haf_final_protocol_v1.0",
+          "GAS:2025-10-31:pit_haf_final_protocol_v1.0",
+          "HPG:2025-10-31:pit_haf_final_protocol_v1.0",
+          "MWG:2025-10-31:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-10-31:pit_haf_final_protocol_v1.0",
+          "REE:2025-10-31:pit_haf_final_protocol_v1.0",
+          "SSI:2025-10-31:pit_haf_final_protocol_v1.0",
+          "TCB:2025-10-31:pit_haf_final_protocol_v1.0",
+          "VCB:2025-10-31:pit_haf_final_protocol_v1.0",
+          "VNM:2025-10-31:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 13,
+      "model_calls": 128,
+      "call_statuses": {
+        "schema_valid": 128
+      },
+      "longest_call_seconds": 41,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T07:16:55Z"
+    },
+    {
+      "run": "20261222T071703Z-30d936d7",
+      "kind": "instruct_test_month",
+      "month": "2025-11",
+      "seal_sha256": "84efbf6245669c07ab0f2ae90c3ef2219a51fff63b441f763c3e056860adf6bb",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-11"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-11-28:pit_haf_final_protocol_v1.0",
+          "BID:2025-11-28:pit_haf_final_protocol_v1.0",
+          "DPM:2025-11-28:pit_haf_final_protocol_v1.0",
+          "GAS:2025-11-28:pit_haf_final_protocol_v1.0",
+          "HPG:2025-11-28:pit_haf_final_protocol_v1.0",
+          "MWG:2025-11-28:pit_haf_final_protocol_v1.0",
+          "PNJ:2025-11-28:pit_haf_final_protocol_v1.0",
+          "REE:2025-11-28:pit_haf_final_protocol_v1.0",
+          "SSI:2025-11-28:pit_haf_final_protocol_v1.0",
+          "TCB:2025-11-28:pit_haf_final_protocol_v1.0",
+          "VCB:2025-11-28:pit_haf_final_protocol_v1.0",
+          "VNM:2025-11-28:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 12,
+      "model_calls": 120,
+      "call_statuses": {
+        "schema_valid": 120
+      },
+      "longest_call_seconds": 48,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T08:03:22Z"
+    },
+    {
+      "run": "20261222T080331Z-9f3b5937",
+      "kind": "instruct_test_month",
+      "month": "2025-12",
+      "seal_sha256": "c937198efae12c2b1b7ba22a211683de83d7b6c3e51a80e8d951e51646eb6bf7",
+      "interrupted": false,
+      "plan_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+      "prompt_sha256": "2be94f8ee19a16e622bf99476f71c00b2e692118390442038f47adb4e09f5df3",
+      "code_hashes": {
+        "code/final_pipeline.py": "f2e3193684a18e1264c495207472cd47c2974c67099b74eca68a540cc7d82ef7",
+        "code/final_evidence.py": "904617040d99a0b85d98ed2e0f90b4651fc9988ccdf0b3f712c86b7dcfc95e84",
+        "code/final_prompts.py": "1fa3d87ddd68084090be5388d3fc3e000c9c192feaaf15b6bf5fab505880bd36"
+      },
+      "runner_sha256": "fddc75e02b573347da5bf077093100feadf7b2e2ce71fcd73443b50c56b5ac12",
+      "selection": {
+        "split": "test",
+        "months": [
+          "2025-12"
+        ],
+        "tickers": null,
+        "limit": null,
+        "arms": [
+          "L1_naive_lexical_rag",
+          "D2_ungated_rag",
+          "L2_pit_single_agent",
+          "HAF_pit_hierarchical"
+        ],
+        "sample_ids": [
+          "ACB:2025-12-31:pit_haf_final_protocol_v1.0",
+          "BID:2025-12-31:pit_haf_final_protocol_v1.0",
+          "DPM:2025-12-31:pit_haf_final_protocol_v1.0",
+          "FPT:2025-12-31:pit_haf_final_protocol_v1.0",
+          "GAS:2025-12-31:pit_haf_final_protocol_v1.0",
+          "HPG:2025-12-31:pit_haf_final_protocol_v1.0",
+          "MWG:2025-12-31:pit_haf_final_protocol_v1.0",
+          "REE:2025-12-31:pit_haf_final_protocol_v1.0",
+          "SSI:2025-12-31:pit_haf_final_protocol_v1.0",
+          "TCB:2025-12-31:pit_haf_final_protocol_v1.0",
+          "VCB:2025-12-31:pit_haf_final_protocol_v1.0",
+          "VNM:2025-12-31:pit_haf_final_protocol_v1.0"
+        ]
+      },
+      "samples": 12,
+      "model_calls": 119,
+      "call_statuses": {
+        "schema_valid": 119
+      },
+      "longest_call_seconds": 40,
+      "responses_with_reasoning": 0,
+      "ollama_version": "0.40.24",
+      "replayed": true,
+      "replayed_and_done_at": "2026-12-22T08:49:04Z"
+    }
+  ],
+  "samples": 149,
+  "model_calls": 1474,
+  "call_statuses": {
+    "schema_valid": 1474
+  },
+  "test_evaluation": {
+    "evaluation_run": "20261222T093352Z-e79ca712",
+    "protocol": "final_evaluation_v1.2",
+    "evaluated_at": "2026-12-22",
+    "result_sha256": "2e9cdf6ef9b27586ef2053bc8458b1e20652b9dedf2e700dac1fa2d4eb65150c",
+    "test_lock_sha256": "5813b91c7907f5e2f237fada5b5d0814f77d5e7b083b3defc47766e52aa70497",
+    "rq3": "not_registered_for_this_variant"
+  },
+  "comparison_with_main": {
+    "comparison_run": "20261222T093626Z-166c4ae6",
+    "protocol": "final_instruct_comparison_v1.0",
+    "result_sha256": "cfd947c2ae647e22f1725dc9f2d1c9fd1eac75dd9c51ebddfd938c9c75fdbcb4"
+  },
+  "redistributed_model_outputs": false
+}

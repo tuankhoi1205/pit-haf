@@ -177,6 +177,84 @@ Ghi ngày 21/12/2026.
 - **Từ đây:** tập test của thí nghiệm chính được đánh giá, và tập test của biến thể chạy đúng
   một lần dưới khóa này.
 
+## Kết quả tập test của biến thể
+
+Ghi ngày 22/12/2026. Đây là phân tích phụ đã đăng ký. Kết quả chính của khóa luận vẫn là kết quả
+v1.4 ở [tài liệu 64](64-final-evaluation.md).
+
+- **Run:** 12 tháng của năm 2025, mỗi tháng chạy đúng một lần dưới khóa riêng, trên Ollama 0.40.24
+  cố định. Có 149 mẫu và 1.474 lượt gọi, tất cả đúng lược đồ, không phản hồi nào có phần suy luận,
+  lượt lâu nhất 62 giây. Mỗi run đã niêm phong, replay khớp, và không có lượt gọi bị treo. Danh sách
+  run nằm ở `data/test/final-pipeline-instruct-v1.0/`.
+- **Đánh giá:** `20261222T093352Z-e79ca712`, SHA-256 của kết quả
+  `2e9cdf6ef9b27586ef2053bc8458b1e20652b9dedf2e700dac1fa2d4eb65150c`.
+- **So với bản chính:** `20261222T093626Z-166c4ae6`, SHA-256 của kết quả
+  `cfd947c2ae647e22f1725dc9f2d1c9fd1eac75dd9c51ebddfd938c9c75fdbcb4`.
+
+### So sánh đã đăng ký: Macro-F1 của biến thể trừ của bản chính
+
+Tính trên các mẫu cả hai bản cùng trả lời; bootstrap theo 12 khối tháng.
+
+| Nhánh | Mẫu chung | Bản chính | Biến thể | Hiệu | Khoảng 95% | p | p sau Holm | Cùng hướng |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+| L1 | 139 | 0,377 | 0,390 | +0,013 | [0,000; 0,025] | 0,073 | 0,073 | 91,3% |
+| L2 | 144 | 0,392 | 0,494 | +0,102 | [0,014; 0,182] | 0,016 | 0,042 | 81,2% |
+| HAF | 122 | 0,377 | 0,466 | +0,088 | [0,014; 0,168] | 0,014 | 0,042 | 62,4% |
+
+"Cùng hướng" tính trên cả 149 mẫu và coi ABSTAIN là một hướng.
+
+- **L2 và HAF của biến thể có Macro-F1 cao hơn bản chính** sau hiệu chỉnh Holm, nhưng p = 0,042 là
+  sát ngưỡng 0,05. L1 chưa kết luận.
+- **Trên validation** hiệu số cùng dấu ở L2 (+0,079) và HAF (+0,099), nhưng sau Holm không nhánh nào
+  đạt mức 0,05 (p = 0,110 và 0,060). L1 là −0,021.
+- **Cao hơn bản chính không có nghĩa là dự báo được.** Trên cùng các mẫu chung, balanced accuracy của
+  biến thể là 0,530 (L2) và 0,489 (HAF), MCC là 0,073 và −0,025, tức vẫn quanh mức đoán ngẫu nhiên.
+- **Không tách được nguyên nhân:** hai bản khác cả model lẫn phiên bản runtime (0.40.21 và 0.40.24).
+  Chẩn đoán runtime đã đăng ký ở trên chưa chạy, nên chưa biết phần nào của hiệu số đến từ runtime.
+
+### Endpoint của chính biến thể
+
+| Endpoint | Ước lượng | Khoảng 95% | p | Kết luận |
+|---|---:|---|---:|---|
+| RQ1: D2 trừ L1 | 0,329 | [0,271; 0,388] | < 0,001 | Khác biệt |
+| RQ2: HAF trừ L2 | −0,021 | [−0,107; 0,073] | 0,658 | Chưa kết luận |
+
+- **RQ1 trùng với bản chính** vì hai bản dùng cùng bằng chứng và cùng bước truy xuất. Đây không phải
+  một lần xác nhận độc lập.
+- **RQ2 cho cùng kết luận với bản chính** (−0,011). Trên validation của biến thể HAF hơn L2 0,099,
+  khoảng [0,011; 0,158]; ưu thế đó cũng không lặp lại trên test, giống như ở bản chính.
+- **RQ3** không được đăng ký cho biến thể.
+
+### Từng nhánh trên tập test
+
+| Nhánh | Trả lời | UP / DOWN / ABSTAIN | Macro-F1 | MCC | Balanced accuracy | Danh mục sau phí |
+|---|---:|---|---:|---:|---:|---:|
+| Q4 logistic giá (không đổi) | 149 | — | 0,460 | −0,039 | 0,483 | −5,1% |
+| L1 RAG có cổng | 149 | 136 / 13 / 0 | 0,399 | −0,013 | 0,496 | −6,8% |
+| D2 RAG không cổng (chẩn đoán) | 149 | 149 / 0 / 0 | 0,341 | 0,000 | 0,500 | −6,5% |
+| L2 một agent | 145 | 114 / 31 / 4 | 0,496 | 0,076 | 0,531 | −0,1% |
+| HAF phân cấp | 139 | 96 / 43 / 10 | 0,458 | −0,054 | 0,475 | −4,1% |
+
+- **So với baseline giá:** L2 có Macro-F1 0,496, cao hơn Q3 (0,483, từ run chính) và Q4 (0,460) về
+  con số. Hiệu số này không phải so sánh đã đăng ký và không được kiểm định. HAF thấp hơn cả hai.
+- **Danh mục:** không nhánh nào có lãi sau phí. Cùng giai đoạn, VNINDEX tăng 48,4% và mua giữ đều 13
+  mã tăng 21,1%.
+- **Lệch về UP vẫn còn,** nhẹ hơn ở L2 và HAF. D2 trả UP ở cả 149 mẫu.
+
+### Chỉ số phụ
+
+- **D2 trừ L1 về Macro-F1:** −0,059, khoảng [−0,115; −0,008], p = 0,027, không hiệu chỉnh. Dấu này
+  ngược với bản chính (+0,075). Ở biến thể D2 chỉ trả UP, nên con số phản ánh việc đó. Vì vậy dấu
+  hiệu "thông tin tương lai làm tăng Macro-F1" của bản chính không lặp lại ở đây.
+- **Hiệu chỉnh xác suất:** ECE 0,252 (HAF) và 0,258 (L2); Brier 0,319 và 0,311. Độ tự tin model nêu ra
+  vẫn không khớp với tỷ lệ đúng.
+- **Trích dẫn:** tỷ lệ trích dẫn hợp lệ 0,886–0,940, thấp hơn bản chính (0,998–1,0). Tỷ lệ lỗi số
+  0,078–0,112.
+- **Ngưỡng abstention** chọn trên validation của biến thể: D2 và HAF 0; L1 0,70; L2 0,65. Khi áp dụng,
+  L1 đạt Macro-F1 0,404 trên 147 mẫu, L2 không đổi.
+- **Vận hành:** HAF cần khoảng 5,9 lượt gọi và 135 giây mỗi mẫu (trung vị), L2 2 lượt và 46 giây. Một
+  lượt gọi của L2 bị loại khỏi thống kê độ trễ theo quy tắc của bộ đánh giá.
+
 ## Khóa test của biến thể
 
 Lệnh `--lock-check` kiểm, `--lock-write` kiểm rồi ghi. Điều kiện:

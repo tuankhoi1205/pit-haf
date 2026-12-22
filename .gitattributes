@@ -266,3 +266,4 @@ src/pit_haf/research/final_posthoc.py text eol=lf
 tests/test_final_posthoc.py text eol=lf
 docs/research/68-posthoc-analysis.md text eol=lf
 docs/research/69-improvement-proposals.md text eol=lf
+data/test/final-pipeline-instruct-v1.0/** text eol=lf
