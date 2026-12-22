@@ -12,10 +12,11 @@
   cách so sánh) và đánh giá trên một giai đoạn **chưa ai nhìn** (ví dụ các tháng sau tập test, khi
   đã có giá và ngày công bố). Kết quả đó vẫn chỉ là thí nghiệm bổ sung, báo cạnh kết quả chính.
 - Bằng chứng dùng ở đây: kết quả test chính (tài liệu 64), robustness chỉ báo cáo (tài liệu 63),
-  phân tích hậu kiểm thăm dò (tài liệu 68). Kết quả test của bản Instruct (tài liệu 66) chưa được
-  đánh giá khi viết tài liệu này, nên chưa được dùng làm bằng chứng.
+  phân tích hậu kiểm thăm dò (tài liệu 68), và kết quả test của bản Instruct (tài liệu 66). Bảy đề
+  xuất được viết trước khi có kết quả bản Instruct; phần bằng chứng từ bản đó được thêm sau, ở mục
+  riêng và ở dòng "Bằng chứng từ bản Instruct" của các đề xuất có liên quan.
 
-## Tóm tắt bằng chứng
+## Tóm tắt bằng chứng từ bản chính
 
 - Theo Macro-F1, không nhánh LLM nào hơn hai baseline giá Q3 (0,483) và Q4 (0,460); HAF đạt 0,386.
 - RQ2 (HAF trừ L2) là −0,011, khoảng [−0,117; 0,099]: ưu thế trên validation không lặp lại.
@@ -26,6 +27,24 @@
   hướng dự đoán.
 - Cổng thời gian có tác dụng rõ (RQ1 = 0,329) và D2 không cổng có Macro-F1 cao hơn L1 0,075 (chỉ
   số phụ): thông tin chưa công bố có giúp nhánh không cổng.
+
+## Bằng chứng thêm từ bản Instruct
+
+Bản Instruct giữ nguyên lời nhắc, bằng chứng và pipeline, chỉ đổi mô hình; nhưng nó cũng chạy trên
+một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **không quy được cho riêng mô hình**.
+
+- Macro-F1 của biến thể trừ bản chính (so sánh đã đăng ký, trên mẫu chung): L1 +0,013 (chưa kết
+  luận), L2 +0,102 và HAF +0,088 (p sau Holm đều là 0,042, sát ngưỡng 0,05).
+- Khả năng phân biệt hướng giá vẫn quanh mức đoán ngẫu nhiên: balanced accuracy của L2 là 0,531, của
+  HAF là 0,475.
+- L2 của biến thể có Macro-F1 0,496, cao hơn Q3 (0,483) và Q4 (0,460) về con số, nhưng hiệu số này
+  không được đăng ký và không được kiểm định. HAF đạt 0,458, thấp hơn cả hai.
+- RQ2 của biến thể là −0,021, khoảng [−0,107; 0,073], chưa kết luận, giống bản chính.
+- Tỉ lệ dự đoán UP vẫn cao: D2 100%, L1 91%, L2 79%, HAF 69%. Riêng ở HAF khoảng tin cậy của độ
+  lệch chứa 0 nên chưa kết luận (tài liệu 68, thăm dò).
+- Độ tự tin vẫn không khớp với tỉ lệ đúng (ECE 0,252 ở HAF và 0,258 ở L2).
+- D2 trừ L1 về Macro-F1 là −0,059, ngược dấu với bản chính (+0,075). Dấu hiệu "thông tin chưa công bố
+  làm tăng Macro-F1" vì vậy không lặp lại; không nên dựa vào nó để chọn đề xuất.
 
 ## Các đề xuất
 
@@ -42,6 +61,9 @@
   ngưỡng học trên validation có thể sửa quá tay. Độ tự tin mô hình gần như không mang thông tin,
   nên đổi ngưỡng có thể chỉ đổi tỉ lệ UP/DOWN mà không làm phân loại tốt hơn. Áp lên năm 2025 thì
   chỉ là thăm dò.
+- **Bằng chứng từ bản Instruct:** L2 và HAF dự đoán hai lớp đều hơn và có Macro-F1 cao hơn, nhưng
+  balanced accuracy vẫn quanh 0,5. Điều này khớp với rủi ro nêu trên: bớt lệch có thể nâng Macro-F1 mà
+  không thêm khả năng phân biệt, nên nếu chọn P1 thì phải báo balanced accuracy và MCC bên cạnh.
 
 ### P2. Lời nhắc buộc xét cả hai phía trước khi kết luận
 
@@ -53,6 +75,10 @@
   giai đoạn chưa nhìn. Thời gian chạy tương đương một lượt pipeline đầy đủ.
 - **Rủi ro:** mô hình 4B có thể viết hai phía cho đủ thủ tục rồi vẫn chọn UP; lời nhắc dài hơn làm
   chật cửa sổ ngữ cảnh 4.096 token và có thể tăng lỗi lược đồ.
+- **Bằng chứng từ bản Instruct:** cùng lời nhắc nhưng L2 và HAF bớt lệch về con số (chênh lệch này
+  không được kiểm định), gợi ý rằng lời nhắc không phải yếu
+  tố duy nhất và mô hình hoặc runtime có thể cũng góp phần. L1 và D2 vẫn gần như luôn nói UP, nên chưa loại
+  được vai trò của lời nhắc.
 
 ### P3. Thiết kế lại bước kiểm chứng thành bước phản biện
 
@@ -64,6 +90,8 @@
   tốn thêm lượt gọi so với khoảng 5,9 lượt và 134 giây hiện nay.
 - **Rủi ro:** bước phản biện có thể chỉ làm tăng số lần từ chối trả lời, như HAF đã từ chối nhiều
   hơn L2 mà không phân loại tốt hơn.
+- **Bằng chứng từ bản Instruct:** biến thể không chạy A5, nên không cho biết gì thêm về bước kiểm
+  chứng. RQ2 chưa kết luận, tức là vẫn chưa có bằng chứng HAF hơn L2.
 
 ### P4. Cho tác tử thấy tín hiệu giá đơn giản
 
@@ -74,6 +102,8 @@
   nhắc mới, đăng ký và giai đoạn chưa nhìn.
 - **Rủi ro:** câu hỏi nghiên cứu đổi từ "tác tử đọc tài liệu có dự báo được không" sang "tác tử có
   thêm gì vào tín hiệu giá không"; nếu mô hình chỉ chép lại tín hiệu thì kết quả chỉ là Q3.
+- **Bằng chứng từ bản Instruct:** câu "cao hơn mọi nhánh LLM" chỉ đúng với bản chính; L2 của biến thể
+  nhỉnh hơn Q3 về con số, chưa kiểm định. Lý do cho P4 vì vậy yếu đi một phần.
 
 ### P5. Độ tự tin từ sự nhất quán thay vì con số mô hình tự nêu
 
@@ -84,6 +114,9 @@
 - **Cần gì:** đổi thiết lập chạy (temperature, số lần gọi), đăng ký; thời gian chạy nhân lên theo số
   lần gọi, trên một máy xách tay.
 - **Rủi ro:** chi phí lớn; với độ lệch UP mạnh, các lần gọi có thể đồng ý với nhau mà vẫn sai.
+- **Bằng chứng từ bản Instruct:** ngưỡng chọn trên validation khác 0 ở L1 (0,70) và L2 (0,65), nhưng
+  khi áp dụng thì L2 không đổi và L1 chỉ từ 0,399 lên 0,404. Độ tự tin tự nêu vẫn ít giá trị sử dụng,
+  nên lý do cho P5 vẫn còn.
 
 ### P6. Mô hình lớn hơn hoặc khác họ
 
@@ -94,6 +127,10 @@
   thời gian chạy của máy hiện tại có thể không đủ.
 - **Rủi ro:** thay mô hình đổi nhiều thứ cùng lúc nên khó quy kết quả cho một nguyên nhân; chi phí
   chạy cao nhất trong các đề xuất.
+- **Bằng chứng từ bản Instruct:** câu "đều dưới baseline giá" chỉ đúng với bản chính. Một mô hình khác
+  cùng cỡ 4B đã đi kèm thay đổi Macro-F1 khoảng 0,09–0,10 ở L2 và HAF, nên kết quả nhạy với việc
+  chọn mô hình hoặc runtime. Nó chưa cho thấy mô hình lớn hơn sẽ phân biệt hướng giá tốt hơn. Nếu
+  chọn P6, nên giữ cố định phiên bản Ollama cho cả hai bên để không lẫn hai yếu tố như lần này.
 
 ### P7. Chi phí giao dịch thực tế hơn cho danh mục
 
@@ -104,6 +141,8 @@
   và khối lượng đã niêm phong.
 - **Rủi ro:** thấp về kỹ thuật; nhưng chọn sau khi xem test nên chỉ là thăm dò, và không đổi được
   kết luận phân loại.
+- **Bằng chứng từ bản Instruct:** không nhánh nào có lãi sau phí (L2 −0,1%, HAF −4,1%). Thêm chi phí
+  thực tế thường chỉ làm kết quả thấp hơn, nên P7 giúp mô tả đúng hơn chứ khó đổi nhận định này.
 
 ## Những việc đã nằm trong mục "cần người làm khóa luận quyết định"
 
@@ -113,7 +152,7 @@ làm khóa luận đồng ý vì liên quan tới bản Ollama trên máy.
 
 ## Giới hạn
 
-- Các đề xuất dựa trên kết quả của một mô hình 4B, 13 mã và 12 tháng; bằng chứng hậu kiểm là thăm
+- Các đề xuất dựa trên kết quả của hai mô hình 4B cùng họ, 13 mã và 12 tháng; bằng chứng hậu kiểm là thăm
   dò, chưa hiệu chỉnh cho nhiều phép so sánh.
 - Danh sách không xếp hạng theo mức hứa hẹn; chọn đề xuất nào là quyết định của người làm khóa
   luận.
