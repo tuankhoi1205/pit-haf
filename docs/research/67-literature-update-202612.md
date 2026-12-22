@@ -8,8 +8,10 @@ tổng quan, phần phương pháp và phần giới hạn của khóa luận. N
 
 - **Nguồn:** tìm trên dữ liệu mô tả của arXiv ngày 21/12/2026. Tên bài, tác giả, ngày đăng và mã
   bài lấy trực tiếp từ arXiv.
-- **Mức đã đọc:** mới đọc phần tóm tắt của từng bài, chưa đọc toàn văn. Cột "nội dung" bên dưới
-  diễn đạt lại phần tóm tắt.
+- **Mức đã đọc:** mỗi hàng ghi rõ mức đã đọc. Hàng không ghi gì mới đọc phần tóm tắt, và cột
+  "nội dung" diễn đạt lại phần tóm tắt. Hàng ghi "đọc toàn văn một phần" đã đọc trang HTML của
+  arXiv; phần đọc nguyên văn được nêu trong hàng, phần còn lại chỉ đọc qua bản tóm tắt và chưa
+  được dùng làm căn cứ.
 - **Trước khi trích vào khóa luận:** đọc toàn văn, và ghi phiên bản bài đã đọc.
 - **Chưa tìm thấy:** bài dùng LLM cho dự báo cổ phiếu Việt Nam. Các truy vấn theo từ khóa
   "Vietnam" cùng "stock" trên arXiv không trả về bài phù hợp; cần tìm thêm ở tạp chí trong nước.
@@ -18,11 +20,11 @@ tổng quan, phần phương pháp và phần giới hạn của khóa luận. N
 
 | Bài | Nội dung | Chỗ dùng trong khóa luận |
 |---|---|---|
-| Wu và Yang (2026), *Look-Ahead Bias and Point-in-Time Modeling in LLM-Based Financial Forecasting: A Survey*, [arXiv:2612.13003](https://arxiv.org/abs/2612.13003) | Bài khảo sát về phát hiện và giảm look-ahead bias khi dùng LLM trong tài chính. Chia thành ba hướng: model ngôn ngữ point-in-time, cách giảm rò rỉ cho model không point-in-time, và cách phát hiện rò rỉ. | Chương 1: đặt đề tài vào bản đồ chung. PiT-HAF thuộc hướng thứ hai và chỉ chặn rò rỉ ở phía bằng chứng được truy xuất. |
-| Brini (2026), *Point-in-Time Encoders for Earnings Calls*, [arXiv:2611.14325](https://arxiv.org/abs/2611.14325) | Bộ mã hóa văn bản dùng cho truy xuất cũng có thể rò rỉ nếu nó được huấn luyện trên văn bản viết sau ngày quyết định. Tác giả huấn luyện các phiên bản theo từng mốc năm. | Chương 2: PiT-HAF truy xuất bằng BM25, không có bộ mã hóa được huấn luyện, nên không có đường rò rỉ này. |
-| Li và cộng sự (2026), *FinCutBench*, [arXiv:2611.11588](https://arxiv.org/abs/2611.11588) | Bộ đo xem kiến thức tài chính trong tham số của một model kéo dài tới thời điểm nào. Giới hạn ngày ở đầu vào không chặn được phần kiến thức này. | Chương 5, giới hạn: cổng thời gian không chặn kiến thức sẵn có trong tham số của Qwen3. |
-| Lee và cộng sự (2026), *PALM: Point-in-Time Adaptation for Financial Language Models*, [arXiv:2609.30316](https://arxiv.org/abs/2609.30316) | Model ngôn ngữ point-in-time được phát hành theo từng năm; bài xét việc có cần huấn luyện lại mỗi năm hay không và đề xuất cách thích nghi. | Chương 1: hướng xử lý ở phía model, khác hướng của đề tài. |
-| Oda và Izumi (2026), *Undated but Datable*, [arXiv:2612.28838](https://arxiv.org/abs/2612.28838) | Xóa ngày tháng khỏi tin tức không đủ: model vẫn đoán được thời điểm của bài, và độ chính xác dự báo cao chủ yếu ở các bài nó đoán đúng năm. | Chương 1 và chương 5: lý do không dùng cách che ngày, và một giới hạn khi diễn giải kết quả. |
+| Wu và Yang (2026), *Look-Ahead Bias and Point-in-Time Modeling in LLM-Based Financial Forecasting: A Survey*, [arXiv:2612.13003](https://arxiv.org/abs/2612.13003) | Bài khảo sát đầu tiên riêng về chủ đề này, chia ba hướng: model ngôn ngữ point-in-time, cách giảm look-ahead bias cho model không point-in-time, và cách phát hiện, đo mức ảnh hưởng. Bài nói bằng chứng còn lẫn lộn và phần lớn là định tính. **Đọc toàn văn một phần (v1, 22/12/2026)**, đọc nguyên văn đến mục 5.1: nhóm can thiệp ở đầu vào (che tên, che ngày) dễ áp dụng nhưng có thể làm mất tín hiệu; mục 4.2 nói về truy xuất có lọc theo thời gian kèm kiểm tra từng nhận định. Bài nhấn mạnh model nền vẫn được huấn luyện trên dữ liệu về sau, nên các cách này không đạt nguyên tắc point-in-time. | Chương 1: đặt đề tài vào bản đồ chung. PiT-HAF thuộc hướng thứ hai, gần mục 4.2 (truy xuất lọc theo thời gian) nhưng chỉ lọc theo ngày công bố, không có bước kiểm tra nhận định trước khi dự báo; chặn rò rỉ ở phía bằng chứng, không ở tham số. |
+| Brini (2026), *Point-in-Time Encoders for Earnings Calls*, [arXiv:2611.14325](https://arxiv.org/abs/2611.14325) | Bộ mã hóa dùng cho truy xuất cũng chịu look-ahead bias nếu đã đọc văn bản viết sau ngày quyết định. **Đọc toàn văn một phần (v2, 22/12/2026)**, đọc nguyên văn mục I–V: tác giả huấn luyện bộ mã hóa nhỏ (khoảng 34 triệu tham số) trên khoảng 412 nghìn cuộc gọi công bố kết quả kinh doanh, mỗi phiên bản theo một mốc năm 2010–2024, theo nhiều cách (từ đầu, nối tiếp, dựa trên ChronoBERT). Mức lợi do đọc văn bản tương lai xuất hiện ở cách nối tiếp, không thấy ở cách huấn luyện từ đầu, và gần bằng 0 khi dự báo lợi suất. Bài liệt kê BM25 là bộ truy xuất tham chiếu theo đếm từ, không có mốc thời gian. | Chương 2: PiT-HAF truy xuất bằng BM25, chỉ tính trên tập văn bản đã lọc theo ngày, nên không có đường rò rỉ qua bộ mã hóa. Bài này cũng xếp BM25 là phương pháp không có mốc huấn luyện. |
+| Li và cộng sự (2026), *FinCutBench*, [arXiv:2611.11588](https://arxiv.org/abs/2611.11588) | Bộ câu hỏi trắc nghiệm theo từng tháng (9.000 câu, thị trường Trung Quốc và Mỹ, 1/2023–9/2026), hỏi model không kèm tài liệu để ước lượng tháng mà kiến thức tài chính trong tham số giảm xuống mức thấp. **Đọc toàn văn một phần (v2, 22/12/2026)**, đọc nguyên văn đến mục 5.3; phần kết quả chỉ đọc qua bản tóm tắt, chưa kiểm. Việc giới hạn ngày ở đầu vào không chặn kiến thức trong tham số là động cơ của bài, không phải điều bài kiểm bằng thí nghiệm. | Chương 5, giới hạn: cổng thời gian không chặn kiến thức sẵn có trong tham số của Qwen3. Chưa thấy kết quả cho đúng model Qwen3 4B trong phần đã đọc; không trích số mốc kiến thức của Qwen khi chưa đọc nguyên văn phần kết quả. |
+| Lee và cộng sự (2026), *PALM: Point-in-Time Adaptation for Financial Language Models*, [arXiv:2609.30316](https://arxiv.org/abs/2609.30316) | PALM là một cách thích nghi, không phải bộ model: giữ nguyên model point-in-time có sẵn (ChronoGPT, DatedGPT), huấn luyện thêm một adapter hạng thấp trên tin tài chính công bố giữa mốc của model và ngày quyết định. **Đọc toàn văn một phần (v2, 22/12/2026)**, đọc nguyên văn phần mở đầu, phương pháp, thiết lập và bảng kết quả chính: dùng tin FNSPID của khoảng 1.100 mã Mỹ, chỉ số IC gộp tăng từ 1,63 lên 3,40 (×10⁻³) nhưng khoảng tin cậy 95% vẫn chứa 0. Bài không thấy model cũ hơn kém đi rõ rệt. Hàng cũ ghi sai rằng bài phát hành model theo năm; đã sửa. | Chương 1: hướng xử lý ở phía model, khác hướng của đề tài; chi phí huấn luyện thêm nhỏ nhưng vẫn cần model point-in-time sẵn có, điều không có cho Qwen3. |
+| Oda và Izumi (2026), *Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests*, [arXiv:2612.28838](https://arxiv.org/abs/2612.28838) | Xóa ngày tháng khỏi tin không đủ: model vẫn đoán được năm của bài. **Đọc toàn văn một phần (v1, 22/12/2026)**, đọc nguyên văn đến mục 3.3: 300 bản bình luận buổi sáng về trái phiếu chính phủ Nhật 2015–2022, dự báo lợi suất 10 năm sau 20 phiên. Với model mạnh nhất bài xét, độ chính xác cân bằng là 81,2% ở bài đoán đúng năm và 50,4% ở bài đoán sai năm. Đây là quan hệ đo theo từng bài, không phải nhân quả; ở cách che mạnh hơn, model thứ hai không còn khác biệt rõ. Bài đề nghị báo cáo độ chính xác tách theo việc đoán đúng năm. | Chương 1 và chương 5: lý do không dùng cách che ngày, và một giới hạn khi diễn giải kết quả. Bối cảnh khác (trái phiếu Nhật, model lớn), nên chỉ dùng làm bằng chứng chung. |
 
 ## B. Đánh giá trung thực và kết quả âm
 
@@ -67,7 +69,8 @@ tổng quan, phần phương pháp và phần giới hạn của khóa luận. N
 
 ## Việc chưa làm
 
-- Chưa đọc toàn văn bài nào trong danh sách này.
+- Mới đọc toàn văn một phần năm bài ở mục A; các mục B–F mới đọc phần tóm tắt. Phần kết quả ở
+  cuối các bài mục A cần đọc nguyên văn trước khi trích số liệu.
 - Chưa có tìm kiếm có hệ thống (nhật ký truy vấn, tiêu chí chọn, sàng lọc), nên khóa luận chưa thể
   viết rằng không có công trình nào tương tự.
 - Chưa tìm ở nguồn ngoài arXiv.
