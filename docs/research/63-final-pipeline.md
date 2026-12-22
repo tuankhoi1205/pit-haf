@@ -418,6 +418,40 @@ bản 0.40.22: chỉ 2/12 phản hồi giống hệt văn bản cũ. 3 yêu cầ
 hướng và độ tin cậy. Số lớp model đặt trên GPU không đổi (26/37). Vì vậy bản 0.40.22 không được
 coi là tương đương, và các tháng còn lại chưa được chạy trên nó.
 
+### Kết quả trên 10 tháng đã niêm phong (từng phần)
+
+Ngày 22/12/2026. Lượt đánh giá `20261222T002820Z-fd9fb92f` dùng bộ đánh giá v1.0 (chỉ endpoint
+chính) trên 10 run đã niêm phong của tháng 1–10/2025, tổng 125 mẫu. SHA-256 của kết quả là
+`74b489a7d18a5c10fda11e1827cdcffa9af074521876c5207db3cb0d8cb26384`.
+
+- **Chỉ là từng phần:** tháng 11 và 12/2025 chưa có run. Ollama 0.40.21 không còn trên máy, và
+  pipeline chính chỉ gọi cổng 11434, nơi ứng dụng Ollama đã cài tự cập nhật. Có chạy nốt hay
+  không là quyết định của người làm luận văn.
+- **Không phải kết quả chính:** đây là robustness đã đăng ký, trên 125 mẫu thay vì 149, và không
+  có tin tức. Nó không thay endpoint chính ở [tài liệu 64](64-final-evaluation.md).
+- **Bộ đánh giá:** v1.0, nên không có chỉ số phụ v1.2 (danh mục, Brier, ngưỡng abstention).
+  Holm tính trên ba endpoint, RQ3 vẫn chờ nhãn người.
+
+| Endpoint | Ước lượng | Khoảng tin cậy 95% | p (Holm) | Kết luận |
+|---|---:|---|---:|---|
+| RQ1: tỷ lệ đoạn văn chưa khả dụng mà D2 thấy, trừ của L1 | 0,320 | [0,237; 0,420] | < 0,001 | Khác biệt |
+| RQ2: Macro-F1 của HAF trừ của L2, trên mẫu cả hai cùng trả lời | +0,176 | [0,030; 0,310] | 0,007 | Khác biệt |
+
+| Nhánh | Trả lời / 125 | Macro-F1 | MCC | Balanced accuracy | Lỗi số |
+|---|---:|---:|---:|---:|---:|
+| Q4 logistic giá | 125 | 0,443 | −0,085 | 0,460 | — |
+| L1 RAG có cổng | 112 | 0,361 | −0,074 | 0,481 | 0,095 |
+| D2 RAG không cổng (chẩn đoán) | 114 | 0,380 | 0,159 | 0,525 | 0,112 |
+| L2 một agent | 121 | 0,358 | 0,124 | 0,516 | 0,168 |
+| HAF phân cấp | 91 | 0,511 | 0,110 | 0,545 | 0,150 |
+
+- **RQ1** lặp lại kết quả chính: không có cổng thời gian, D2 thấy 32% đoạn văn từ tài liệu chưa
+  khả dụng hoặc chưa chứng minh được ngày, L1 thấy 0%.
+- **RQ2 khác kết quả chính** (−0,011, chưa kết luận). Khi không có tin tức, HAF hơn L2 trên các
+  mẫu cả hai cùng trả lời. Nhưng HAF trả lời ít hơn nhiều (91 so với 121 mẫu), nên phần hơn này
+  có thể đến từ việc HAF bỏ qua các mẫu khó. Robustness này không đổi kết luận RQ2 chính.
+- **Trích dẫn:** tỷ lệ trích dẫn hợp lệ 1,0 ở mọi nhánh LLM.
+
 ## Giới hạn
 
 - Thời gian: khoảng 12 giây mỗi lượt gọi khi model đã nạp; khoảng 17 lượt mỗi mẫu sau khi dùng
