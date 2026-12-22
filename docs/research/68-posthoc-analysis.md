@@ -23,7 +23,8 @@ Module `src/pit_haf/research/final_posthoc.py` (kiểm thử: `tests/test_final_
 - ghi kết quả niêm phong vào `outputs/final-posthoc/<run>/` (không đưa lên GitHub).
 
 Lệnh: `python -X utf8 -m pit_haf.research.final_posthoc --runs <12 lượt test của pipeline chính>`.
-Lượt phân tích: `20261222T013155Z-0507f284`.
+Lượt phân tích: `20261222T013155Z-0507f284` (pipeline chính), `20261222T102801Z-eee73660` (bản
+Instruct, cùng lệnh với 12 lượt test của biến thể).
 
 ## Kết quả trên tập test của pipeline chính (149 mẫu, 12 tháng)
 
@@ -58,17 +59,52 @@ Tỉ lệ nhãn UP của cả tập test là 0,517.
    mọi lúc. Tương tự D2 và L1 (83,5%, kappa ≈ −0,01). Ngược lại A5 gần như trùng HAF (97,7%,
    kappa 0,93): bước kiểm chứng hầu như không đổi hướng dự đoán.
 5. **Theo tháng**, tỉ lệ UP của HAF giữ ở mức cao (0,78–1,00) cả trong những tháng nhãn UP rất thấp
-   (3/2025: 0; 10/2025: 0,08), và chỉ giảm rõ ở 9/2025 và 11/2025. Mô hình không đọc được các
+   (3/2025: 0; 10/2025: 0,08), và chỉ thấp hơn ở 9/2025 (0,43), 11/2025 (0,42) và 12/2025 (0,64). Mô hình không đọc được các
    tháng thị trường đi xuống từ bằng chứng có trước thời điểm quyết định.
 6. **Theo mã**, mỗi mã chỉ có khoảng 11–12 mẫu nên độ chính xác theo mã rất nhiễu; không rút ra
    kết luận theo mã.
 
 Nhánh L0 không truy hồi từ chối trả lời ở cả 149 mẫu vì thiếu bằng chứng, đúng như thiết kế.
 
+## Kết quả trên tập test của bản Instruct (149 mẫu, 12 tháng)
+
+Phần này được làm sau khi đã xem cả kết quả test của bản chính lẫn của biến thể (tài liệu 66). Biến
+thể chỉ chạy bốn nhánh dưới đây.
+
+| Nhánh | Số mẫu trả lời | Tỉ lệ dự đoán UP | Tỉ lệ nhãn UP (cùng mẫu) | Hiệu số | KTC 95% | Hiệu số ở bản chính |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| D2 RAG không lọc | 149 | 1,000 | 0,517 | +0,483 | [0,331; 0,645] | +0,416 |
+| L1 RAG từ khoá | 149 | 0,913 | 0,517 | +0,396 | [0,240; 0,570] | +0,374 |
+| L2 một tác tử PiT | 145 | 0,786 | 0,524 | +0,262 | [0,103; 0,425] | +0,442 |
+| HAF phân cấp | 139 | 0,691 | 0,518 | +0,173 | [−0,015; 0,353] | +0,264 |
+
+Hai cột hiệu số lấy trên các mẫu mà từng bản trả lời, nên không phải so sánh theo cặp và chênh lệch
+giữa hai bản không được kiểm định ở đây.
+
+1. **Lệch về UP vẫn có ở biến thể.** Ba nhánh L1, L2, D2 có khoảng tin cậy nằm trên 0. Ở HAF hiệu số
+   vẫn dương nhưng khoảng chứa 0, nên với riêng HAF chưa kết luận được; điều đó không có nghĩa là
+   HAF hết lệch.
+2. **L2 và HAF nói DOWN nhiều hơn bản chính, nhưng không chính xác hơn hẳn khi nói DOWN.** L2 nói DOWN
+   31 lần, đúng 17 (55%); HAF 43 lần, đúng 19 (44%). Tỉ lệ nhãn DOWN của cả tập là 48%. Macro-F1 cao
+   hơn của biến thể (tài liệu 66) đi cùng với việc dự đoán đều hai lớp hơn, trong khi balanced
+   accuracy vẫn quanh 0,5; phân tích này chưa cho thấy khả năng phân biệt hướng giá tốt hơn.
+3. **Độ tự tin vẫn không phân biệt đúng sai.** HAF đúng 24/47 ở mức 0,65 và 11/24 ở mức 0,85. L2 đúng
+   34/51 ở mức 0,85 nhưng chỉ 11/24 ở mức 0,90.
+4. **HAF và L2 cùng hướng ở 71,1% số mẫu cả hai trả lời, kappa 0,25,** tức là có đồng thuận yếu ngoài
+   phần do cùng nghiêng về UP (bản chính: kappa ≈ −0,02). D2 luôn nói UP nên kappa của nó với mọi
+   nhánh bằng 0.
+5. **Theo tháng,** ở 10/2025 (nhãn UP 0,08) L2 vẫn nói UP 85% và HAF 64%; ở 3/2025 (không có nhãn UP)
+   là 50% và 67%. Hai nhánh này nghiêng về UP ít hơn bản chính trong hai tháng đó nhưng vẫn không
+   nhận ra tháng giảm giá.
+6. **Từ chối trả lời:** HAF 10 mẫu (4 mẫu ghi lý do xung đột chưa giải quyết, 6 mẫu ghi lý do "none"),
+   L2 4 mẫu (đều "none"). Không mẫu nào ghi lý do độ tự tin thấp, khác với bản chính (HAF 19 mẫu).
+
+Khác biệt giữa hai bản lẫn cả model và phiên bản Ollama, nên không quy được cho riêng model.
+
 ## Giới hạn
 
 - Phân tích được chọn sau khi xem kết quả, nên dễ chỉ tìm thấy điều mình đã nghi; các khoảng tin
   cậy ở đây không được hiệu chỉnh cho nhiều phép so sánh.
 - Chỉ 12 khối tháng; khoảng tin cậy bootstrap theo tháng rộng và có thể quá hẹp khi số khối ít.
-- Bản Instruct sẽ được thêm vào bằng cùng lệnh sau khi chuỗi test của nó chạy xong và được đánh giá
-  theo đăng ký (tài liệu 66). Phần đó cũng là thăm dò.
+- Phần bản Instruct cũng là thăm dò. So sánh đã đăng ký giữa hai bản nằm ở tài liệu 66, không phải ở
+  đây.
