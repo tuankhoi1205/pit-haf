@@ -76,6 +76,7 @@ không phải tuyên bố hệ thống đã hoàn thành hoặc đã có kết q
 | [66 — Biến thể model Instruct](66-instruct-variant.md) | Thí nghiệm đăng ký bổ sung: cùng pipeline, prompt và thiết lập v1.4 với model Qwen3-4B-Instruct-2507 được huấn luyện để trả lời thẳng; khóa test riêng ghim phiên bản Ollama; so sánh theo cặp với bản chính |
 | [67 — Tài liệu tham khảo bổ sung](67-literature-update-202612.md) | 21 bài báo chưa có trong hồ sơ dự án, đã kiểm tên và tác giả trên arXiv ngày 21/12/2026, xếp theo sáu nhóm và ghi chỗ dùng trong khóa luận. Mới đọc phần tóm tắt, chưa đọc toàn văn. |
 | [68 — Phân tích hậu kiểm](68-posthoc-analysis.md) | Thăm dò, chọn sau khi đã xem kết quả test, không phải chỉ tiêu đã đăng ký: tỉ lệ dự đoán UP so với tỉ lệ nhãn UP theo nhánh, theo mã, theo tháng; bảng nhầm lẫn; độ tự tin so với đúng sai; đồng thuận giữa các nhánh; số lần từ chối trả lời |
+| [69 — Đề xuất cải tiến](69-improvement-proposals.md) | Bảy đề xuất chưa chạy để người làm khóa luận chọn (hiệu chỉnh độ lệch UP, lời nhắc xét hai phía, bước phản biện, tín hiệu giá, độ tự tin từ sự nhất quán, mô hình lớn hơn, chi phí giao dịch). Viết sau khi đã đọc test nên không thể thay kết quả đã khóa. |
 
 Tài liệu trong thư mục này là protocol đang phát triển. Ghi chú đọc paper
 03/09/2026 và bản dịch trong `docs/translations/` là tài liệu tham khảo; dữ liệu,

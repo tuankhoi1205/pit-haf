@@ -265,3 +265,4 @@ configs/final_test_lock_instruct_v1_0.json text eol=lf
 src/pit_haf/research/final_posthoc.py text eol=lf
 tests/test_final_posthoc.py text eol=lf
 docs/research/68-posthoc-analysis.md text eol=lf
+docs/research/69-improvement-proposals.md text eol=lf
