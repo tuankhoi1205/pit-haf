@@ -64,14 +64,14 @@ tổng quan, phần phương pháp và phần giới hạn của khóa luận. N
 
 | Bài | Nội dung | Chỗ dùng trong khóa luận |
 |---|---|---|
-| Opitz và Burst (2019), *Macro F1 and Macro F1*, [arXiv:1911.03347](https://arxiv.org/abs/1911.03347) | Có hai công thức Macro-F1 cho kết quả khác nhau; bài khuyên nêu rõ công thức đang dùng. | Chương 5: nêu rõ công thức Macro-F1 của bộ đánh giá. |
-| Koa và cộng sự (2024), *Learning to Generate Explainable Stock Predictions using Self-Reflective Large Language Models*, [arXiv:2402.03659](https://arxiv.org/abs/2402.03659) | Dự báo hướng giá kèm giải thích, có vòng tự phản tư. | Chương 1: công trình liên quan về dự báo có giải thích. |
+| Opitz và Burst (2019), *Macro F1 and Macro F1*, [arXiv:1911.03347](https://arxiv.org/abs/1911.03347) | Có hai công thức Macro-F1 cho kết quả khác nhau; bài khuyên nêu rõ công thức đang dùng. **Đọc toàn văn một phần (v3, 22/12/2026)**, đọc nguyên văn mục 1–4 và phụ lục A–E; các hình chỉ đọc chú thích. Bài là một ghi chú chỉ đăng trên arXiv, không ghi hội nghị. Công thức thứ nhất lấy trung bình cộng F1 của từng lớp; công thức thứ hai lấy trung bình điều hòa của precision trung bình và recall trung bình. Bài chứng minh công thức thứ hai không bao giờ nhỏ hơn công thức thứ nhất, hai công thức bằng nhau khi mọi lớp có precision bằng recall, và chênh lệch có thể lên gần 0,5. Công thức thứ hai dễ dãi với bộ phân loại lệch hẳn về một lớp, điều hay gặp khi dữ liệu mất cân bằng, và hai công thức có thể xếp hạng bộ phân loại khác nhau. Bài khuyên dùng công thức thứ nhất, ít nhất là nêu rõ công thức đã dùng. | Chương 5: nêu rõ công thức Macro-F1 của bộ đánh giá. Bộ đánh giá dùng công thức thứ nhất (trung bình F1 của lớp UP và lớp DOWN, F1 của một lớp bằng 0 khi lớp đó không có dự đoán đúng; `src/pit_haf/research/final_evaluation.py`), là công thức bài khuyên dùng, nên không được lợi khi các nhánh chọn UP quá nhiều. |
+| Koa và cộng sự (2024), *Learning to Generate Explainable Stock Predictions using Self-Reflective Large Language Models*, [arXiv:2402.03659](https://arxiv.org/abs/2402.03659) | Dự báo hướng giá kèm giải thích, có vòng tự phản tư. **Đọc toàn văn một phần (v3, 22/12/2026)**, đọc nguyên văn mục 1–3 và đầu mục 4.1; phần kết quả, phần phân tích thành phần, phần danh mục và các phụ lục chỉ đọc qua bản tóm tắt, chưa dùng làm căn cứ. Đăng ở WWW 2024. Bài dự báo hướng giá ngày giao dịch kế tiếp (lên hoặc xuống) của 55 cổ phiếu Mỹ (5 cổ phiếu lớn nhất ở mỗi 11 ngành), giai đoạn 2020–2022, đầu vào là tweet; giá chỉ dùng để làm nhãn. Khung SEP có ba bước: tóm tắt tweet thành các ý, giải thích và dự báo, rồi một vòng tự phản tư khi dự báo sai; các cặp câu trả lời đúng và sai dùng để huấn luyện Vicuna-7b-v1.5 bằng học có giám sát rồi PPO. Đo bằng accuracy và MCC; câu trả lời sai dạng hoặc trả lời trung tính bị tính là sai. Trong phần đã đọc, bài không bàn về look-ahead bias, rò rỉ dữ liệu hay ngày cắt dữ liệu huấn luyện của model. | Chương 1: công trình liên quan về dự báo có giải thích. Khác khóa luận ở nguồn đầu vào (tweet, không phải báo cáo phân tích và tin tức), ở việc tinh chỉnh model, và ở chỗ không kiểm soát mốc thời gian của kiến thức trong model. Chưa trích số liệu kết quả cho đến khi đọc nguyên văn mục 4. |
 
 ## Việc chưa làm
 
-- Mới đọc toàn văn một phần năm bài ở mục A, năm bài ở mục B, bốn bài ở mục C, hai bài ở mục D và ba
-  bài ở mục E; mục F mới đọc phần tóm tắt. Phần kết quả ở cuối các bài mục A và B, và phần cuối các bài
-  mục C–E, cần đọc nguyên văn trước khi trích số liệu.
+- Mới đọc toàn văn một phần năm bài ở mục A, năm bài ở mục B, bốn bài ở mục C, hai bài ở mục D, ba
+  bài ở mục E, và hai bài ở mục F. Phần kết quả ở cuối các bài mục A và B, phần cuối các bài mục C–E,
+  và phần kết quả của bài Koa ở mục F cần đọc nguyên văn trước khi trích số liệu.
 - Chưa có tìm kiếm có hệ thống (nhật ký truy vấn, tiêu chí chọn, sàng lọc), nên khóa luận chưa thể
   viết rằng không có công trình nào tương tự.
 - Chưa tìm ở nguồn ngoài arXiv.
