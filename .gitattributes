@@ -272,3 +272,4 @@ src/pit_haf/research/final_pipeline_v2.py text eol=lf
 src/pit_haf/research/final_prompts_v2.py text eol=lf
 tests/test_final_pipeline_v2.py text eol=lf
 docs/research/70-prompt-variant-v2.md text eol=lf
+configs/final_test_lock_v2_0.json text eol=lf

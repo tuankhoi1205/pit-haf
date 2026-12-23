@@ -67,6 +67,30 @@ Viết và commit trước khi đọc bất kỳ kết quả validation nào c�
    dò.
 5. Kết quả test được báo cạnh kết quả đã khóa, ghi rõ là thăm dò.
 
+## Validation (7–12/2024) và khóa
+
+- **Chạy:** 6 run, 152 lượt gọi, tất cả đúng lược đồ, cùng Ollama 0.40.24 cố định, replay khớp.
+- **So với bản Instruct trên 76 mẫu validation** (nhãn UP chỉ chiếm 22% trên tập này):
+
+| | Bản Instruct | v2.1 |
+|---|---:|---:|
+| Trả lời | 73 | 71 |
+| Tỉ lệ dự đoán UP | 84% | 73% |
+| Macro-F1 | 0,272 | 0,351 |
+| MCC | −0,122 | −0,055 |
+| Balanced accuracy | 0,445 | 0,471 |
+| Trích dẫn hợp lệ | 94,7% | 100% |
+
+- **Hiệu số v2.1 trừ Instruct** trên mẫu cả hai cùng trả lời: Macro-F1 +0,063, khoảng
+  [−0,046; 0,139], p = 0,199; balanced accuracy +0,014, khoảng [−0,099; 0,086], p = 0,788. Cả hai
+  chưa kết luận.
+- **Đọc kết quả:** lời nhắc mới làm giảm tỉ lệ dự đoán UP, nhưng vẫn cao hơn nhiều so với tỉ lệ
+  nhãn UP. Balanced accuracy vẫn gần 0,5, nên trên validation chưa thấy khả năng dự báo tăng
+  thêm. Mức tăng Macro-F1 chủ yếu đến từ việc nói DOWN nhiều hơn trên một tập mà phần lớn nhãn là
+  DOWN.
+- **Khóa:** đúng quy tắc 2, khóa `configs/final_test_lock_v2_0.json` được ghi từ 6 run này lúc
+  07:49 UTC ngày 23/12/2026 mà không sửa gì. So sánh: `20261223T074801Z-0b01b056`.
+
 ## Lệnh
 
 ```powershell

@@ -1,0 +1,31 @@
+{
+  "protocol": "final_test_lock_v2",
+  "exploratory": true,
+  "test_outputs_read_before_this_lock": [
+    "final-evaluations/20261222T002820Z-fd9fb92f",
+    "final-evaluations-v11/20261221T134800Z-f3e6818d",
+    "final-evaluations-v11/20261222T093352Z-e79ca712",
+    "final-evaluations-v11/20261223T062159Z-0225c26d",
+    "final-claim-sheets/20261221T233419Z-bdc805b8"
+  ],
+  "final_protocol_sha256": "b116e89e72ca28afd83652e437b85f7ffc859cf460b2aedce4a33d2ea7f157f9",
+  "config_sha256": "a6e2c6d056672a78e93ebb0889e0f55975fb92a8fe3d2862d626adcb4a19cd76",
+  "base_config_sha256": "1bb1b6cb650646b6906cb2bdbfc0cae1fb4141a94509356a1a4a37b78262353d",
+  "instruct_test_lock_sha256": "5813b91c7907f5e2f237fada5b5d0814f77d5e7b083b3defc47766e52aa70497",
+  "prompt_sha256": "9144f11a35a16b60e3d093d7f3c42ed61b8eb1b6eec7f619da5cf62459232f77",
+  "prompt_version": "final_prompts_v2.1",
+  "model_name": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama_version": "0.40.24",
+  "validation_runs": {
+    "20261223T065559Z-18a6eee7": "40738ffbd5667ffa8bfdd9823455ad54577baf4446e58dd573965c13ad375f02",
+    "20261223T070452Z-a641647a": "f6fc8abe179e7f7d82b1d2186d6c04c0b606794498e4c955297eea90f0f82527",
+    "20261223T071335Z-ba5a2f5d": "8394ed907e8e967e2af1c32592f4aba7ded4daed45119cec32e8104b2fab07b9",
+    "20261223T072124Z-b89642b5": "d5c3bd01bb9908c6d530a15f7f116a5a0dd5c0ac640fd6a1acbb92956a7e23ee",
+    "20261223T073008Z-df199490": "5d7a29aadd7ebd8e54739d43f8c810717b0e619fe87435e646c4d24ee11f9513",
+    "20261223T073748Z-c1e3591a": "2dde520c4c90adc034bad127a2e880969bfe0e7ad3b0a55eea041d9dbddc68e1"
+  },
+  "validation_samples": 76,
+  "rules": "exploratory variant designed after the 2025 test results were read; one test run per month; a rerun is a new recorded run with its reason; no change to prompts, model, rules or samples after this lock; its test result never replaces a locked result",
+  "locked_at": "2026-12-23T07:49:04+00:00"
+}
