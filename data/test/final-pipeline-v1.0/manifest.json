@@ -707,7 +707,14 @@
     "result_sha256": "665a28fb47d8735a35bcaabb3a92f92291b9b3f2b0a2c2475c293197d368ac17",
     "test_lock_sha256": "800612ab6cf9fbb18ab0c8b3778e6d720a1866c9ac00f7448a2ebf4c285c8c5a",
     "rq3": "pending_human_labels",
-    "after_instruct_variant_lock_sha256": "5813b91c7907f5e2f237fada5b5d0814f77d5e7b083b3defc47766e52aa70497"
+    "after_instruct_variant_lock_sha256": "5813b91c7907f5e2f237fada5b5d0814f77d5e7b083b3defc47766e52aa70497",
+    "rq3_with_ai_labels": {
+      "evaluation_run": "20261223T062159Z-0225c26d",
+      "claim_scores": "20261223T061545Z-64eeed2b",
+      "result_sha256": "f82fccf38d658d686a80f5835f0d2360d7aef14300c53d12b728189358ab001c",
+      "labeller": "three independent Claude Opus 5.5 agents, blind to arm",
+      "deviation": "the registered protocol asks for human labels; these labels are machine labels"
+    }
   },
   "test_outputs_read_before_this_manifest": false,
   "redistributed_model_outputs": false

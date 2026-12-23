@@ -45,7 +45,9 @@ evaluation; the test evaluation waited for that variant's lock or its stop.
 
 The Instruct variant's lock was written on 2026-12-21 at 12:46 UTC. The test was evaluated after
 that, on the same day: evaluation `20261221T134800Z-f3e6818d` under the main lock, recorded in
-`test_evaluation` of the manifest and in `docs/research/64-final-evaluation.md`. RQ3 still waits
-for human labels.
+`test_evaluation` of the manifest and in `docs/research/64-final-evaluation.md`. No human RQ3
+labels exist. On 2026-12-23 RQ3 was computed with labels from three independent Claude agents, at
+the project owner's request (evaluation `20261223T062159Z-0225c26d`); that is a deviation from the
+registered protocol, which asks for human labels, and is recorded as such.
 
 Model responses and evidence texts are not redistributed.

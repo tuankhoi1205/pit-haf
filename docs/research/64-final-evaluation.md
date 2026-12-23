@@ -126,9 +126,8 @@ validation và 12 run test đã ghi trong khóa. SHA-256 của kết quả là
 
 - **Thứ tự:** lượt này chạy sau khi khóa riêng của biến thể Instruct được ghi (12:46 UTC cùng
   ngày), đúng thứ tự đã đăng ký. Trước đó không có lượt đánh giá nào đọc đầu ra test.
-- **RQ3:** vẫn chờ nhãn người. Khi có điểm nhãn, bộ đánh giá chạy lại với `--claim-scores`.
-  Ước lượng RQ1 và RQ2 không đổi, nhưng giá trị p sau hiệu chỉnh Holm sẽ tính lại trên ba
-  endpoint.
+- **RQ3:** chưa có nhãn người. Ngày 23/12/2026 RQ3 được tính với nhãn do AI chấm, ghi ở mục
+  "RQ3 với nhãn do AI chấm" bên dưới; đó là một lệch khỏi giao thức.
 - **Nhãn của tập test:** 77 UP và 72 DOWN trên 149 mẫu. Nhãn của validation lệch hẳn về DOWN
   (17 UP, 59 DOWN).
 
@@ -178,6 +177,46 @@ validation và 12 run test đã ghi trong khóa. SHA-256 của kết quả là
   nhãn ở kỳ hạn này.
 - **Vận hành:** 1.931 lượt gọi đều đúng lược đồ. HAF cần khoảng 5,9 lượt gọi và 134 giây cho mỗi
   mẫu (trung vị), L2 khoảng 2 lượt và 50 giây.
+
+## RQ3 với nhãn do AI chấm (lệch khỏi giao thức)
+
+Ngày 23/12/2026, người làm khóa luận yêu cầu Claude chấm thay nhãn RQ3. Giao thức đăng ký (mục
+"Nhãn người cho RQ3" ở trên và tài liệu 04) yêu cầu nhãn người và không để model tự chấm duy
+nhất. Vì vậy kết quả dưới đây là **RQ3 với nhãn AI**, không phải RQ3 như đã đăng ký. Nếu sau này
+có nhãn người, nhãn người thay cho nhãn này.
+
+- **Cách chấm:**
+  - Ba agent Claude Opus 5.5 chấm độc lập theo cùng một rubric viết sẵn: bốn nhãn của mục trên,
+    thêm quy tắc cho nhận định lẫn sự kiện với ý kiến (chỉ xét phần sự kiện) và cho kế hoạch của
+    doanh nghiệp (là sự kiện kiểm được).
+  - Hai agent chia nhau 98 mục của bảng chính. Agent thứ ba chấm 20 mục của bảng chấm lại mà
+    không xem nhãn của hai agent kia.
+  - Không agent nào mở khóa ghép mục với nhánh, nên việc chấm vẫn mù nhánh. Model được chấm
+    (Qwen3-4B) khác model chấm.
+- **Bảng chấm:** 98 mục từ 30 mẫu test đã rút trước. 82 mục là nhận định giống hệt nhau của HAF và
+  A5 nên được gộp.
+- **Nhãn:** 70 supported, 23 insufficient, 5 contradicted, 0 not_factual.
+- **Độ khớp giữa hai lần chấm:** 18/20 (90%). Hai mục lệch đều là chọn giữa contradicted và
+  insufficient khi bằng chứng nói về một kỳ hoặc một đơn vị khác. Đây là độ khớp giữa hai phiên
+  AI độc lập, không phải độ khớp của một người sau khoảng nghỉ.
+
+| | HAF | A5 (bỏ verifier) |
+|---|---:|---:|
+| Nhận định có nội dung kiểm được | 90 | 90 |
+| Không có căn cứ (insufficient hoặc contradicted) | 25 | 25 |
+| Tỷ lệ không có căn cứ | 27,8% | 27,8% |
+
+- **RQ3 (HAF trừ A5):** 0,000, khoảng [−0,051; 0,065], p = 1,0, chưa kết luận. Bước kiểm chứng
+  không làm giảm nhận định không có căn cứ trong quyết định cuối. Điều này khớp với việc A5 trùng
+  HAF ở 97,7% mẫu (tài liệu 68) và với ví dụ ACB ở mục nhãn người: lượt tổng hợp vẫn thấy toàn bộ
+  bằng chứng nên viết lại cả nhận định verifier không cho qua.
+- **Holm trên ba endpoint của tập test:** RQ1 p < 0,001 (khác biệt), RQ2 1,0, RQ3 1,0.
+- **Trích dẫn đúng ID chưa đủ:** tỷ lệ trích dẫn hợp lệ của HAF là 100% (mọi ID có trong khối bằng
+  chứng), nhưng gần 28% nhận định cuối nói điều mà đoạn được trích không nói, hoặc nói khác đi.
+- **Lượt đánh giá:** `20261223T062159Z-0225c26d`, SHA-256 của kết quả
+  `f82fccf38d658d686a80f5835f0d2360d7aef14300c53d12b728189358ab001c`. Phần endpoint v1.0 giống hệt
+  lượt ngày 21/12. Điểm nhãn: `20261223T061545Z-64eeed2b`. Nhãn và bản ghi cách chấm nằm ngoài
+  kho (thư mục `outputs/`), vì chúng chứa trích đoạn tài liệu.
 
 ## Giới hạn
 
