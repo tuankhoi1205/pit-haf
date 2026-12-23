@@ -91,6 +91,41 @@ Viết và commit trước khi đọc bất kỳ kết quả validation nào c�
 - **Khóa:** đúng quy tắc 2, khóa `configs/final_test_lock_v2_0.json` được ghi từ 6 run này lúc
   07:49 UTC ngày 23/12/2026 mà không sửa gì. So sánh: `20261223T074801Z-0b01b056`.
 
+## Test (1–12/2025), thăm dò
+
+Kết quả này là thăm dò (quy tắc 5). Nó không thay kết quả đã khóa của bản chính (tài liệu 64)
+hay của bản Instruct (tài liệu 66).
+
+- **Chạy:** đúng một lần dưới khóa `configs/final_test_lock_v2_0.json`, 12 run (mỗi tháng một
+  run), 298 lượt gọi, tất cả đúng lược đồ, không tháng nào bị gián đoạn, replay đều khớp. Cùng
+  Ollama 0.40.24 cố định với bản Instruct.
+- **So với bản Instruct trên 149 mẫu test** (nhãn UP chiếm 52%):
+
+| | Bản Instruct | v2.1 |
+|---|---:|---:|
+| Trả lời | 145 | 146 |
+| Tỉ lệ dự đoán UP | 79% | 77% |
+| Macro-F1 | 0,496 | 0,482 |
+| MCC | 0,076 | 0,040 |
+| Balanced accuracy | 0,531 | 0,517 |
+| Số nhận định | 447 | 298 |
+| Trích dẫn hợp lệ | 94,0% | 100% |
+| Tỉ lệ nhận định sai số liệu | 11,2% | 4,4% |
+
+- **Hiệu số v2.1 trừ Instruct** trên mẫu cả hai cùng trả lời, bootstrap 2.000 lần theo 12 khối
+  tháng: Macro-F1 −0,021, khoảng [−0,086; 0,048], p = 0,569; balanced accuracy −0,021, khoảng
+  [−0,075; 0,041], p = 0,499. Cả hai chưa kết luận. Hai bên cùng hướng trên 80% số mẫu.
+- **Đọc kết quả:**
+  - Trên test, lời nhắc xét hai phía gần như không làm giảm độ lệch về UP (79% còn 77%, so với
+    52% nhãn UP). Mức giảm thấy trên validation không lặp lại.
+  - Khả năng dự báo không tăng: balanced accuracy vẫn quanh 0,5 và hiệu số còn hơi âm.
+  - Trích dẫn hợp lệ và tỉ lệ sai số liệu tốt hơn, nhưng chưa được kiểm định. Một phần có thể
+    chỉ vì v2.1 viết ít nhận định hơn và ngắn hơn (tối đa 2 thay vì 3, mỗi nhận định tối đa 120
+    ký tự).
+- **Kết luận:** giả thuyết "giọng tích cực của báo cáo làm model chọn UP, và buộc xét cả phía giảm
+  sẽ sửa được" không được ủng hộ ở mức lời nhắc. Không dùng v2.1 thay bản Instruct.
+- So sánh: `20261223T093308Z-7fb864e8`.
+
 ## Lệnh
 
 ```powershell

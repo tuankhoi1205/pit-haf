@@ -102,9 +102,13 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
   không được kiểm định), gợi ý rằng lời nhắc không phải yếu
   tố duy nhất và mô hình hoặc runtime có thể cũng góp phần. L1 và D2 vẫn gần như luôn nói UP, nên chưa loại
   được vai trò của lời nhắc.
-- **Trạng thái:** đang chạy ở tài liệu 70 (bản v2.1, chỉ cho nhánh L2, trên model và runtime của
-  bản Instruct). Trên validation, tỉ lệ dự đoán UP giảm từ 84% xuống 73% nhưng balanced accuracy
-  gần như không đổi (+0,014, chưa kết luận).
+- **Trạng thái: đã thử, không dùng** (tài liệu 70; bản v2.1, chỉ cho nhánh L2, trên model và
+  runtime của bản Instruct).
+  - Validation: tỉ lệ dự đoán UP giảm từ 84% xuống 73%, balanced accuracy +0,014 (chưa kết luận).
+  - Test 2025 (thăm dò): tỉ lệ dự đoán UP chỉ giảm từ 79% xuống 77%; Macro-F1 −0,021 và balanced
+    accuracy −0,021, cả hai chưa kết luận.
+  - Trích dẫn hợp lệ (94% lên 100%) và tỉ lệ sai số liệu (11,2% xuống 4,4%) tốt hơn nhưng chưa
+    được kiểm định, và một phần có thể do câu trả lời ngắn hơn.
 
 ### P3. Thiết kế lại bước kiểm chứng thành bước phản biện
 
@@ -118,6 +122,13 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
   hơn L2 mà không phân loại tốt hơn.
 - **Bằng chứng từ bản Instruct:** biến thể không chạy A5, nên không cho biết gì thêm về bước kiểm
   chứng. RQ2 chưa kết luận, tức là vẫn chưa có bằng chứng HAF hơn L2.
+- **Bằng chứng từ RQ3 với nhãn AI (23/12/2026):** 28 trong 98 nhận định của bảng chấm không có căn
+  cứ, dù mọi ID trích dẫn đều hợp lệ. Bước kiểm số liệu có sẵn (số trong nhận định không có trong
+  đoạn được trích) gắn cờ 9 trong 28 nhận định đó, và gắn cờ nhầm 5 trong 70 nhận định có căn cứ.
+  Nếu chỉ bỏ các nhận định bị gắn cờ, tỉ lệ không có căn cứ trong bảng chấm giảm từ 28,6% (28/98)
+  xuống 22,6% (19/84) nhưng mất 5 nhận định đúng. 19 nhận định còn lại sai về nội dung chứ không
+  sai về con số, nên một bước phản biện phải đọc nghĩa của đoạn trích, không chỉ so con số. Con
+  số này tính trên cùng bộ nhãn đã dùng để tìm ra nó, nên chỉ là gợi ý.
 
 ### P4. Cho tác tử thấy tín hiệu giá đơn giản
 
