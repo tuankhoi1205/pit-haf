@@ -49,6 +49,64 @@ Viết và commit trước lượt gọi đầu tiên của thí nghiệm này:
 6. Báo thêm, chỉ để mô tả: số nhận định tìm được trong 19 nhận định mà bước kiểm số bỏ sót, tỉ lệ
    không có căn cứ còn lại nếu bỏ các nhận định bị gắn cờ, và kết quả khi dùng cả hai bước.
 
+## Kết quả
+
+Chạy ngày 23/12/2026, sau khi quy tắc đã commit (`f8add4e`). Không lượt gọi nào hỏng.
+
+**Chọn lời nhắc trên bộ đối chứng** (run `20261223T163722Z-0d56445e`, 148 lượt gọi):
+
+| Tỉ lệ gắn cờ | `direct` | `parts` |
+|---|---:|---:|
+| Bản gốc (30) | 50% | 30% |
+| Ghép bằng chứng của mã khác (30) | 100% | 100% |
+| Đảo chiều tăng/giảm (14) | 100% | 93% |
+| Điểm | 0,50 | 0,66 |
+
+Quy tắc 1 chọn `parts`.
+
+**Đọc bảng chấm, đúng một lần** (run `20261223T165457Z-27c46d82`, đánh giá
+`20261223T171503Z-f4548435`):
+
+| | Bước kiểm số có sẵn | Model kiểm nghĩa | Gắn cờ nếu một trong hai |
+|---|---:|---:|---:|
+| Tìm được, trong 28 không có căn cứ | 9 (32%) | 20 (71%) | 20 (71%) |
+| Gắn cờ nhầm, trong 70 có căn cứ | 5 (7%) | 12 (17%) | 16 (23%) |
+| Youden | 0,25 | 0,54 | 0,49 |
+| Không có căn cứ còn lại nếu bỏ mục bị gắn cờ (ban đầu 28,6%) | 22,6% | 12,1% | 12,9% |
+
+- **Youden của model:** 0,54, khoảng [0,40; 0,71].
+- **Model trừ bước kiểm số:** +0,29, khoảng [0,08; 0,52], p = 0,006.
+- **Kết luận theo quy tắc 5: dùng được.** Đây là đề xuất đầu tiên trong tài liệu 69 đạt quy tắc đặt
+  trước của nó.
+- Trong 19 nhận định bước kiểm số bỏ sót, model tìm được 11. Mọi nhận định không có căn cứ mà bước
+  kiểm số tìm được thì model cũng tìm được, nên dùng cả hai chỉ thêm gắn cờ nhầm.
+
+## Lỗi còn lại (xem sau khi có kết quả, chỉ để mô tả)
+
+- **8 nhận định bỏ sót:**
+  - Ba mục là cùng một lỗi của FPT: đoạn trích bị cắt đầu, còn "ặt ròng … tăng 56,3%" (tiền mặt
+    ròng), và model đọc thành lợi nhuận ròng.
+  - Ba mục gán sai chủ thể: lợi nhuận của công ty con thành của BIDV, REE thành REE M&E, dòng vốn
+    rút khỏi quỹ cổ phiếu thành ảnh hưởng tới ACB.
+  - Hai mục dựa trên đoạn trích bị cắt nên không rõ chủ thể hoặc chỉ tiêu.
+- **12 nhận định bị gắn cờ nhầm:** 7 mục có con số hoặc sự kiện đúng, nhưng model coi vế diễn giải đi
+  kèm ("cho thấy khả năng tự chủ tài chính") là thiếu bằng chứng, dù lời nhắc bảo chỉ xét phần sự
+  kiện. Ít nhất một mục (C044) đáng để người xem lại: model nêu rằng bằng chứng nói lợi nhuận
+  trước thuế vượt kế hoạch, còn nhận định nói lợi nhuận sau thuế. Nhãn không bị sửa theo kết quả
+  này.
+
+## Cách đọc
+
+- **Kết quả nói về nhận định, không nói về dự báo giá.** Bỏ nhận định sai không làm hướng UP/DOWN đúng
+  hơn; balanced accuracy của các nhánh không đổi vì thí nghiệm này không chạy lại nhánh nào.
+- **RQ3 không đổi.** RQ3 so HAF với A5. Nếu lọc cả hai nhánh bằng bước này, tỉ lệ không có căn cứ
+  giảm từ 27,8% (25/90) xuống 12,5% (8/64) ở HAF và 12,9% (8/62) ở A5. Đổi lại, 1 trong 30 mẫu của
+  HAF và 3 trong 30 mẫu của A5 không còn nhận định nào.
+- **Chi phí:** một lượt gọi cho mỗi nhận định, trung vị khoảng 10 giây trên máy này.
+- **Cần kiểm lại trước khi dựa vào.** Nhãn là nhãn AI, bảng chỉ có 28 nhận định không có căn cứ (vài
+  mục gần như trùng nhau), và chính bảng này đã gợi ra ý tưởng. Bước kiểm chứng hợp lý tiếp theo là
+  giữ nguyên lời nhắc và đo trên nhận định mới, tốt nhất là có nhãn người.
+
 ## Giới hạn biết trước
 
 - Bảng có 98 nhận định từ 30 mẫu, trong đó 28 nhận định không có căn cứ, nên khoảng tin cậy sẽ rộng.
