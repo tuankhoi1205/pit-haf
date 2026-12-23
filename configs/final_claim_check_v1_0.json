@@ -1,0 +1,26 @@
+{
+  "protocol": "final_claim_check_v1.0",
+  "claim_sheet": {"namespace": "final-claim-sheets", "run": "20261221T233419Z-bdc805b8", "seal_sha256": "c8d7f17065b0c2f4343d2974ab14887adb5ea4b4eb2c84bc4cb49081e75d13e5"},
+  "claim_scores": {"namespace": "final-claim-scores", "run": "20261223T061545Z-64eeed2b", "seal_sha256": "1778b229030c65b54610bc4d814657dc7d1930aae69ff5dfedc4d1734ad94484"},
+  "label_source": "AI labels by Claude agents, not human labels",
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "server_version": "0.40.24",
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "timeout_seconds": 300
+  },
+  "controls": {
+    "runs": [
+      {"namespace": "final-runs", "run": "20261201T064130Z-c045905e", "seal_sha256": "fbf185705d41ab99774ae8bb51a3a2f6d1e2f40ecf2dd299e49cfa242c0f9ed3"},
+      {"namespace": "final-runs", "run": "20261201T073307Z-63781f8f", "seal_sha256": "3d8d865cc9b92409233d6d2e8a3dd296e5c1fd386cbc508a4fc8108874a83715"},
+      {"namespace": "final-runs", "run": "20261201T082930Z-2ed773d1", "seal_sha256": "d01e108a9c4ffc6694e15b1069e1e2804c1529a684d7b10d622df468555f5191"}
+    ],
+    "arm": "HAF_pit_hierarchical",
+    "claims": 30,
+    "seed": 20261127
+  },
+  "prompt_candidates": ["direct", "parts"],
+  "statistics": {"resamples": 2000, "seed": 20261127}
+}

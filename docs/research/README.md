@@ -78,6 +78,7 @@ không phải tuyên bố hệ thống đã hoàn thành hoặc đã có kết q
 | [68 — Phân tích hậu kiểm](68-posthoc-analysis.md) | Thăm dò, chọn sau khi đã xem kết quả test, không phải chỉ tiêu đã đăng ký: tỉ lệ dự đoán UP so với tỉ lệ nhãn UP theo nhánh, theo mã, theo tháng; bảng nhầm lẫn; độ tự tin so với đúng sai; đồng thuận giữa các nhánh; số lần từ chối trả lời |
 | [69 — Đề xuất cải tiến](69-improvement-proposals.md) | Bảy đề xuất chưa chạy để người làm khóa luận chọn (hiệu chỉnh độ lệch UP, lời nhắc xét hai phía, bước phản biện, tín hiệu giá, độ tự tin từ sự nhất quán, mô hình lớn hơn, chi phí giao dịch). Viết sau khi đã đọc test nên không thể thay kết quả đã khóa. |
 | [70 — Cải tiến v2: lời nhắc xét hai phía](70-prompt-variant-v2.md) | Thí nghiệm thăm dò sau khi đã đọc test (đề xuất P2): chỉ đổi hai lời nhắc của nhánh L2 trên model và runtime của bản Instruct, so theo cặp với bản Instruct để tách tác dụng của lời nhắc; quy tắc ghi trước khi xem validation; kết quả test: không tốt hơn bản Instruct, không dùng |
+| [71 — Cho model kiểm nghĩa của nhận định](71-claim-support-check.md) | Thí nghiệm thăm dò sau khi đã đọc test (đề xuất P3, phạm vi hẹp): model Qwen3-4B-Instruct đọc từng nhận định của bảng RQ3 cùng bằng chứng nó trích, so với nhãn AI và với bước kiểm số có sẵn; lời nhắc chọn trên bộ đối chứng không dùng nhãn, quy tắc ghi trước khi chạy |
 
 Tài liệu trong thư mục này là protocol đang phát triển. Ghi chú đọc paper
 03/09/2026 và bản dịch trong `docs/translations/` là tài liệu tham khảo; dữ liệu,
