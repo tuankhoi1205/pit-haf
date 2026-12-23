@@ -64,6 +64,29 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
 - **Bằng chứng từ bản Instruct:** L2 và HAF dự đoán hai lớp đều hơn và có Macro-F1 cao hơn, nhưng
   balanced accuracy vẫn quanh 0,5. Điều này khớp với rủi ro nêu trên: bớt lệch có thể nâng Macro-F1 mà
   không thêm khả năng phân biệt, nên nếu chọn P1 thì phải báo balanced accuracy và MCC bên cạnh.
+- **Đã thử ngày 23/12/2026** (module `final_debias.py`, không gọi model, chỉ đọc run đã niêm phong):
+  - Điểm cho UP của mỗi mẫu là độ tự tin nếu nhánh nói UP, một trừ độ tự tin nếu nói DOWN. Ngưỡng
+    được chọn trên validation theo balanced accuracy cao nhất, rồi áp nguyên lên test.
+  - **Độ tự tin gần như không xếp được mẫu:** AUC trên validation là 0,40–0,51 ở mọi nhánh của
+    bản chính và 0,45–0,59 ở bản Instruct; trên test là 0,42–0,62, và chiều đổi giữa hai tập.
+  - **Kết quả trên test** (balanced accuracy, trước → sau khi dời ngưỡng):
+
+| Nhánh | Bản chính | Bản Instruct |
+|---|---|---|
+| L1 | 0,468 → 0,544 (UP 89% → 37%) | 0,496 → 0,515 (UP 91% → 15%) |
+| D2 | 0,543 → 0,500 | 0,500 → 0,493 |
+| L2 | 0,508 → 0,508 (ngưỡng 0,7 không đổi dự đoán nào) | 0,531 → 0,477 (UP 79% → 18%) |
+| HAF | 0,431 → 0,439 | 0,475 → 0,479 (UP 69% → 17%) |
+
+  - Không nhánh nào có khoảng tin cậy của hiệu số balanced accuracy nằm hẳn trên 0. Riêng L1 của
+    bản chính có Macro-F1 tăng 0,157 [0,062; 0,251], nhưng đó là do nhánh này gần như luôn nói UP:
+    chỉ cần nói DOWN nhiều hơn là Macro-F1 tăng, trong khi balanced accuracy chưa kết luận. D2 của
+    bản chính còn kém đi.
+  - Ở bản Instruct, ngưỡng học trên validation (tập mà nhãn DOWN chiếm 78%) sửa quá tay: tỉ lệ UP
+    tụt xuống dưới 20%.
+  - **Kết luận:** P1 không được dùng. Độ lệch về UP không sửa được bằng hậu xử lý, vì độ tự tin mô
+    hình nêu ra không mang thông tin về hướng giá. Lượt phân tích: `20261223T081202Z-c2ec27fc` (bản
+    chính), `20261223T081741Z-77645d1e` (bản Instruct).
 
 ### P2. Lời nhắc buộc xét cả hai phía trước khi kết luận
 
@@ -79,6 +102,9 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
   không được kiểm định), gợi ý rằng lời nhắc không phải yếu
   tố duy nhất và mô hình hoặc runtime có thể cũng góp phần. L1 và D2 vẫn gần như luôn nói UP, nên chưa loại
   được vai trò của lời nhắc.
+- **Trạng thái:** đang chạy ở tài liệu 70 (bản v2.1, chỉ cho nhánh L2, trên model và runtime của
+  bản Instruct). Trên validation, tỉ lệ dự đoán UP giảm từ 84% xuống 73% nhưng balanced accuracy
+  gần như không đổi (+0,014, chưa kết luận).
 
 ### P3. Thiết kế lại bước kiểm chứng thành bước phản biện
 

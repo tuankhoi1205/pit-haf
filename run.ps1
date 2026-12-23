@@ -86,6 +86,7 @@ switch ($Task) {
   'final-pipeline-thinking' { & $pythonExe -X utf8 -m pit_haf.research.final_pipeline_thinking @TaskArgs }
   'final-pipeline-instruct' { & $pythonExe -X utf8 -m pit_haf.research.final_pipeline_instruct @TaskArgs }
   'final-pipeline-v2' { & $pythonExe -X utf8 -m pit_haf.research.final_pipeline_v2 @TaskArgs }
+  'final-debias' { & $pythonExe -X utf8 -m pit_haf.research.final_debias @TaskArgs }
   'cell-order-diagnostic' { & $pythonExe -X utf8 -m pit_haf.research.cell_order_diagnostic @TaskArgs }
   'prepared-cell-selection' { & $pythonExe -X utf8 -m pit_haf.research.prepared_cell_selection @TaskArgs }
   'panel-caption-coverage' { & $pythonExe -X utf8 -m pit_haf.research.panel_caption_coverage @TaskArgs }
