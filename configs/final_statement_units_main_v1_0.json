@@ -1,0 +1,45 @@
+{
+  "protocol": "final_pipeline_v1.0",
+  "final_protocol": "configs/final_protocol_v1_0.json",
+  "final_protocol_sha256": "b116e89e72ca28afd83652e437b85f7ffc859cf460b2aedce4a33d2ea7f157f9",
+  "market_panel": {"namespace": "final-market-panels", "run": "20261128T014348Z-3e4cfecd", "seal_sha256": "cf5f9c6a8ea448bcbfa9377355fa4020f4526491586d8fc3aab64386c66eb75f"},
+  "evidence_registry": {"namespace": "publication-evidence-v12", "run": "20261128T064312Z-f4dd0d80", "seal_sha256": "7fa6d09c5c18b4d9d3d7bebece8ecb0a6721cd22f05b46e574eb756ba8b444b3"},
+  "statement_tool": {"namespace": "final-statement-tool", "run": "20261128T101247Z-e492f271", "seal_sha256": "34727396ddc425b16c67d28d9bb730ac2b5f764b9363852b117360fa82c45e78"},
+  "catalogs": [
+    {"summary": "outputs/milestone-1/data-pilot/20261018-corpus-v0.5-scale-curated/summary.json", "catalog_sha256": "c241cac5be754270d2f11737cbaf421a961d53f5b47d67075caacc1d82349c4a"},
+    {"summary": "outputs/dataset-expansion/runs/final-banks-20261128b/summary.json", "catalog_sha256": "05d573084e259a927f39e98be4eecb78e8a86ca4b26e67047ff2e26935856619"}
+  ],
+  "gate": {
+    "report_kinds": ["annual_report", "financial_statement"],
+    "news_kinds": ["news_article", "issuer_news"],
+    "report_period_years_back": 2,
+    "news_lookback_days": 120,
+    "news_availability": "00:00 +07:00 on the day after the provider publication date"
+  },
+  "retrieval": {
+    "report_query": "{ticker} doanh thu lợi nhuận kết quả kinh doanh kế hoạch tăng trưởng triển vọng rủi ro nợ vốn cổ tức",
+    "news_query": "{ticker} cổ phiếu lợi nhuận kế hoạch tăng trưởng giảm rủi ro thị trường",
+    "combined_passages": 5,
+    "report_passages": 4,
+    "news_passages": 3,
+    "max_passage_characters": 700,
+    "max_evidence_characters": 5600
+  },
+  "model": {
+    "runtime": "ollama",
+    "name": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "temperature": 0,
+    "seed": 42,
+    "think": false,
+    "max_retries": 0,
+    "timeout_seconds": 300
+  },
+  "arms": ["HAF_pit_hierarchical"],
+  "max_calls": {"L0_llm_no_retrieval": 1, "L1_naive_lexical_rag": 1, "D2_ungated_rag": 1, "L2_pit_single_agent": 2, "HAF_pit_hierarchical": 6, "A5_no_verifier": 5, "A7_no_statement_tool": 6},
+  "call_cache": "identical request bytes reuse the stored response of this run; reuse is recorded per arm",
+  "test_split": "refused: this variant has no test run",
+  "prompt_version": "final_prompts_v1.4"
+}
