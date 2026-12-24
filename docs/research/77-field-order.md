@@ -34,9 +34,15 @@ Bản Instruct luôn viết các khóa của mỗi đối tượng theo thứ t�
 | Claim | text → evidence | evidence → text |
 
 - **Không phải do phiên bản Ollama:** model chính chạy trên cùng bản 0.40.24 vẫn viết đúng thứ tự.
-- **Nguyên nhân chưa xác minh.** Nhật ký máy chủ cho thấy hai model được khởi động với thiết lập
-  mẫu hội thoại khác nhau (model chính có `--no-jinja --chat-template chatml`, bản Instruct thì
-  không). Vì sao điều đó đổi thứ tự khóa thì chưa kiểm tra được.
+- **Nguyên nhân khớp với một lỗi đã được báo của Ollama.** Issue
+  [ollama/ollama#18717](https://github.com/ollama/ollama/issues/18717) (đọc ngày 24/12/2026, đang
+  mở; bản sửa đề xuất ở PR #18721 chưa được gộp) mô tả: khi một model đi theo đường chat gốc của
+  llama-server thay vì mẫu hội thoại do Ollama tự dựng, Ollama giải mã lược đồ rồi mã hóa lại, và
+  bước đó xếp các khóa theo bảng chữ cái. Nhật ký máy chủ của dự án khớp với mô tả này: model chính
+  được khởi động với `--no-jinja --chat-template chatml`, bản Instruct thì không. Mã nguồn Ollama
+  0.40.24 chưa được đọc để xác minh trực tiếp.
+- **Cách né được nêu trong chính issue đó** là đặt tên khóa sao cho thứ tự bảng chữ cái trùng thứ
+  tự mong muốn. Bản sửa ở dưới dùng đúng cách này.
 - **Dấu vết trong câu trả lời:** bản Instruct viết `abstain_reason` đầu tiên và ghi `none` ở 890
   trong 900 quyết định. Trong 28 lần nó chọn ABSTAIN, 18 lần lý do vẫn là `none`. Model chính viết
   trường này sau cùng: cả 106 lần ABSTAIN đều có lý do.
