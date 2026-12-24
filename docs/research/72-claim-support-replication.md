@@ -102,7 +102,8 @@ thích một phần mức giảm, không phải tất cả.
 - 12 nhận định so độ lệch chuẩn của mã với VNINDEX, 8 trong số đó không có căn cứ. Dòng tóm tắt giá
   ghi "độ lệch chuẩn lợi suất ngày 20 phiên 1.58%; VNINDEX 20 phiên 8.67%", và model đọc 8,67% (lợi
   suất VNINDEX) thành độ lệch chuẩn. Câu chữ của dòng này dễ gây hiểu nhầm.
-- Ba nhận định gán kết quả của công ty con TCBS cho TCB (4.802 tỉ đồng, vượt kế hoạch 130%).
+- Bốn nhận định gán kết quả của công ty con TCBS cho TCB (lãi lũy kế tăng 58,6%, vượt kế hoạch
+  130%). Model bắt được một.
 - Hai nhận định gán lời của ông Nguyễn Duy Hưng cho kinh tế trưởng SSI.
 
 ## Cách đọc
@@ -123,7 +124,7 @@ thích một phần mức giảm, không phải tất cả.
   không agent nào thấy nhãn của agent khác, và hai agent chấm phần 1 không thấy dòng nào của phần
   khác.
 - **Vẫn còn câu gần trùng.** Quy tắc 2 chỉ bỏ câu trùng nguyên văn. Năm cặp chỉ khác nhau ở thẻ trích
-  dẫn như "[R1]", và vài nhận định cùng nói về một sự kiện (kế hoạch của DPM, quý 1 của MWG).
+  dẫn như "[R1]" hoặc dấu chấm cuối câu, và vài nhận định cùng nói về một sự kiện (kế hoạch của DPM, quý 1 của MWG).
 - **Độ khớp 96% là giữa các agent cùng một model**, nên cao hơn mức hai người chấm độc lập thường đạt.
 
 ## Lệnh
