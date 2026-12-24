@@ -110,7 +110,7 @@ hay của bản Instruct (tài liệu 66).
 | Balanced accuracy | 0,531 | 0,517 |
 | Số nhận định | 447 | 298 |
 | Trích dẫn hợp lệ | 94,0% | 100% |
-| Tỉ lệ nhận định sai số liệu | 11,2% | 4,4% |
+| Tỉ lệ nhận định sai số liệu (cách cũ; cách sửa ở tài liệu 73 cho 9,4% và 2,7%) | 11,2% | 4,4% |
 
 - **Hiệu số v2.1 trừ Instruct** trên mẫu cả hai cùng trả lời, bootstrap 2.000 lần theo 12 khối
   tháng: Macro-F1 −0,021, khoảng [−0,086; 0,048], p = 0,569; balanced accuracy −0,021, khoảng

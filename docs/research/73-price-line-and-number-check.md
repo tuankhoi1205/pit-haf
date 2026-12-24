@@ -60,6 +60,45 @@ Không gọi model. Tính lại cờ cũ và cờ mới trên:
 - mọi nhánh trong các run test của bản chính, bản Instruct và v2, để biết các tỉ lệ sai số liệu đã báo
   cáo bị thổi lên bao nhiêu. Số đã báo cáo không bị thay; số mới ghi bên cạnh.
 
+## Kết quả của bước kiểm số
+
+Tính ngày 24/12/2026, không gọi model.
+
+**Trên hai bảng đã có nhãn** (run `20261224T030210Z-272322ac`):
+
+| | Tìm được | Gắn cờ nhầm | Youden |
+|---|---:|---:|---:|
+| Tài liệu 71, cách cũ | 9/28 | 5/70 | 0,25 |
+| Tài liệu 71, cách sửa | 8/28 | 3/70 | 0,24 |
+| Tài liệu 72, cách cũ | 7/54 | 17/103 | −0,04 |
+| Tài liệu 72, cách sửa | 7/54 | 2/103 | 0,11 |
+
+Bản sửa bỏ gần hết cờ nhầm nhưng không tìm được thêm nhận định sai nào: phần lớn lỗi về nghĩa không
+nằm ở con số.
+
+**Trên các run test 2025** (`20261224T030306Z-878247c9`, `20261224T030432Z-4080f4e4`,
+`20261224T030242Z-90f279f7`), tỉ lệ nhận định có số không nằm trong dòng được trích:
+
+| Nhánh | Số nhận định | Cách cũ | Cách sửa |
+|---|---:|---:|---:|
+| Bản chính, HAF | 445 | 19,6% | 9,7% |
+| Bản chính, A5 | 444 | 19,1% | 10,4% |
+| Bản chính, L2 | 446 | 19,3% | 8,3% |
+| Bản chính, L1 | 439 | 14,4% | 3,6% |
+| Bản chính, D2 | 447 | 17,4% | 4,7% |
+| Bản chính, A7 | 445 | 9,7% | 3,8% |
+| Bản Instruct, HAF | 447 | 11,2% | 10,7% |
+| Bản Instruct, L2 | 447 | 11,2% | 9,4% |
+| Bản Instruct, L1 | 447 | 9,2% | 6,3% |
+| Bản Instruct, D2 | 447 | 7,8% | 7,8% |
+| v2.1, L2 | 298 | 4,4% | 2,7% |
+
+- **Tỉ lệ cũ thổi phồng lỗi**, nhiều nhất ở bản chính, vì model này hay viết kèm năm.
+- **Phần lớn lỗi còn lại là dẫn sai dòng, không phải bịa số.** Trong 341 nhận định còn bị gắn cờ, 329 có
+  con số nằm ở một dòng bằng chứng khác mà model đã đọc (bản chính 175/180, Instruct 148/153,
+  v2.1 6/8). Phép so này chỉ dò chuỗi chữ số, nên vài mục có thể trùng ngẫu nhiên.
+- **Nên báo cả hai số.** Cách cũ là thước đo đã khóa; cách sửa ghi bên cạnh và nói rõ là hậu kiểm.
+
 ## Giới hạn biết trước
 
 - Bản sửa đưa thêm độ lệch chuẩn của VNINDEX, nên một phép so sánh trước đây không kiểm được nay thành

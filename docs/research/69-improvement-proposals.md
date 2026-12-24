@@ -107,8 +107,8 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
   - Validation: tỉ lệ dự đoán UP giảm từ 84% xuống 73%, balanced accuracy +0,014 (chưa kết luận).
   - Test 2025 (thăm dò): tỉ lệ dự đoán UP chỉ giảm từ 79% xuống 77%; Macro-F1 −0,021 và balanced
     accuracy −0,021, cả hai chưa kết luận.
-  - Trích dẫn hợp lệ (94% lên 100%) và tỉ lệ sai số liệu (11,2% xuống 4,4%) tốt hơn nhưng chưa
-    được kiểm định, và một phần có thể do câu trả lời ngắn hơn.
+  - Trích dẫn hợp lệ (94% lên 100%) và tỉ lệ sai số liệu (11,2% xuống 4,4%; theo cách sửa ở tài
+    liệu 73 là 9,4% xuống 2,7%) tốt hơn nhưng chưa được kiểm định, và một phần có thể do câu trả lời ngắn hơn.
 
 ### P3. Thiết kế lại bước kiểm chứng thành bước phản biện
 
