@@ -109,6 +109,7 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
     accuracy −0,021, cả hai chưa kết luận.
   - Trích dẫn hợp lệ (94% lên 100%) và tỉ lệ sai số liệu (11,2% xuống 4,4%; theo cách sửa ở tài
     liệu 73 là 9,4% xuống 2,7%) tốt hơn nhưng chưa được kiểm định, và một phần có thể do câu trả lời ngắn hơn.
+    Tài liệu 74 cho thấy phần chênh về trích dẫn chỉ là do bản Instruct viết ID sai dạng (`/R2`).
 
 ### P3. Thiết kế lại bước kiểm chứng thành bước phản biện
 

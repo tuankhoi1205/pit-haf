@@ -250,6 +250,10 @@ Tính trên các mẫu cả hai bản cùng trả lời; bootstrap theo 12 khố
   vẫn không khớp với tỷ lệ đúng.
 - **Trích dẫn:** tỷ lệ trích dẫn hợp lệ 0,886–0,940, thấp hơn bản chính (0,998–1,0). Tỷ lệ lỗi số
   0,078–0,112.
+  - **Đính chính 24/12/2026 (tài liệu 74):** chênh lệch này là lỗi định dạng, không phải trích dẫn bịa. Model
+    viết `/R2` thay vì `R2` ở 160 nhận định. Đọc lại ID thì trích dẫn hợp lệ là 100% ở cả bốn nhánh, và tỷ
+    lệ lỗi số đếm theo tài liệu 73 còn 0,2% (L1, D2), 4,5% (L2) và 4,7% (HAF), thấp hơn bản chính ở từng
+    nhánh (3,6%, 4,7%, 8,3% và 9,7%). Số đã khóa ở trên giữ nguyên.
 - **Ngưỡng abstention** chọn trên validation của biến thể: D2 và HAF 0; L1 0,70; L2 0,65. Khi áp dụng,
   L1 đạt Macro-F1 0,404 trên 147 mẫu, L2 không đổi.
 - **Vận hành:** HAF cần khoảng 5,9 lượt gọi và 135 giây mỗi mẫu (trung vị), L2 2 lượt và 46 giây. Một

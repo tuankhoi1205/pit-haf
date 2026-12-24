@@ -122,6 +122,9 @@ hay của bản Instruct (tài liệu 66).
   - Trích dẫn hợp lệ và tỉ lệ sai số liệu tốt hơn, nhưng chưa được kiểm định. Một phần có thể
     chỉ vì v2.1 viết ít nhận định hơn và ngắn hơn (tối đa 2 thay vì 3, mỗi nhận định tối đa 120
     ký tự).
+  - **Đính chính 24/12/2026 (tài liệu 74):** v2.1 chỉ hơn ở chỗ viết đúng dạng ID. Đọc lại các ID viết sai
+    dạng như `/R2` thì bản Instruct cũng có 100% trích dẫn hợp lệ, và tỉ lệ sai số liệu là 4,5% so với 2,7%
+    của v2.1.
 - **Kết luận:** giả thuyết "giọng tích cực của báo cáo làm model chọn UP, và buộc xét cả phía giảm
   sẽ sửa được" không được ủng hộ ở mức lời nhắc. Không dùng v2.1 thay bản Instruct.
 - So sánh: `20261223T093308Z-7fb864e8`.

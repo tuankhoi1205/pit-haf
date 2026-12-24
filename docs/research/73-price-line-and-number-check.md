@@ -97,6 +97,8 @@ nằm ở con số.
 - **Phần lớn lỗi còn lại là dẫn sai dòng, không phải bịa số.** Trong 341 nhận định còn bị gắn cờ, 329 có
   con số nằm ở một dòng bằng chứng khác mà model đã đọc (bản chính 175/180, Instruct 148/153,
   v2.1 6/8). Phép so này chỉ dò chuỗi chữ số, nên vài mục có thể trùng ngẫu nhiên.
+  - **Đính chính cùng ngày (tài liệu 74):** câu này đúng với bản chính. Ở bản Instruct, 110 trong 153 nhận định
+    bị gắn cờ thật ra dẫn đúng dòng nhưng viết ID sai dạng (`/R2` thay vì `R2`); đọc lại ID thì còn 43.
 - **Nên báo cả hai số.** Cách cũ là thước đo đã khóa; cách sửa ghi bên cạnh và nói rõ là hậu kiểm.
 
 ## Kết quả của dòng giá
@@ -143,6 +145,9 @@ từ 40,7% xuống 11,0%, hiệu số −0,30, khoảng [−0,41; −0,19] theo 
 - Trên 62 mẫu cả hai bên cùng trả lời (hậu kiểm): balanced accuracy −0,13, khoảng [−0,29; −0,06];
   Macro-F1 −0,04, khoảng [−0,10; 0,02]. Chỉ 11 mẫu đổi hướng và chỉ 14 mẫu có nhãn UP, nên con số này
   dễ dao động, nhưng không thể coi là bằng chứng rằng bản sửa vô hại với dự báo.
+- **Đính chính về trích dẫn (tài liệu 74):** 89,9% và 86,0% chỉ phản ánh ID viết sai dạng; đọc lại ID thì cả hai
+  bên là 100%. Vì vậy bảng nhận định cuối cùng ở trên cũng bỏ sót các nhận định viết `/T`: 3 ở bản cũ và
+  4 ở bản sửa. Thước đo chính không bị ảnh hưởng, vì nó lấy mọi nhận định của chuyên gia kỹ thuật.
 - **Đọc chung:** nhận định về giá đúng hơn không kéo theo dự báo tốt hơn.
 
 Các run: bản sửa `20261224T030221Z-4491d189`, `20261224T032646Z-fe07b4f5`, `20261224T034921Z-71ad8bb0`, `20261224T040925Z-f10bda9b`, `20261224T043044Z-63dcd3fa`, `20261224T045029Z-b4e2e1f1`;
