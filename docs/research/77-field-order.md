@@ -106,4 +106,15 @@ Bản Instruct luôn viết các khóa của mỗi đối tượng theo thứ t�
 
 ## Kết quả
 
-Chưa chạy. Mục này được viết sau khi quy tắc đã commit.
+Mục này được viết sau khi quy tắc đã commit.
+
+### Bước 1, kiểm tra trên development: đạt
+
+- Trên bốn mẫu đầu của tháng 5/2024, cả 16 quyết định, 16 bản phân tích và 4 đánh giá rủi ro đều được viết đúng thứ tự
+  thiết kế (lập luận trước, kết luận sau).
+- Không lượt gọi nào trong 40 lượt sai lược đồ. Bản Instruct gốc trên cùng bốn mẫu cũng không có lượt nào.
+- Run `20261224T144053Z-3a6a62c2`, so với run gốc `20261220T035332Z-789624f5`.
+
+### Bước 2, validation
+
+Chưa có kết quả.
