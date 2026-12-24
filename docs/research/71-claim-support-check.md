@@ -1,5 +1,8 @@
 # 71. Đề xuất P3: cho model kiểm nghĩa của nhận định (thăm dò)
 
+> **Đọc cùng tài liệu 72.** Kiểm lại trên 157 nhận định mới, model chỉ tìm được 24/54 (44%) thay vì
+> 20/28 (71%), Youden 0,25 thay vì 0,54. Chiều của kết quả lặp lại, độ lớn thì không.
+
 ## Tính chất của thí nghiệm
 
 - **Đây là thí nghiệm thăm dò**, thiết kế sau khi kết quả test và nhãn RQ3 đã được đọc. Nó không

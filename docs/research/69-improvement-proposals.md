@@ -129,11 +129,12 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
   xuống 22,6% (19/84) nhưng mất 5 nhận định đúng. 19 nhận định còn lại sai về nội dung chứ không
   sai về con số, nên một bước phản biện phải đọc nghĩa của đoạn trích, không chỉ so con số. Con
   số này tính trên cùng bộ nhãn đã dùng để tìm ra nó, nên chỉ là gợi ý.
-- **Trạng thái: đã thử phạm vi hẹp, có ích cho nhận định** (tài liệu 71; model 4B đọc từng nhận định
+- **Trạng thái: đã thử phạm vi hẹp, có tín hiệu nhưng yếu** (tài liệu 71; model 4B đọc từng nhận định
   cùng bằng chứng nó trích). So với nhãn AI, model tìm được 20 trong 28 nhận định không có căn cứ và
-  gắn cờ nhầm 12 trong 70; chỉ số Youden hơn bước kiểm số 0,29, khoảng [0,08; 0,52]. Chưa gắn vào
-  HAF, chưa kiểm lại trên nhận định mới, và không liên quan tới khả năng dự báo hướng giá. Phần tác
-  tử phản biện dự đoán vẫn chưa thử.
+  gắn cờ nhầm 12 trong 70; chỉ số Youden hơn bước kiểm số 0,29, khoảng [0,08; 0,52]. Kiểm lại trên
+  157 nhận định mới (tài liệu 72): vẫn hơn bước kiểm số, nhưng chỉ tìm được 24 trong 54 và gắn cờ
+  nhầm 20 trong 103, chưa đủ tốt để gắn vào HAF. Không liên quan tới khả năng dự báo hướng giá. Phần
+  tác tử phản biện dự đoán vẫn chưa thử.
 
 ### P4. Cho tác tử thấy tín hiệu giá đơn giản
 
