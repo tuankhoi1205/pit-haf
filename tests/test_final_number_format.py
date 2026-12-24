@@ -21,6 +21,11 @@ def test_unclear_numbers_stay_as_written():
     assert nf.rewrite("Lãi 11,793 tỷ", []) == "Lãi 11,793 tỷ"
 
 
+def test_a_unit_in_thousands_keeps_the_decimal_comma():
+    assert nf.rewrite("Lãi 11,793 nghìn tỷ", [FULL]) == "Lãi 11,793 nghìn tỷ"
+    assert nf.rewrite("Lãi 11,793 ngàn tỷ", [FULL]) == "Lãi 11,793 ngàn tỷ"
+
+
 def claim_row(claim, arm=cr.LABELLED_ARMS[0], after=("F1",)):
     return {"variant": "main", "sample_id": "s", "ticker": "GAS", "decision_at": "2025-01-31",
             "arm": arm, "claim": claim, "place": 0, "lines": {"F1": FULL, "R1": "báo cáo"},

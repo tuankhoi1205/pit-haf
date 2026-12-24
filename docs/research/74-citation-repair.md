@@ -111,6 +111,41 @@ khoảng 4 mỗi nhánh. Ba nhánh không có công cụ BCTC (L1, D2, A7) khôn
 - **Rủi ro biết trước:** nếu người chấm coi "11,793 tỷ" là đúng như ở tài liệu 71, bước này sẽ ra "chưa thấy lợi" dù câu chữ
   có đúng hơn. Hướng dẫn chấm giữ nguyên, không thêm gợi ý về dạng số.
 
+## Kết quả của bước dạng số
+
+**Kết luận theo quy tắc: nên dùng, nhưng phải thêm một điều kiện về đơn vị.** Trong 59 nhận định bị đổi, tỉ lệ không có
+căn cứ giảm từ 94,9% (56) xuống 28,8% (17), hiệu số −0,66, khoảng [−0,82; −0,52] theo khối tháng.
+
+| Nhận định bị đổi | Số nhận định | Không có căn cứ trước | Sau |
+|---|---:|---:|---:|
+| Bản chính, HAF | 37 | 37 | 7 |
+| Bản chính, L2 | 14 | 14 | 3 |
+| Bản Instruct, HAF | 4 | 2 | 4 |
+| Bản Instruct, L2 | 4 | 3 | 3 |
+
+- **Bước này làm sai bốn nhận định của bản Instruct.** Chúng viết "33,853 nghìn tỷ", vốn đã đúng vì đơn vị là nghìn tỷ, và
+  bị đổi thành "33.853 nghìn tỷ", lớn lên 1.000 lần.
+- **Đã sửa sau khi thấy kết quả:** không đổi số đứng trước "nghìn" hoặc "ngàn". Tính lại trên cùng bộ nhãn, còn 55 nhận định
+  bị đổi, tỉ lệ không có căn cứ từ 55/55 xuống 13/55 (23,6%). Bảng đã niêm phong dùng bản mã ở commit `18abe2b`.
+- **Bằng chứng hẹp:** 59 nhận định chỉ có 34 câu khác nhau ở 5 công ty, riêng GAS và Techcombank chiếm 50. Tính theo khối
+  công ty, khoảng là [−0,87; 0,20], chưa kết luận.
+- **Nhãn:** 118 mục, hai lượt chấm khớp 116, agent thứ ba chấm hai mục còn lại. Script đếm lại từ tệp gốc cho cùng số.
+- Tỉ lệ "trước" phụ thuộc cách đọc "11,793 tỷ" đã nêu ở trên. Tỉ lệ "sau" thì không: khi đã viết đúng dạng, hai cách đọc
+  cho cùng kết quả.
+
+## Dùng thế nào
+
+- **Dọn ID và sửa dạng số** nên có trong mọi lần đánh giá về sau, vì cả hai chỉ sửa cách viết.
+- **Sửa dòng trích** chỉ nên dùng để chỉ cho người đọc dòng chứa con số. Cờ số liệu phải giữ, vì một nửa số nhận định được
+  sửa vẫn sai.
+- Ở HAF của bản chính, hai bước cộng lại làm khoảng 40 trong 445 nhận định (9%) hết thiếu căn cứ; ở L2 khoảng 18 trong 446 (4%).
+- **Gốc của lỗi dạng số là đầu vào.** Nếu chạy lại pipeline, nên đưa số BCTC theo tỷ đồng thay vì từng đồng, để model không
+  phải tự đổi đơn vị. Việc này chưa thử.
+- Kết quả đã khóa giữ nguyên, và không bước nào ở đây đổi dự báo.
+
+Các run: bảng sửa dòng trích `20261224T072417Z-f26191ad`, nhãn `20261224T072658Z-7ccffaa8`, đánh giá `20261224T072701Z-c290c88a`;
+bảng dạng số `20261224T073047Z-6a2f3fbf`, nhãn `20261224T073234Z-4f445b72`, đánh giá `20261224T073237Z-28bdd946`.
+
 ## Giới hạn biết trước
 
 - Thêm một dòng bằng chứng khó làm nhận định kém căn cứ đi, nên chiều của kết quả gần như đoán được. Câu hỏi

@@ -5,7 +5,8 @@ often writes 11,793 tỷ, which in Vietnamese is about 11.8 tỷ, a thousand tim
 checks compare digits alone, so they never see it.
 
 ``rewrite`` turns 11,793 into 11.793 only when a cited line (after the clean-up and repair of
-``final_citation_repair``) writes the number with dots and no cited line writes it with the comma.
+``final_citation_repair``) writes the number with dots and no cited line writes it with the comma, and
+the unit is not itself in thousands (33,853 nghìn tỷ).
 Nothing else in the claim changes.
 
 ``--sheet`` counts and writes the blind items in the namespace and format of the citation repair, so
@@ -25,7 +26,9 @@ from pit_haf.research import final_claim_labels as cl
 from pit_haf.research import final_market as transport
 
 SEED = 20261226
-ENGLISH = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,]|\.\d)")
+# "33,853 nghìn tỷ" is already right: there the comma is the Vietnamese decimal mark. The sealed
+# sheet 20261224T073047Z-6a2f3fbf was made before this exception and changed four such claims.
+ENGLISH = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,]|\.\d|\s*(?:nghìn|ngàn))")
 dump = transport.dump
 
 

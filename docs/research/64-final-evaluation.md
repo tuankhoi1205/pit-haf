@@ -213,6 +213,9 @@ có nhãn người, nhãn người thay cho nhãn này.
 - **Holm trên ba endpoint của tập test:** RQ1 p < 0,001 (khác biệt), RQ2 1,0, RQ3 1,0.
 - **Trích dẫn đúng ID chưa đủ:** tỷ lệ trích dẫn hợp lệ của HAF là 100% (mọi ID có trong khối bằng
   chứng), nhưng gần 28% nhận định cuối nói điều mà đoạn được trích không nói, hoặc nói khác đi.
+- **Độ nhạy với cách đọc dạng số (24/12/2026, tài liệu 74):** bốn mục viết "42,376 tỷ" thay cho "42.376 tỷ" được chấm
+  là có căn cứ vì cùng chữ số. Nếu coi đó là sai 1.000 lần, tỷ lệ của cả HAF và A5 là 32,2% (29/90), hiệu số vẫn
+  là 0. Nhãn đã dùng giữ nguyên.
 - **Lượt đánh giá:** `20261223T062159Z-0225c26d`, SHA-256 của kết quả
   `f82fccf38d658d686a80f5835f0d2360d7aef14300c53d12b728189358ab001c`. Phần endpoint v1.0 giống hệt
   lượt ngày 21/12. Điểm nhãn: `20261223T061545Z-64eeed2b`. Nhãn và bản ghi cách chấm nằm ngoài
