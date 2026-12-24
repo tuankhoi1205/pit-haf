@@ -102,8 +102,8 @@ nhánh khi tắt các quy tắc.
   hàng loạt. Sáu lệnh bán được ở phiên sau với giá thấp hơn hoặc gần bằng, một lệnh (PNJ) phải chờ
   hai phiên. Không cửa sổ nào trong số này chứa ngày giao dịch không hưởng quyền.
 - **Giá trần không chặn lệnh mua nào,** ở cả hai tập và mọi nhánh.
-- **Trên validation** không có lệnh nào gặp trần hay sàn; mọi nhánh vẫn lỗ và lỗ thêm 1–2 điểm phần
-  trăm ở ô chính.
+- **Trên validation** không có lệnh nào gặp trần hay sàn; mọi nhánh vẫn lỗ và lỗ thêm khoảng 1 điểm
+  phần trăm ở ô chính.
 - **Phép tính thêm sau khi thấy kết quả** (HAF bản chính, test, vốn 1 tỷ; không nằm trong quy tắc đặt
   trước): chỉ thêm lô thì −3,0%; thêm biên độ thì −4,1%; thêm một bước giá trượt thì −6,2%.
 
@@ -125,7 +125,7 @@ nhánh khi tắt các quy tắc.
 ### Đọc kết quả thế nào
 
 - Mô phỏng đã đăng ký đánh giá các nhánh **nhẹ tay hơn thực tế**: thêm lô, biên độ và một bước giá
-  trượt thì mọi nhánh LLM lỗ thêm 2–5 điểm phần trăm trong năm test.
+  trượt thì mọi nhánh LLM lỗ thêm 3–5 điểm phần trăm trong năm test.
 - Kết luận của khóa luận không đổi: chưa nhánh nào cho thấy tín hiệu giao dịch dùng được, và mọi
   nhánh kém xa việc mua và giữ.
 - Đây là mô phỏng trên giá đã lưu, không phải giao dịch thật, và vẫn bỏ qua hàng đợi lệnh trong phiên.
