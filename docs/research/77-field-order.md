@@ -46,6 +46,12 @@ Bản Instruct luôn viết các khóa của mỗi đối tượng theo thứ t�
 - **Dấu vết trong câu trả lời:** bản Instruct viết `abstain_reason` đầu tiên và ghi `none` ở 890
   trong 900 quyết định. Trong 28 lần nó chọn ABSTAIN, 18 lần lý do vẫn là `none`. Model chính viết
   trường này sau cùng: cả 106 lần ABSTAIN đều có lý do.
+- **Tóm tắt nói ngược với quyết định** (đếm thêm ngày 24/12/2026 trước lượt gọi model đầu tiên,
+  bằng cách dò cụm từ, không dùng nhãn): trong các quyết định UP hoặc DOWN của bản Instruct, phần
+  `summary`, vốn được viết sau `direction`, nói rằng không có hoặc không đủ bằng chứng, hay xu
+  hướng chưa rõ, ở 76/218 câu của L2 (35%) và 33/205 câu của HAF (16%). Ở model chính, nơi
+  `summary` được viết trước `direction`, con số là 7/222 và 0/195. Lời nhắc dặn chọn ABSTAIN khi
+  bằng chứng không nghiêng rõ. Phép đếm dò cụm từ nên chỉ là ước lượng thô.
 
 ## Ảnh hưởng tới các tài liệu trước
 
