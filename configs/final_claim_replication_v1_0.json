@@ -1,0 +1,20 @@
+{
+  "protocol": "final_claim_replication_v1.0",
+  "check_config": "configs/final_claim_check_v1_0.json",
+  "check_config_sha256": "e1c45e372b8ceb08413393fc76f7c0b3ef7b751078ef9bf601d64a98c7b5954e",
+  "prompt": "parts",
+  "prompt_sha256": "162cc01409c163a7594e5f4ba5bccbc3d132f72e335fa4f1bccbf041b9db8ae2",
+  "first_sheet": {"namespace": "final-claim-sheets", "run": "20261221T233419Z-bdc805b8", "seal_sha256": "c8d7f17065b0c2f4343d2974ab14887adb5ea4b4eb2c84bc4cb49081e75d13e5"},
+  "first_evaluation": {"namespace": "final-claim-check-evaluations", "run": "20261223T171503Z-f4548435", "seal_sha256": "3e3fbc2e6655040fdfd0da0e9a9e79aa85d38e67efa0e179d19a44075a1b059d"},
+  "label_source": "AI labels by Claude agents, two independent labellings and a third where they differ, not human labels",
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "server_version": "0.40.24",
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "timeout_seconds": 300
+  },
+  "seed": 20261224,
+  "statistics": {"resamples": 2000, "seed": 20261127}
+}
