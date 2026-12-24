@@ -1,0 +1,23 @@
+{
+  "experiment": "final_portfolio_frictions_v1.0",
+  "status": "exploratory; written after the test results were read; never replaces the registered portfolio metric of final_evaluation_v1.2",
+  "policy": "the registered long-only 1/N timing portfolio, unchanged: an UP answer opens one slot at the s0 open and closes it at the s4 close",
+  "market_rules": {
+    "lot_shares": 100,
+    "limit_percent": 7,
+    "ticks": [[0, 10], [10000, 50], [50000, 100]],
+    "rounding": "ceiling rounded down and floor rounded up to the tick of their own price band",
+    "scope": "HOSE-listed shares; all 13 tickers of the protocol",
+    "checked_against_data": "share of ticker bars whose high and low lie inside the limits and whose prices are tick multiples is reported with every result"
+  },
+  "capital_vnd": [100000000, 1000000000, 10000000000, 100000000000],
+  "slippage_ticks": [0, 1, 2],
+  "headline": {"capital_vnd": 1000000000, "slippage_ticks": 1},
+  "entry": "no fill when the open is at the ceiling; otherwise buy at open plus slippage ticks, capped at the ceiling; whole lots only, at most the participation cap of that session's volume; a slot smaller than one lot stays in cash",
+  "exit": "sell at close minus slippage ticks, not below the floor; a close at the floor cannot be sold, so the sale moves to the next session's close, at most delay_sessions later, where it is sold at that close even at the floor",
+  "participation_cap": 0.1,
+  "delay_sessions": 5,
+  "costs": "brokerage and sell tax of the evaluated run's own config",
+  "reproduction_check": "with every friction off, each arm's net total return must equal the sealed evaluation's number within 1e-9, or no result is written",
+  "not_modelled": "intraday queue and auction fill, market impact beyond the volume cap, a volume cap on the sale, odd lots, margin, cash interest"
+}
