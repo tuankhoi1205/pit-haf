@@ -306,3 +306,7 @@ configs/final_portfolio_frictions_v1_0.json text eol=lf
 src/pit_haf/research/final_portfolio_frictions.py text eol=lf
 tests/test_final_portfolio_frictions.py text eol=lf
 docs/research/76-portfolio-frictions.md text eol=lf
+configs/final_field_order_v1_0.json text eol=lf
+src/pit_haf/research/final_field_order.py text eol=lf
+tests/test_final_field_order.py text eol=lf
+docs/research/77-field-order.md text eol=lf
