@@ -288,3 +288,6 @@ src/pit_haf/research/final_price_line.py text eol=lf
 src/pit_haf/research/final_number_check.py text eol=lf
 tests/test_final_price_line.py text eol=lf
 docs/research/73-price-line-and-number-check.md text eol=lf
+src/pit_haf/research/final_citation_repair.py text eol=lf
+tests/test_final_citation_repair.py text eol=lf
+docs/research/74-citation-repair.md text eol=lf
