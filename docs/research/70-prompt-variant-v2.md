@@ -127,6 +127,9 @@ hay của bản Instruct (tài liệu 66).
     của v2.1.
 - **Kết luận:** giả thuyết "giọng tích cực của báo cáo làm model chọn UP, và buộc xét cả phía giảm
   sẽ sửa được" không được ủng hộ ở mức lời nhắc. Không dùng v2.1 thay bản Instruct.
+- **Ghi chú 24/12/2026 (tài liệu 77):** ở cả hai phía của so sánh này, model viết các khóa theo
+  thứ tự bảng chữ cái, nên `summary` luôn được viết sau `direction` dù lời nhắc dặn viết trước. Giả
+  thuyết ở trên vì thế chưa được thử trong điều kiện model lập luận xong rồi mới chọn hướng.
 - So sánh: `20261223T093308Z-7fb864e8`.
 
 ## Lệnh

@@ -315,3 +315,7 @@ Runner từ chối chạy tập test khi phiên bản Ollama đang cài khác ph
 - Khóa chính không ghim phiên bản Ollama; mọi run chính đều tự ghi phiên bản. Khóa của biến thể
   thì ghim.
 - Một họ model, một máy. Kết quả không nói gì về model lớn hơn hay runtime khác.
+- **Ghi chú 24/12/2026 (tài liệu 77):** mọi câu trả lời của bản Instruct được viết với các khóa
+  theo thứ tự bảng chữ cái, không theo thứ tự của lược đồ như model chính. Một quyết định vì thế bắt
+  đầu bằng `abstain_reason` và viết `summary` sau `direction`. So sánh hai model ở tài liệu này
+  gộp cả khác biệt đó; các số đã ghi không đổi.
