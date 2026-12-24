@@ -188,6 +188,10 @@ một phiên bản Ollama khác. Vì vậy mọi khác biệt dưới đây **kh
   kết luận phân loại.
 - **Bằng chứng từ bản Instruct:** không nhánh nào có lãi sau phí (L2 −0,1%, HAF −4,1%). Thêm chi phí
   thực tế thường chỉ làm kết quả thấp hơn, nên P7 giúp mô tả đúng hơn chứ khó đổi nhận định này.
+- **Trạng thái: đã làm phần lô, biên độ, bước giá và trần khối lượng** (tài liệu 76; không gọi model).
+  Ở vốn 1 tỷ đồng và một bước giá trượt, khoản lỗ của HAF trên test tăng từ 3,3% lên 6,2%, của L2 từ
+  6,0% lên 10,5%; lãi của Q3 còn +0,6%. Bảy lệnh bán của HAF gặp giá sàn, đều trong cửa sổ kết thúc
+  ngày 08/04/2025. Thứ tự các nhánh và mọi nhận định phân loại không đổi.
 
 ## Những việc đã nằm trong mục "cần người làm khóa luận quyết định"
 

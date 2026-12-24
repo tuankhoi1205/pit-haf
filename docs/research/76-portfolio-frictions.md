@@ -39,9 +39,12 @@ lượt chạy nào.
 | Phí và thuế | Như lượt đánh giá gốc: 15 bps mỗi chiều và 10 bps thuế bán |
 
 - **Ô chính để đọc:** vốn 1 tỷ đồng, trượt 1 bước giá. Các ô còn lại cho biết kết quả nhạy thế nào.
-- **Nguồn của quy tắc sàn:** lô, biên độ và bước giá là quy định giao dịch cổ phiếu trên HOSE; cả 13
-  mã đều niêm yết ở HOSE. Tài liệu này chưa dẫn số hiệu văn bản; khi viết khóa luận cần dẫn văn bản
-  gốc.
+- **Nguồn của quy tắc sàn:** Quy chế Niêm yết và giao dịch chứng khoán niêm yết, ban hành kèm Quyết
+  định 17/QĐ-HĐTV ngày 31/3/2022 của Sở Giao dịch Chứng khoán Việt Nam. Điều 31 quy định làm tròn xuống
+  giá trần và làm tròn lên giá sàn theo đơn vị yết giá. Phụ lục III mục 1 quy định cho HOSE: lô chẵn 100
+  cổ phiếu, đơn vị yết giá 10, 50 và 100 đồng theo ba khoảng giá, biên độ ±7% so với giá tham chiếu.
+  Cả 13 mã đều niêm yết ở HOSE. Văn bản được đọc ngày 24/12/2026 trên luatvietnam.vn; tài liệu này
+  chưa kiểm tra các lần sửa đổi sau đó, nên dựa thêm vào phép kiểm với dữ liệu ở mục dưới.
 
 ## Hai phép kiểm
 
@@ -63,7 +66,69 @@ lượt chạy nào.
 
 ## Kết quả
 
-Chưa tính. Mục này được viết sau khi quy tắc đã commit.
+Ngày 24/12/2026, sau khi quy tắc được commit (`3914e8b`). Lượt phân tích của bản chính là
+`20261224T121901Z-2ba38648` (SHA-256 kết quả `041fe6e5…37e3e5`), của bản Instruct là
+`20261224T121808Z-7ad1898d` (`781c8670…4f96aa`). Cả hai tái lập đúng lợi suất đã niêm phong của mọi
+nhánh khi tắt các quy tắc.
+
+### Tập test 2025, vốn 1 tỷ đồng (lợi suất cả giai đoạn)
+
+| Nhánh | Đã đăng ký (chỉ phí) | Trượt 0 | Trượt 1 bước giá (ô chính) | Trượt 2 bước giá |
+|---|---:|---:|---:|---:|
+| Q3 đà giá 20 phiên | +3,1% | +2,2% | +0,6% | −1,2% |
+| Q4 logistic giá | −5,1% | −6,2% | −8,8% | −11,0% |
+| L1 RAG có cổng | −6,8% | −8,8% | −11,0% | −13,5% |
+| D2 RAG không cổng (chẩn đoán) | −5,0% | −7,1% | −9,9% | −12,9% |
+| L2 một agent | −6,0% | −7,6% | −10,5% | −13,4% |
+| HAF phân cấp | −3,3% | −4,1% | −6,2% | −8,6% |
+| A5 HAF không verifier | −3,2% | −4,1% | −6,2% | −8,6% |
+| A7 HAF không công cụ báo cáo | −1,2% | −2,0% | −4,2% | −6,3% |
+| Bản Instruct: L1 | −6,8% | −8,9% | −11,4% | −14,3% |
+| Bản Instruct: L2 | −0,1% | −0,8% | −3,2% | −6,0% |
+| Bản Instruct: HAF | −4,1% | −5,4% | −7,5% | −9,6% |
+
+- **Mốc so sánh giữ nguyên như đã đăng ký:** VNINDEX +48,4%, mua và giữ đều 13 mã +21,1% cùng giai
+  đoạn. Hai mốc này không chạy lại với các quy tắc trên.
+- **Không nhánh LLM nào có lãi ở ô chính.** Khoản lỗ của HAF gần gấp đôi, từ 3,3% lên 6,2%. Lãi nhỏ
+  của Q3 gần như mất hết (+0,6%).
+- **Thứ tự giữa các nhánh hầu như không đổi,** nên phần này không đổi nhận định nào của tài liệu 64.
+
+### Từng quy tắc góp bao nhiêu
+
+- **Trượt giá là phần lớn nhất.** Mỗi bước giá mỗi chiều làm HAF mất thêm khoảng 2 điểm phần trăm
+  trên khoảng 100 lần mua bán.
+- **Giá sàn có xảy ra thật.** Ở tập test, 7 lệnh bán của HAF (12 của L2) không bán được ở giá đóng
+  cửa phiên s4. Cả 7 lệnh nằm trong một cửa sổ, kết thúc ngày 08/04/2025, khi thị trường giảm sàn
+  hàng loạt. Sáu lệnh bán được ở phiên sau với giá thấp hơn hoặc gần bằng, một lệnh (PNJ) phải chờ
+  hai phiên. Không cửa sổ nào trong số này chứa ngày giao dịch không hưởng quyền.
+- **Giá trần không chặn lệnh mua nào,** ở cả hai tập và mọi nhánh.
+- **Trên validation** không có lệnh nào gặp trần hay sàn; mọi nhánh vẫn lỗ và lỗ thêm 1–2 điểm phần
+  trăm ở ô chính.
+- **Phép tính thêm sau khi thấy kết quả** (HAF bản chính, test, vốn 1 tỷ; không nằm trong quy tắc đặt
+  trước): chỉ thêm lô thì −3,0%; thêm biên độ thì −4,1%; thêm một bước giá trượt thì −6,2%.
+
+### Theo mức vốn (HAF bản chính, test, trượt 1 bước giá)
+
+| Vốn | Lợi suất | Số lần mua | Suất không đủ một lô | Lệnh bị cắt vì khối lượng | Lệnh mua lớn nhất so với khối lượng phiên |
+|---|---:|---:|---:|---:|---:|
+| 100 triệu đồng | −0,8% | 83 | 18 | 0 | 0,05% |
+| 1 tỷ đồng | −6,2% | 101 | 0 | 0 | 0,6% |
+| 10 tỷ đồng | −6,6% | 101 | 0 | 0 | 6,2% |
+| 100 tỷ đồng | −3,8% | 101 | 0 | 22 | 10% (mức trần) |
+
+- **Vốn 100 triệu và 100 tỷ lỗ ít hơn chỉ vì mua được ít hơn,** không phải vì chiến lược tốt hơn.
+  Với 100 triệu, một suất khoảng 7,7 triệu đồng không đủ mua một lô của mã giá trên 77.000 đồng, nên
+  18 trong 101 tín hiệu UP bị bỏ. Với 100 tỷ, 22 lệnh bị cắt ở mức 10% khối lượng của phiên.
+- **Tới 10 tỷ đồng, khối lượng chưa phải ràng buộc** theo mức trần 10% của cả ngày; như đã nêu, mức
+  này dễ dãi vì lệnh thật vào ở phiên mở cửa.
+
+### Đọc kết quả thế nào
+
+- Mô phỏng đã đăng ký đánh giá các nhánh **nhẹ tay hơn thực tế**: thêm lô, biên độ và một bước giá
+  trượt thì mọi nhánh LLM lỗ thêm 2–5 điểm phần trăm trong năm test.
+- Kết luận của khóa luận không đổi: chưa nhánh nào cho thấy tín hiệu giao dịch dùng được, và mọi
+  nhánh kém xa việc mua và giữ.
+- Đây là mô phỏng trên giá đã lưu, không phải giao dịch thật, và vẫn bỏ qua hàng đợi lệnh trong phiên.
 
 ## Chạy lại
 
