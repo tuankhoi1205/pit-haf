@@ -1,0 +1,7 @@
+{
+  "view": "final_view_v1.0",
+  "sets": [
+    {"id": "main", "title": "Bản chính", "evaluation": {"run": "20261223T062159Z-0225c26d", "seal_sha256": "ae24e0adef5758a3d0c01eb942315220a8650e96c9c83c659d43a8c261904243"}},
+    {"id": "instruct", "title": "Bản Instruct", "evaluation": {"run": "20261222T093352Z-e79ca712", "seal_sha256": "72a5876a0908691731c0763c8a9bec84c5528024644b19c422c05c81eaf1176b"}}
+  ]
+}

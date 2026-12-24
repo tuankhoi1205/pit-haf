@@ -53,6 +53,7 @@ from pit_haf.research.table_reviews import state as table_review_state
 from pit_haf.research.table_views import detail as table_detail
 from pit_haf.research.table_views import history as table_history
 from pit_haf.research.table_views import page_image as table_page_image
+from pit_haf.ui import final_runs
 from pit_haf.ui.workspace import (
     Corpus,
     extract_passage,
@@ -673,6 +674,41 @@ def create_app(root: Path | None = None) -> FastAPI:
             raise HTTPException(404, "Không tìm thấy báo cáo đã hoàn tất.") from exc
         except (OSError, ValueError, KeyError) as exc:
             raise HTTPException(503, "Không đọc được báo cáo toàn vẹn: " + str(exc)) from exc
+
+    @app.get("/api/research/final-runs")
+    def final_sets():
+        try:
+            return JSONResponse({"sets": final_runs.sets(root)}, headers={"Cache-Control": "no-store"})
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(503, "Không đọc được cấu hình kết quả HAF.") from exc
+
+    @app.get("/api/research/final-runs/{set_id}/{split}")
+    def final_board(set_id: str, split: Literal["validation", "test"]):
+        try:
+            return JSONResponse(final_runs.board(root, set_id, split), headers={"Cache-Control": "no-store"})
+        except FileNotFoundError as exc:
+            raise HTTPException(404, "Máy này chưa có kết quả HAF đã niêm phong cho lựa chọn này.") from exc
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+            raise HTTPException(503, "Kết quả HAF không qua kiểm tra toàn vẹn: " + str(exc)) from exc
+
+    @app.get("/api/research/final-runs/{set_id}/{split}/{sample_id}")
+    def final_detail(set_id: str, split: Literal["validation", "test"], sample_id: str):
+        try:
+            result = final_runs.detail(root, set_id, split, sample_id)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, "Không tìm thấy mẫu này trong kết quả đã niêm phong.") from exc
+        except (OSError, ValueError, KeyError, TypeError, IndexError, StopIteration) as exc:
+            raise HTTPException(503, "Mẫu không qua kiểm tra toàn vẹn: " + str(exc)) from exc
+        catalog, media = disk_catalog(), {}
+        for row in result["evidence"]:
+            version = row["version_id"]
+            if catalog and version and version not in media:
+                try:
+                    media[version] = catalog.page(version, 1)[0].media_type
+                except (KeyError, OSError, ValueError):
+                    media[version] = None
+            row["pdf"] = media.get(version) == "application/pdf"
+        return JSONResponse(result, headers={"Cache-Control": "no-store"})
 
     @app.get("/api/market")
     def market(ticker: str, start: date, end: date, include_index: bool = False):

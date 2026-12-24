@@ -298,3 +298,7 @@ configs/final_statement_units_instruct_v1_0.json text eol=lf
 src/pit_haf/research/final_statement_units.py text eol=lf
 tests/test_final_statement_units.py text eol=lf
 docs/research/75-statement-units.md text eol=lf
+configs/final_view_v1_0.json text eol=lf
+src/pit_haf/ui/final_runs.py text eol=lf
+tests/test_final_runs_view.py text eol=lf
+frontend/src/FinalRuns.jsx text eol=lf

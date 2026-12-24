@@ -2,9 +2,15 @@
 
 Đồ án nghiên cứu **Point-in-Time Hierarchical Agentic Framework** hỗ trợ phân
 tích cổ phiếu Việt Nam bằng bằng chứng có thể truy nguyên. Hệ thống hiện có
-kho tài liệu, truy xuất theo doanh nghiệp/kỳ báo cáo, báo cáo một agent và
-đối soát trích dẫn. Dữ liệu phục vụ truy xuất và đánh giá; dự án dùng LLM có
-sẵn, không huấn luyện một LLM mới.
+kho tài liệu, cổng thời gian, pipeline HAF phân cấp (ba chuyên gia, bước kiểm
+chứng, kiểm soát rủi ro, tổng hợp), các nhánh so sánh và đối soát trích dẫn.
+Thực nghiệm đã chạy trên 13 mã, tập test là 12 tháng năm 2025. Dự án dùng LLM
+có sẵn, không huấn luyện một LLM mới.
+
+**Kết quả chính trên test:** cổng thời gian chặn được 32,9% đoạn trích lẽ ra chưa
+được dùng; HAF **chưa dự báo được giá** (balanced accuracy 0,431, chưa hơn một
+agent). Xem [kết quả đầy đủ](docs/research/64-final-evaluation.md). Đây là dự án
+nghiên cứu, không phải khuyến nghị đầu tư.
 
 **Backend:** FastAPI · **Frontend:** React + Vite · **LLM local:** Ollama/Qwen3:4b.
 
@@ -211,6 +217,11 @@ Mở **[http://localhost:8501](http://localhost:8501)**. Backend phục vụ fro
   do trợ lý soạn.
 - **Đối chiếu ô bảng với PDF:** đọc bảng, mở lượt đã lưu và chọn vùng chỉ tiêu,
   số, năm, đơn vị trên PDF; mặc định không gọi AI, chưa tạo facts đã duyệt.
+- **Dự báo HAF:** xem dự đoán đã khóa của từng mã và tháng cạnh kết quả thật,
+  từ bằng chứng, nhận định của từng chuyên gia, bước kiểm chứng tới quyết định
+  cuối. Chỉ đọc bản lưu và kiểm SHA-256 từng tệp, không gọi model; cần có
+  `outputs/final-runs`, `outputs/final-evaluations-v11` và
+  `outputs/final-market-panels` trên máy.
 - **Dữ liệu thị trường:** lấy OHLCV qua provider; cần kết nối Internet.
 
 Không cần chạy lại pilot, thu thập dữ liệu hoặc inference để mở ứng dụng và
@@ -750,22 +761,24 @@ xác nhận PiT. Không chứng minh các vendor độc lập upstream. Xem
 - Đã có bản đối chiếu PDF đủ 24 câu do trợ lý soạn. Ngữ cảnh ghim đủ thông tin
   cho 8 câu, hỗ trợ một phần cho 12 câu và thiếu/sai chủ đề cho 4 câu theo bản
   đối chiếu này; chưa có bộ nhãn người dùng xác nhận độc lập.
-- PiT Guard lọc theo timestamp/phiên bản đã cung cấp. Corpus hiện chưa có bằng
-  chứng đủ điều kiện PiT strict; ngày đăng/ngày tải không tự chứng minh
-  `available_at`. Guard không loại bỏ kiến thức tương lai trong trọng số LLM.
+- PiT Guard lọc theo timestamp/phiên bản đã cung cấp. Pipeline cuối chỉ dùng báo
+  cáo có [bằng chứng ngày công bố](docs/research/62-final-market-and-publication-evidence.md)
+  (205/208 báo cáo); phần còn lại bị cách ly. Guard không loại bỏ kiến thức
+  tương lai trong trọng số LLM.
 - Quote Resolution kiểm nguyên văn/chuỗi số trên văn bản trích xuất, gắn trang,
   offset và hash; chưa bảo đảm đúng ngữ nghĩa, chỉ tiêu, đơn vị hoặc loại bỏ
-  mọi ảo giác. Đây chưa phải toàn bộ hệ agent phân cấp PiT-HAF.
-- Có nền tảng thực thi trên dữ liệu giả lập với lịch Q0/Q1, phí/thanh toán
-  và ledger; chưa có backtest giá thật hoặc kết quả đủ 5 baseline. Phần
-  graph/peer/memory và ablation đầy đủ còn theo lộ trình; chưa có kết quả
-  dự báo lợi suất hoặc giao dịch thực nghiệm để công bố.
+  mọi ảo giác.
+- [Pipeline cuối](docs/research/63-final-pipeline.md) và
+  [bộ đánh giá](docs/research/64-final-evaluation.md) đã chạy trên 149 mẫu test
+  (13 mã, 12 tháng năm 2025) với cấu hình khóa trước. RQ1 có khác biệt; RQ2 và
+  RQ3 chưa kết luận. Nhãn của RQ3 do AI chấm, chưa có nhãn người.
+- Danh mục mô phỏng của HAF có phí lỗ 3,3% trong khi VNINDEX tăng 48,4% cùng
+  giai đoạn. Đây là mô phỏng trên giá đã lưu, không phải giao dịch thật.
+- Các bản cải tiến sau test (tài liệu 66–75) là thăm dò, không thay kết quả khóa.
 - Có snapshot giá KBS 2021–2024 cho ba mã phát triển và raw VNINDEX bị
-  chặn chất lượng. Chưa xác minh điều chỉnh giá/phiên bản khả dụng, chưa
-  dùng các bar này làm cohort PiT strict hoặc dữ liệu thực thi.
+  chặn chất lượng; thực nghiệm cuối dùng bộ giá riêng ở tài liệu 62.
 - Có đối soát VNINDEX với Vietcap và comparator giá đóng cửa Q2 phát
-  triển. Các sai lệch OHLC/volume còn giữ; chưa có Q2 nghiên cứu đã khóa,
-  Q3/Q4 hoặc bộ kết quả so sánh giao dịch hoàn chỉnh.
+  triển. Các sai lệch OHLC/volume còn giữ.
 
 ## 8. Tài liệu và cấu trúc mã nguồn
 

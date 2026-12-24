@@ -89,7 +89,7 @@ Tài liệu trong thư mục này là protocol đang phát triển. Ghi chú đ�
 quy tắc Mỹ và số liệu paper không trở thành protocol/kết quả Việt Nam của đề tài.
 
 Trường, giảng viên, mẫu luận văn, deadline cụ thể, số giờ làm mỗi tuần và ngân sách
-tài nguyên bổ sung: **chưa xác định**. Chưa có run dự báo, backtest hoặc bảng kết
-quả nghiên cứu. Mọi ngưỡng pilot trong hồ sơ là đề xuất để phát triển, chưa phải
-đăng ký thực nghiệm cuối. Thay đổi protocol phải có version/changelog trước khi
-mở test; không chọn lại theo kết quả thuận lợi.
+tài nguyên bổ sung: **chưa xác định**. Kết quả thực nghiệm cuối nằm ở
+tài liệu 64 và 66. Các ngưỡng pilot trong tài liệu 01–60 là đề xuất để phát triển,
+không phải đăng ký thực nghiệm cuối. Protocol cuối là tài liệu 61; test đã mở, nên
+thử nghiệm sau đó chỉ là thăm dò và không thay kết quả đã khóa.

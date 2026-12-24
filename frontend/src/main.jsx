@@ -18,6 +18,7 @@ import {
   FileText,
   FlaskConical,
   FolderOpen,
+  GitBranch,
   LayoutDashboard,
   Loader2,
   LockKeyhole,
@@ -36,11 +37,13 @@ import DevelopmentEvaluation from "./DevelopmentEvaluation";
 import TableEvidence from "./TableEvidence";
 import StructuredAnalysis from "./StructuredAnalysis";
 import CellReliability from "./CellReliability";
+import FinalRuns from "./FinalRuns";
 
 const NAV = [
   ["overview", "Tổng quan", LayoutDashboard],
   ["documents", "Kho bằng chứng", FolderOpen],
   ["analysis", "Phân tích tài liệu", Sparkles],
+  ["haf", "Dự báo HAF", GitBranch],
   ["market", "Dữ liệu thị trường", BarChart3],
   ["experiments", "Thực nghiệm", FlaskConical],
 ];
@@ -2484,7 +2487,11 @@ function App() {
               })}
             </span>
           </div>
-          {error && (
+          {/* Reads its own sealed results, so it never waits for the corpus. */}
+          {current[0] === "haf" && (
+            <FinalRuns api={api} Panel={Panel} Notice={Notice} />
+          )}
+          {current[0] !== "haf" && error && (
             <Notice tone="error">
               Không tải được workspace: {error}{" "}
               <button className="text-button" onClick={refresh}>
@@ -2492,7 +2499,7 @@ function App() {
               </button>
             </Notice>
           )}
-          {!data && !error && (
+          {current[0] !== "haf" && !data && !error && (
             <div className="loading initial">
               <Loader2 className="spin" size={25} />
               Đang mở không gian nghiên cứu…

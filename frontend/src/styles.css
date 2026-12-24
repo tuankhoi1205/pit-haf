@@ -4044,3 +4044,359 @@ select {
     justify-content: center;
   }
 }
+.haf-toolbar {
+  margin-bottom: 18px;
+}
+.haf-toolbar .button {
+  background: white;
+  border-color: var(--line);
+}
+.haf-board {
+  padding: 0 21px 4px;
+}
+.haf-board table {
+  width: auto;
+  min-width: 0;
+  border-spacing: 0;
+}
+.haf-board th,
+.haf-board td {
+  padding: 3px;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  text-align: center;
+  color: #52655b;
+  letter-spacing: 0;
+}
+.haf-board th[scope="row"] {
+  padding-right: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+}
+.haf-cell {
+  display: flex;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 52px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.haf-cell i {
+  font-style: normal;
+  font-size: 11px;
+}
+.haf-cell.ok {
+  background: #dff0e5;
+  color: #1c5a3a;
+}
+.haf-cell.bad {
+  background: #fbe5df;
+  color: #8c3520;
+}
+.haf-cell.none {
+  background: #eef1ef;
+  color: #52655b;
+}
+.haf-cell:hover {
+  border-color: currentColor;
+}
+.haf-cell[aria-pressed="true"] {
+  border: 2px solid var(--ink);
+}
+.haf-missing {
+  display: block;
+  margin: 0 auto;
+  width: 52px;
+  height: 32px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+}
+.haf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 10px 21px 18px;
+  font-size: 12px;
+  color: #52655b;
+}
+.haf-anchor {
+  scroll-margin-top: 80px;
+}
+.haf-verdict-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.haf-verdict-bar > div {
+  display: grid;
+  gap: 4px;
+}
+.haf-verdict-bar small,
+.haf-verdict-bar span {
+  font-size: 12px;
+  color: #52655b;
+}
+.haf-verdict-bar b {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.haf-verdict-bar b.haf-good {
+  color: #1c6b43;
+}
+.haf-verdict-bar b.haf-wrong {
+  color: #a23c23;
+}
+.haf-verdict-bar > .haf-step {
+  display: flex;
+  margin-left: auto;
+}
+.haf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 26px;
+  margin-top: 20px;
+}
+.haf-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: haf;
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  min-width: 0;
+}
+.haf-steps > li {
+  counter-increment: haf;
+  min-width: 0;
+}
+.haf-steps h3,
+.haf-evidence h3,
+.haf-arms h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.haf-steps h3::before {
+  content: counter(haf) ". ";
+}
+.haf-cards {
+  display: grid;
+  gap: 12px;
+}
+.haf-card {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.haf-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.haf-card h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.haf-card p,
+.haf-card li {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.haf-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+.haf-tag {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: #eef1ef;
+  color: #52655b;
+  white-space: nowrap;
+}
+.haf-tag.up {
+  background: #e3eefb;
+  color: #234f80;
+}
+.haf-tag.down {
+  background: #f3e9f7;
+  color: #6a3a80;
+}
+.haf-verdict {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+.haf-verdict.ok {
+  color: #1c6b43;
+}
+.haf-verdict.bad {
+  color: #a23c23;
+}
+.haf-verdict.warn {
+  color: #80590f;
+}
+.haf-cited {
+  display: inline-flex;
+  gap: 4px;
+}
+.haf-cited button,
+.haf-unknown {
+  border: 1px solid #c5d6cc;
+  border-radius: 4px;
+  background: #f4f8f5;
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 0 6px;
+}
+.haf-cited button:hover {
+  border-color: var(--green);
+}
+.haf-unknown {
+  color: #a23c23;
+  border-color: #e5bdb1;
+  background: #fff4f1;
+}
+.haf-evidence {
+  min-width: 0;
+}
+.haf-evidence .footnote,
+.haf-sample > .footnote {
+  padding: 0;
+}
+.haf-evidence-list {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.haf-line {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.haf-line:last-child {
+  border-bottom: 0;
+}
+.haf-line.picked {
+  background: #fdf6e0;
+  box-shadow: inset 3px 0 #c99a2e;
+}
+.haf-line strong {
+  margin-right: 8px;
+  font-size: 12px;
+  color: var(--green);
+}
+.haf-line small {
+  font-size: 12px;
+  color: #52655b;
+}
+.haf-line p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.haf-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  font-size: 12px;
+}
+.haf-arms {
+  margin: 24px 0 16px;
+}
+.haf-arms ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.haf-arms li {
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.haf-arms small {
+  font-size: 12px;
+  color: #52655b;
+}
+.haf-metrics {
+  padding: 0 21px 18px;
+}
+.haf-metrics th,
+.haf-metrics td {
+  font-size: 13px;
+  padding: 9px 12px;
+  text-align: right;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.haf-metrics th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.haf-metrics tbody th,
+.haf-metrics tbody td {
+  color: var(--ink);
+  background: none;
+}
+.haf-metrics tr.haf-own th,
+.haf-metrics tr.haf-own td {
+  font-weight: 650;
+  background: #f1f7f3;
+}
+.haf-questions {
+  margin: 0;
+  padding: 0 21px 20px;
+  display: grid;
+  gap: 14px;
+}
+.haf-questions dt,
+.haf-questions dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.haf-questions dd {
+  color: #3f5249;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1100px) {
+  .haf-layout {
+    grid-template-columns: 1fr;
+  }
+  .haf-evidence-list {
+    position: static;
+    max-height: 60vh;
+  }
+}
