@@ -101,7 +101,8 @@ thích một phần mức giảm, không phải tất cả.
 
 - 12 nhận định so độ lệch chuẩn của mã với VNINDEX, 8 trong số đó không có căn cứ. Dòng tóm tắt giá
   ghi "độ lệch chuẩn lợi suất ngày 20 phiên 1.58%; VNINDEX 20 phiên 8.67%", và model đọc 8,67% (lợi
-  suất VNINDEX) thành độ lệch chuẩn. Câu chữ của dòng này dễ gây hiểu nhầm.
+  suất VNINDEX) thành độ lệch chuẩn. Câu chữ của dòng này dễ gây hiểu nhầm. Tài liệu 73 sửa dòng này
+  và bước kiểm số, rồi đo lại trên validation.
 - Bốn nhận định gán kết quả của công ty con TCBS cho TCB (lãi lũy kế tăng 58,6%, vượt kế hoạch
   130%). Model bắt được một.
 - Hai nhận định gán lời của ông Nguyễn Duy Hưng cho kinh tế trưởng SSI.

@@ -99,12 +99,66 @@ nằm ở con số.
   v2.1 6/8). Phép so này chỉ dò chuỗi chữ số, nên vài mục có thể trùng ngẫu nhiên.
 - **Nên báo cả hai số.** Cách cũ là thước đo đã khóa; cách sửa ghi bên cạnh và nói rõ là hậu kiểm.
 
+## Kết quả của dòng giá
+
+Chạy ngày 24/12/2026 trên sáu tháng validation, 76 mẫu. Mọi lượt gọi đúng lược đồ, replay khớp, không
+tháng nào phải chạy lại. 135 lượt gọi giống hệt bản cũ được dùng lại.
+
+**Kết luận theo quy tắc: sửa có tác dụng.** Tỉ lệ nhận định không có căn cứ của chuyên gia kỹ thuật giảm
+từ 40,7% xuống 11,0%, hiệu số −0,30, khoảng [−0,41; −0,19] theo khối tháng và [−0,39; −0,21] theo khối mẫu.
+
+| Nhận định không có căn cứ | Bản cũ | Bản sửa |
+|---|---:|---:|
+| Chuyên gia kỹ thuật (thước đo chính) | 77/189 (40,7%) | 25/228 (11,0%) |
+| Trong đó so biến động với VNINDEX | 26/31 | 3/66 |
+| Nhận định cuối cùng của HAF có dẫn dòng giá | 17/31 (54,8%) | 8/43 (18,6%) |
+
+- Mục "chỉ là ý kiến" không tính vào mẫu số: bản cũ có 13 mục, bản sửa không có.
+- **Nhãn:** 504 mục, hai lượt chấm khớp 495 (98,2%); agent thứ ba chấm 9 mục còn lại. Nhật ký cho thấy
+  mỗi agent chỉ mở thư mục của mình và đọc đủ các mục. Đây là nhãn AI, và các lượt chấm đều là Claude
+  nên có thể sai giống nhau.
+- Script đếm lại độc lập từ tệp gốc cho cùng các số trên.
+- Hai trong 76 lượt gọi quyết định vượt 4.096 token ở mỗi bên.
+
+**Phân tích thêm sau khi thấy kết quả** (không đăng ký trước):
+
+- **Phần lớn mức giảm đến từ việc nay đã có số để so.** Nhận định thiếu bằng chứng giảm từ 49 xuống 4.
+  Nhận định trái với bằng chứng giảm ít hơn, từ 28/189 (14,8%) xuống 21/228 (9,2%), hiệu số −0,06,
+  khoảng [−0,08; −0,03].
+- Bỏ các nhận định so biến động với VNINDEX, tỉ lệ không có căn cứ vẫn giảm từ 32,3% xuống 13,6%.
+- **Lỗi còn lại chủ yếu là so sai thứ tự hai số**, ví dụ viết −1,83% thấp hơn −1,98%.
+- Ở bản sửa, cả 228 nhận định đều nhắc VNINDEX (bản cũ 136/189).
+
+**Dự báo không tốt lên, và trên validation còn kém hơn** (chỉ để mô tả):
+
+| HAF, 76 mẫu | Bản cũ | Bản sửa |
+|---|---:|---:|
+| Có trả lời | 66 | 70 |
+| UP / DOWN / ABSTAIN | 56 / 10 / 10 | 55 / 15 / 6 |
+| Macro-F1 | 0,345 | 0,286 |
+| Balanced accuracy | 0,555 | 0,424 |
+| Trích dẫn hợp lệ | 89,9% | 86,0% |
+
+- 23 trong 76 mẫu đổi dự đoán.
+- Trên 62 mẫu cả hai bên cùng trả lời (hậu kiểm): balanced accuracy −0,13, khoảng [−0,29; −0,06];
+  Macro-F1 −0,04, khoảng [−0,10; 0,02]. Chỉ 11 mẫu đổi hướng và chỉ 14 mẫu có nhãn UP, nên con số này
+  dễ dao động, nhưng không thể coi là bằng chứng rằng bản sửa vô hại với dự báo.
+- **Đọc chung:** nhận định về giá đúng hơn không kéo theo dự báo tốt hơn.
+
+Các run: bản sửa `20261224T030221Z-4491d189`, `20261224T032646Z-fe07b4f5`, `20261224T034921Z-71ad8bb0`, `20261224T040925Z-f10bda9b`, `20261224T043044Z-63dcd3fa`, `20261224T045029Z-b4e2e1f1`;
+bảng `20261224T051357Z-24e671b3`, nhãn `20261224T051738Z-0feb97e5`, đánh giá `20261224T051807Z-35caa432`.
+
+**Dùng thế nào:** kết quả đã khóa giữ nguyên và bản sửa không chạy trên test. Khóa luận có thể nêu nó như
+một lỗi thiết kế bằng chứng đã tìm ra, sửa và đo được trên validation.
+
 ## Giới hạn biết trước
 
 - Bản sửa đưa thêm độ lệch chuẩn của VNINDEX, nên một phép so sánh trước đây không kiểm được nay thành
   kiểm được. Đó là mục đích của bản sửa, nhưng cũng có nghĩa một phần mức giảm là đương nhiên.
 - Lỗi được tìm thấy trên bản chính (Qwen3-4B-Thinking), còn phép đo chạy trên bản Instruct vì chỉ bản
   này có run nền trên bản Ollama cố định.
+- Người chấm thấy dòng bằng chứng nên thấy được hai dạng dòng giá khác nhau, dù không được cho biết có
+  hai phiên bản.
 - Chỉ có sáu tháng, nên khoảng tin cậy theo khối tháng thô.
 - Ngữ cảnh của model là 4.096 token. Ở bản cũ, 2 trong 76 lượt gọi quyết định đã vượt mức này. Dòng mới dài
   hơn một chút; số lượt vượt ở hai bên được báo cùng kết quả.
