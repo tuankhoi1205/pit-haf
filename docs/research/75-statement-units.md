@@ -52,6 +52,93 @@ Viết và commit trước khi chạy model.
    nên khác biệt là do phiên bản Ollama. Số này cho biết phiên bản ảnh hưởng tới mức nào khi so bản chính với bản
    Instruct (tài liệu 66).
 
+## Kết quả
+
+**Kết luận theo quy tắc: chưa kết luận.** Không có dấu hiệu dòng tỷ đồng làm nhận định đúng hơn, nên thay đổi này không
+được đưa vào HAF.
+
+| Gộp hai model, hai loại nhận định | Phía cũ | Phía mới |
+|---|---:|---:|
+| Nhận định có nội dung kiểm được | 109 | 103 |
+| Không có căn cứ | 57 (52,3%) | 57 (55,3%) |
+| Trong đó trái với bằng chứng | 1 | 5 |
+| Có căn cứ | 52 | 46 |
+| Viết kiểu "11,793 tỷ" | 0 | 0 |
+
+Phía mới trừ phía cũ: **+3,0 điểm phần trăm, khoảng tin cậy 95% từ −10,8 đến +14,6** (bootstrap theo 6 khối tháng).
+Bootstrap theo 5 khối công ty cho khoảng từ −25,8 đến +18,7.
+
+| Không có căn cứ / nhận định kiểm được | Phía cũ | Phía mới |
+|---|---:|---:|
+| Bản chính, chuyên gia cơ bản | 13/16 | 17/19 |
+| Bản chính, quyết định cuối | 14/17 | 12/14 |
+| Bản Instruct, chuyên gia cơ bản | 22/50 | 18/43 |
+| Bản Instruct, quyết định cuối | 8/26 | 10/27 |
+| FPT | 0/5 | 0/5 |
+| GAS | 23/37 | 30/36 |
+| HPG | 7/18 | 1/12 |
+| TCB | 12/32 | 15/28 |
+| VNM | 15/17 | 11/22 |
+
+Từng model: bản chính +6,1 điểm (từ −27,5 đến +29,4), bản Instruct +0,5 điểm (từ −13,7 đến +11,5).
+
+Đọc kết quả, phần dưới đây chỉ để mô tả:
+
+- **Lỗi không nằm ở đơn vị.** Phần lớn nhận định không có căn cứ chép đúng con số của dòng BCTC rồi thêm một phép so mà
+  dòng đó không có, như "vượt kế hoạch đề ra" hay "tăng 28% so với năm 2022". Theo ghi chú của lượt chấm thứ nhất, xếp
+  loại bằng từ khóa, đó là khoảng 46 trong 57 nhận định ở phía cũ và 52 trong 57 ở phía mới.
+- **Bản chính sai nhiều hơn bản Instruct ở cả hai phía:** 27/33 và 29/33, so với 30/76 và 28/70.
+- **Một lỗi chỉ có ở phía mới của bản chính: gọi nhầm tên dòng.** 11 nhận định (3 câu khác nhau, lặp lại qua các tháng)
+  viết "lợi nhuận hoạt động 7.887 tỷ đồng" cho dòng lưu chuyển tiền từ hoạt động kinh doanh của VNM, và "lợi nhuận hoạt
+  động 40.061 tỷ đồng" cho dòng tổng thu nhập hoạt động của TCB. Ở phía cũ, không nhận định được chấm nào của bản chính
+  nhắc hai con số này.
+  Chưa thể nói thay đổi gây ra lỗi này, vì chỉ chạy lại cũng làm câu trả lời đổi (xem phép so phụ).
+- **Hai mức nhãn không nhất quán:** 5 trong 11 nhận định trên được chấm "trái với bằng chứng", 6 nhận định còn lại
+  được chấm "thiếu căn cứ". Cả hai mức đều tính là không có căn cứ nên thước đo chính không đổi, nhưng dòng "trái với
+  bằng chứng" (1 và 5) không nên đọc như một khác biệt thật.
+- **Số nhận định có căn cứ giảm** từ 52 xuống 46.
+- **Hướng dự đoán:** bản chính đổi hướng ở 7 trong 29 mẫu (UP 25 → 21, ABSTAIN 2 → 6, DOWN 2 → 2); bản Instruct đổi ở 6
+  trong 29 mẫu (UP 26 → 25, DOWN 1 → 2, ABSTAIN 2 → 2).
+- **Lợi ích phụ: lời nhắc ngắn hơn.** Ở phía cũ có 7 lượt quyết định cuối (5 của bản chính, 2 của bản Instruct) mà lời
+  nhắc cộng đầu ra vượt cửa sổ 4.096 token; ở phía mới không có lượt nào. Lời nhắc dài nhất giảm từ 3.905 xuống 3.778
+  token.
+
+### Phép so phụ: bản chính chạy lại trên Ollama 0.40.24
+
+- Trên 29 mẫu, **8 mẫu đổi hướng dự đoán** so với run đã khóa (Ollama 0.40.21). Trong 168 lượt gọi có 91 lượt mà yêu cầu
+  giống hệt run đã khóa, và chỉ 28 lượt trong đó trả lời giống hệt từng ký tự.
+- **Khác biệt này không quy được cho phiên bản Ollama.** Quy tắc 7 giả định như vậy, nhưng giả định đó không đứng: máy
+  khởi động lại giữa chừng nên có một lượt gọi được trả lời hai lần trên cùng bản 0.40.24, cùng yêu cầu, temperature 0 và
+  seed 42. Hai câu trả lời có ba nhận định và thái độ giống nhau nhưng câu tóm tắt khác nhau. Chỉ có một cặp như vậy nên
+  chưa biết hai lần chạy cùng phiên bản lệch nhau bao nhiêu.
+- **Hệ quả:** số mẫu đổi hướng do dòng tỷ đồng (7 và 6 trên 29) không lớn hơn số mẫu đổi hướng khi chỉ chạy lại (8 trên
+  29). Khoảng tin cậy bootstrap trong các tài liệu 66, 70 và 73 đo dao động giữa các tháng, không đo dao động giữa hai lần
+  chạy. Tài liệu 04 đã định lặp suy luận để đo dao động này; pipeline cuối chưa làm.
+
+### Dùng thế nào
+
+- **Không đưa vào HAF.** Lời nhắc ngắn hơn là lợi ích thật nhưng nhỏ, và không đủ để đổi một phần của hệ thống đã khóa.
+- **Lỗi "11,793 tỷ" vẫn chưa được thử.** Lỗi này không xuất hiện trên validation ở cả hai phía. Muốn thử phải chạy trên
+  test, mà thay đổi thăm dò không chạy trên test. Bước sửa dạng số sau khi model trả lời (tài liệu 74) vẫn là cách xử lý
+  lỗi đó.
+
+### Nhãn và những điểm khác với dự định
+
+- **Nhãn AI**, do các agent Claude chấm, không phải nhãn của người. Phiếu có 208 mục, chia ba phần, hai lượt chấm.
+- **Mức khớp:** 197/208 mục (94,7%) trên bốn nhãn; 208/208 về có hay không có căn cứ. Cả 11 mục lệch đều là "thiếu căn
+  cứ" so với "trái với bằng chứng". Agent thứ ba chấm 11 mục này trộn với 11 mục khác, chọn "thiếu căn cứ" cho cả 11, và
+  khớp hai lượt đầu ở 10 trong 11 mục trộn thêm.
+- **Hai lượt chấm không độc lập về thống kê.** 38 trong 208 ghi chú giống nhau từng chữ (28 ở phần ba), dù nhật ký cho
+  thấy không agent nào mở thư mục của agent khác và hai lượt chạy cùng lúc. Cùng một model đọc cùng một mục thì dễ sai
+  giống nhau, nên mức khớp cao không chứng minh nhãn đúng.
+- **Máy khởi động lại** lúc 13:21 UTC ngày 24/12/2026, khi đang chạy tháng thứ tư ở phía mới của bản chính. Tháng đó
+  được chạy lại từ đầu; run dở (3 lượt gọi) được giữ nguyên.
+- **Đếm lại độc lập** từ file thô, không dùng mã của dự án, cho cùng các con số ở hai bảng trên. Mọi lượt gọi của cả bốn
+  phía đều đúng lược đồ (168/168).
+
+Run đã niêm phong trong `outputs/final-statement-units/`: bảng chấm `20261224T144316Z-f2af5d3c`, nhãn
+`20261224T144827Z-75233005`, đánh giá `20261224T145130Z-c14ca1fa`.
+
 ## Giới hạn biết trước
 
 - Chỉ 29 mẫu của 5 công ty, và nhận định lặp lại nhiều qua các tháng, nên khoảng tin cậy sẽ rộng.
