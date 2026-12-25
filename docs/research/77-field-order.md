@@ -115,6 +115,102 @@ Mục này được viết sau khi quy tắc đã commit.
 - Không lượt gọi nào trong 40 lượt sai lược đồ. Bản Instruct gốc trên cùng bốn mẫu cũng không có lượt nào.
 - Run `20261224T144053Z-3a6a62c2`, so với run gốc `20261220T035332Z-789624f5`.
 
-### Bước 2, validation
+### Bước 2, validation: thứ tự viết làm đổi quyết định, dự báo không tốt hơn
 
-Chưa có kết quả.
+**Kết luận theo quy tắc 4**
+
+- **"Thứ tự viết làm đổi quyết định": có.** Ba trong bốn phép thử có p sau Holm dưới 0,05.
+- **"Dự báo tốt hơn": không.** Hiệu balanced accuracy của HAF là −0,052, khoảng tin cậy 95% từ
+  −0,074 đến −0,019, nằm hoàn toàn dưới 0.
+- Bản sửa không được gọi là cải tiến, không được đưa vào HAF và không chạy trên tập test.
+
+**Lượt chạy**
+
+- 76 mẫu của sáu tháng 07–12/2024, bốn nhánh, máy chủ Ollama 0.40.24 ở cả hai phía.
+- Kiểm tra cơ học: phía bản sửa viết đúng thứ tự thiết kế ở 298/298 quyết định, 287/287 bản phân
+  tích và 76/76 đánh giá rủi ro; phía đối chứng là 0 ở cả ba. Cả 737 lượt gọi của mỗi phía đều hợp
+  lệ lược đồ.
+- Tháng 07/2024 được chạy hai lần. Lượt đầu (`20261224T145917Z-7ea68655`) bị dừng ngày 24/12/2026
+  vì máy chạy bằng pin rồi tắt; lượt này chưa niêm phong, được giữ lại và không dùng. Lượt dùng là
+  lượt chạy lại ngày 25/12/2026 (quy tắc 6).
+- Phép so sánh đã niêm phong: `outputs/final-field-order-comparisons/20261225T082014Z-5898cc73`.
+  Một bản đếm lại độc lập từ các tệp mẫu và tệp lượt gọi cho cùng các số ở bảng dưới.
+
+**Số mẫu có trả lời và tỉ lệ UP**
+
+| Nhánh | Có trả lời: đối chứng → bản sửa | UP trong số có trả lời | Cùng hướng ở hai phía |
+|---|---:|---:|---:|
+| L1 | 75/76 → 56/76 | 69/75 → 55/56 | 56/76 |
+| D2 | 76/76 → 60/76 | 76/76 → 60/60 | 60/76 |
+| L2 | 73/76 → 60/76 | 61/73 → 51/60 | 55/76 |
+| HAF | 66/76 → 39/76 | 56/66 → 37/39 | 42/76 |
+
+**Bốn phép thử đã đăng ký** (bản sửa trừ đối chứng, bootstrap theo sáu khối tháng)
+
+| Phép thử | Hiệu | Khoảng tin cậy 95% | p sau Holm |
+|---|---:|---:|---:|
+| HAF, tỉ lệ trả lời | −35,5 điểm | −46,7 đến −23,4 | 0,000 |
+| L2, tỉ lệ trả lời | −17,1 điểm | −23,4 đến −10,8 | 0,000 |
+| HAF, tỉ lệ UP | +10,0 điểm | +1,5 đến +19,7 | 0,028 |
+| L2, tỉ lệ UP | +1,4 điểm | −7,9 đến +9,9 | 0,735 |
+
+- p = 0,000 nghĩa là không lần nào trong 2.000 lần lấy mẫu lại cho hiệu từ 0 trở lên. Với sáu khối
+  tháng, điều này chỉ nói rằng tỉ lệ trả lời giảm ở cả sáu tháng.
+- Tỉ lệ trả lời giảm ở cả 24 ô nhánh × tháng.
+
+**Dự báo trên các mẫu cả hai phía cùng trả lời**
+
+| Nhánh | Số mẫu (nhãn UP) | Balanced accuracy: đối chứng → bản sửa | Hiệu, khoảng tin cậy 95% |
+|---|---:|---:|---:|
+| L1 | 56 (13) | 0,473 → 0,512 | +0,038 (0,000 đến +0,071) |
+| D2 | 60 (13) | 0,500 → 0,500 | 0,000 |
+| L2 | 58 (12) | 0,429 → 0,482 | +0,053 (0,000 đến +0,198) |
+| HAF | 38 (9) | 0,586 → 0,534 | −0,052 (−0,074 đến −0,019) |
+
+- Mỗi ô chỉ có 9–13 mẫu nhãn UP, nên các hiệu này dễ dao động. Khoảng tin cậy của HAF nằm dưới 0
+  nhưng dựa trên 38 mẫu; nó đủ để bác "dự báo tốt hơn", chưa đủ để nói chắc là kém hơn.
+- Trên toàn bộ mẫu mỗi phía tự trả lời, balanced accuracy của HAF là 0,555 (66 mẫu) và 0,534
+  (39 mẫu).
+- Trả lời ít hơn không làm phần còn lại đúng hơn: accuracy của HAF trên các mẫu có trả lời là 0,348
+  ở đối chứng và 0,308 ở bản sửa.
+
+**Quyết định đổi như thế nào**
+
+- **Phần lớn thay đổi là từ UP sang ABSTAIN.** Ở HAF: 23 mẫu UP → ABSTAIN, 5 mẫu DOWN → ABSTAIN,
+  4 mẫu DOWN → UP, 1 mẫu UP → DOWN và 1 mẫu ABSTAIN → UP. Ở D2, cả 16 thay đổi là UP → ABSTAIN.
+- **Câu trả lời DOWN gần như biến mất ở HAF và L1:** HAF từ 10 xuống 2, L1 từ 6 xuống 1, L2 từ 12
+  xuống 9. Tỉ lệ UP của HAF tăng vì vậy, không phải vì có thêm câu UP.
+- **Mọi lần ABSTAIN của bản sửa đều có lý do.** Ở HAF, cả 37 lần ghi `unresolved_conflict`. Phía
+  đối chứng ghi `none` ở 4/10 lần ABSTAIN của HAF và 3/3 lần của L2.
+- **Các bước trước quyết định của HAF đổi ít hơn nhiều.** Nhận định của chuyên gia: positive
+  125 → 131, negative 15 → 9, neutral 71 → 69, insufficient 17 → 19. Mức rủi ro: elevated 47 → 57,
+  normal 27 → 17.
+
+**Đếm thêm sau khi thấy kết quả, không dùng nhãn** (dò cụm từ như ở mục "Điều đã thấy", chỉ là ước
+lượng thô): số quyết định UP hoặc DOWN mà phần `summary` nói không có hoặc không đủ bằng chứng.
+
+| Nhánh | Đối chứng | Bản sửa |
+|---|---:|---:|
+| L1 | 3/75 | 2/56 |
+| D2 | 1/76 | 2/60 |
+| L2 | 29/73 (40%) | 5/60 (8%) |
+| HAF | 12/66 (18%) | 9/39 (23%) |
+
+- Ở L2, khi tóm tắt được viết trước, model phần lớn không còn vừa nói thiếu bằng chứng vừa chọn một
+  hướng. Ở HAF, con số này không giảm.
+
+**Giới hạn của kết quả**
+
+- **Chưa tách được khỏi nhiễu chạy lại.** Một lần chạy lại không sửa gì đã làm đổi 8/29 hướng ở
+  model chính (tài liệu 75). Mức nhiễu này ở bản Instruct chưa được đo; tài liệu 78 sẽ đo. Phép thử
+  bootstrap ở trên không tính tới nó. Tỉ lệ trả lời giảm đều ở mọi nhánh và mọi tháng nên khó là do
+  nhiễu, còn các thay đổi nhỏ hơn (tỉ lệ UP của HAF, hiệu balanced accuracy) thì có thể.
+- Đổi tên khóa và đổi thứ tự viết vẫn không tách được khỏi nhau.
+- Chỉ đo trên validation, 76 mẫu, sáu tháng, một model.
+
+**Ý nghĩa với các tài liệu trước**
+
+- So sánh model chính với bản Instruct ở tài liệu 66 vẫn gộp hai khác biệt (model và thứ tự viết).
+  Kết quả ở đây cho thấy khác biệt thứ hai không nhỏ: giữa hai phía, hướng khác nhau ở 16–34 trong
+  76 mẫu tùy nhánh. Con số này gồm cả nhiễu chạy lại chưa đo.
+- Không số nào đã khóa thay đổi.
