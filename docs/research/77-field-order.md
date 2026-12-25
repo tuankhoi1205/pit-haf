@@ -208,6 +208,17 @@ lượng thô): số quyết định UP hoặc DOWN mà phần `summary` nói kh
 - Đổi tên khóa và đổi thứ tự viết vẫn không tách được khỏi nhau.
 - Chỉ đo trên validation, 76 mẫu, sáu tháng, một model.
 
+**Liên hệ với tài liệu đã đọc** (chi tiết và mức đã đọc ở [tài liệu 67](67-literature-update-202612.md), mục C)
+
+- Tam và cộng sự (2024) ghi nhận hiện tượng cùng loại: ở chế độ JSON, GPT-3.5 luôn đặt khóa đáp án
+  trước khóa lý do.
+- Kumar và cộng sự (2026) so hai thứ tự trường trên năm model. Với model nhỏ và JSON, đặt đáp án
+  trước làm độ đúng giảm rất mạnh ở bài toán nhiều bước (GSM8K, Gemma3-4B: 83,5% xuống 27,5%), giảm
+  ít ở MMLU và không giảm ở LogicBench. Bài đó yêu cầu định dạng qua prompt và không đo tỉ lệ từ
+  chối trả lời.
+- Kết quả ở đây khớp với hướng đó ở một điểm: mức ảnh hưởng của thứ tự tùy bài toán. Với bài chọn
+  hướng giá, thứ tự làm đổi việc model có trả lời hay không, không làm câu trả lời đúng hơn.
+
 **Ý nghĩa với các tài liệu trước**
 
 - So sánh model chính với bản Instruct ở tài liệu 66 vẫn gộp hai khác biệt (model và thứ tự viết).
