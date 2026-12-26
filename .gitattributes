@@ -313,3 +313,6 @@ docs/research/77-field-order.md text eol=lf
 src/pit_haf/research/final_rerun_noise.py text eol=lf
 tests/test_final_rerun_noise.py text eol=lf
 docs/research/78-rerun-noise.md text eol=lf
+src/pit_haf/research/final_runtime_diagnostic.py text eol=lf
+tests/test_final_runtime_diagnostic.py text eol=lf
+docs/research/79-runtime-diagnostic.md text eol=lf
