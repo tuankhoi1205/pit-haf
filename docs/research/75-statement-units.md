@@ -114,6 +114,14 @@ Từng model: bản chính +6,1 điểm (từ −27,5 đến +29,4), bản Instr
 - **Hệ quả:** số mẫu đổi hướng do dòng tỷ đồng (7 và 6 trên 29) không lớn hơn số mẫu đổi hướng khi chỉ chạy lại (8 trên
   29). Khoảng tin cậy bootstrap trong các tài liệu 66, 70 và 73 đo dao động giữa các tháng, không đo dao động giữa hai lần
   chạy. Tài liệu 04 đã định lặp suy luận để đo dao động này; pipeline cuối chưa làm.
+- **Đọc lại ngày 26/12/2026 ([tài liệu 78](78-rerun-noise.md)):** mức dao động khi chỉ chạy lại trên cùng bản 0.40.24
+  đã được đo. Ở bản chính, 1 trong 24 hướng HAF đổi; ở bản Instruct, không hướng nào trong 13 hướng HAF đổi.
+  - 8 mẫu đổi hướng ở trên vì thế không phải là mức dao động của một lần chạy lại. Khác biệt đó đi cùng việc đổi bản
+    Ollama từ 0.40.21 sang 0.40.24, dù chưa tách được yếu tố nào gây ra.
+  - Câu "hệ quả" ở trên dùng sai thước so. Hai phía của so sánh chính đều chạy trên 0.40.24, nên 7 và 6 mẫu đổi hướng
+    do dòng tỷ đồng là lớn hơn mức dao động chạy lại.
+  - Lỗi gọi nhầm tên dòng ở phía mới của bản chính (11 nhận định) cũng khó là do chạy lại.
+  - Kết luận theo quy tắc đặt trước (chưa kết luận, không đưa vào HAF) không đổi.
 
 ### Dùng thế nào
 

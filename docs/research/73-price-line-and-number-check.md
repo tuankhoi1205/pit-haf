@@ -168,6 +168,10 @@ một lỗi thiết kế bằng chứng đã tìm ra, sửa và đo được tr�
 - Ngữ cảnh của model là 4.096 token. Ở bản cũ, 2 trong 76 lượt gọi quyết định đã vượt mức này. Dòng mới dài
   hơn một chút; số lượt vượt ở hai bên được báo cùng kết quả.
 - Sửa nhận định về giá không có nghĩa là dự báo giá tốt hơn.
+- **Ghi chú 26/12/2026 ([tài liệu 78](78-rerun-noise.md)):** hai phía của so sánh dòng giá đều chạy trên Ollama
+  0.40.24. Trên bản này, chạy lại một tháng validation của bản Instruct cho cùng hướng ở cả 52 quyết định cuối (13 mẫu,
+  bốn nhánh) và cùng câu trả lời ở 125/126 yêu cầu. Chạy lại vì thế không phải là nguồn dao động đáng kể của so sánh
+  này. Phép đo chỉ có một tháng.
 
 ## Lệnh
 

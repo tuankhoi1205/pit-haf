@@ -319,3 +319,9 @@ Runner từ chối chạy tập test khi phiên bản Ollama đang cài khác ph
   theo thứ tự bảng chữ cái, không theo thứ tự của lược đồ như model chính. Một quyết định vì thế bắt
   đầu bằng `abstain_reason` và viết `summary` sau `direction`. So sánh hai model ở tài liệu này
   gộp cả khác biệt đó; các số đã ghi không đổi.
+- **Ghi chú 26/12/2026 ([tài liệu 78](78-rerun-noise.md)):** mức dao động khi chỉ chạy lại trên cùng bản Ollama
+  0.40.24 là nhỏ ở cả hai model. Ở bản chính, 23/24 hướng HAF giống nhau; ở bản Instruct, cả 52 hướng cuối của một
+  tháng validation giống nhau. Khác biệt giữa hai bản Ollama ở model chính thì không nhỏ: trên 29 mẫu validation có
+  dòng báo cáo tài chính, 8 hướng HAF khác nhau giữa run đã khóa trên 0.40.21 và lượt chạy lại trên 0.40.24. So sánh
+  hai model ở tài liệu này vì thế có thể mang một phần từ môi trường chạy; chẩn đoán runtime đã đăng ký vẫn chưa chạy.
+  Các số đã ghi không đổi.

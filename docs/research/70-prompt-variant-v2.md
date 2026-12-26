@@ -130,6 +130,10 @@ hay của bản Instruct (tài liệu 66).
 - **Ghi chú 24/12/2026 (tài liệu 77):** ở cả hai phía của so sánh này, model viết các khóa theo
   thứ tự bảng chữ cái, nên `summary` luôn được viết sau `direction` dù lời nhắc dặn viết trước. Giả
   thuyết ở trên vì thế chưa được thử trong điều kiện model lập luận xong rồi mới chọn hướng.
+- **Ghi chú 26/12/2026 ([tài liệu 78](78-rerun-noise.md)):** hai phía của so sánh này chạy trên cùng bản Ollama
+  0.40.24. Mức dao động khi chỉ chạy lại trên bản này là nhỏ: ở một tháng validation của bản Instruct, 125/126 câu
+  trả lời và cả 52 hướng cuối (13 mẫu, bốn nhánh) giống nhau. Chạy lại vì thế không phải là nguồn dao động đáng kể
+  của so sánh này. Phép đo chỉ có một tháng và không chạy trên test.
 - So sánh: `20261223T093308Z-7fb864e8`.
 
 ## Lệnh

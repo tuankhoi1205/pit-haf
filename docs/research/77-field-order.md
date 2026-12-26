@@ -207,6 +207,10 @@ lượng thô): số quyết định UP hoặc DOWN mà phần `summary` nói kh
   nhiễu, còn các thay đổi nhỏ hơn (tỉ lệ UP của HAF, hiệu balanced accuracy) thì có thể.
 - Đổi tên khóa và đổi thứ tự viết vẫn không tách được khỏi nhau.
 - Chỉ đo trên validation, 76 mẫu, sáu tháng, một model.
+- **Ghi chú 26/12/2026 ([tài liệu 78](78-rerun-noise.md)):** mức nhiễu chạy lại ở bản Instruct đã được đo. Chạy
+  lại tháng 7/2024 của phía cũ (run `20261220T044731Z-72a44373`) cho cùng hướng ở cả 52 quyết định cuối (13 mẫu,
+  bốn nhánh) và cùng câu trả lời ở 125/126 yêu cầu. Các thay đổi ở đây (tỉ lệ trả lời, 16–34 hướng trên 76 mẫu,
+  tỉ lệ UP của HAF) vì thế không phải do chạy lại. Phép đo chỉ có một tháng, 13 mẫu.
 
 **Liên hệ với tài liệu đã đọc** (chi tiết và mức đã đọc ở [tài liệu 67](67-literature-update-202612.md), mục C)
 
